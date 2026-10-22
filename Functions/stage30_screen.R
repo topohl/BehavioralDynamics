@@ -2,10 +2,11 @@
 # Stage 30 exploratory outcome screen: helpers (Exp9 SIS RFID)
 # MMMSociability -- Functions/stage30_screen.R
 # ================================================================
-# Pure constants and functions for Analysis/30_exploratory_screen.R, implementing the FROZEN Stage 30 registry v1.1
-# (docs/stage30/stage30_registry_v1.1.json: v1.0 on the corrected outcome, built and frozen by
-# Analysis/_supporting/stage30_registry_v1_1.R; the JSON is authoritative). v1.0 (sha256 5c252bf6...) ran once as
-# v1.0_be71e2f on the Stage 29 v1.0.1 release (outcome version ov1). Sourcing this file defines
+# Pure constants and functions for Analysis/30_exploratory_screen.R, implementing the FROZEN Stage 30 registry v1.2
+# (docs/stage30/stage30_registry_v1.2.json: v1.0 on outcome version ov3, built and frozen by
+# Analysis/_supporting/stage30_registry_v1_2.R; the JSON is authoritative). v1.0 (sha256 5c252bf6...) ran once as
+# v1.0_be71e2f on the Stage 29 v1.0.1 release (outcome version ov1); v1.1 (sha256 236f9868...) ran once as v1.1_8f47527
+# on the Stage 29 v1.0.2 release (outcome version ov2). Sourcing this file defines
 # constants and functions only; it reads and writes nothing.
 #
 # Blindness contract: no function here reads a Group, RES/SUS or CombZ column from disk. The driver attaches the
@@ -23,24 +24,26 @@
 # Requires: data.table, clubSandwich, lme4, lmerTest, pbkrtest, reformulas, digest, jsonlite; mmm_ci_* (engine).
 # ================================================================
 
-# ---------------------------------------------------------------- frozen identities (registry v1.1 / FREEZE_RECORD.csv)
+# ---------------------------------------------------------------- frozen identities (registry v1.2 / FREEZE_RECORD.csv)
 # v1.0: registry 5c252bf699bc0f517c5508854d710bbaa014d4b6fe98d128eb0071bde89dd05e, companion e12b390b3c8b..., reference
 # table fc053468f2a1..., release tables a2fc84db / cc549c24 / 33d91929 / efe2d1f8 (estimates, continuous, exposure,
-# multiplicity). The PHASE-B values come from the v1.1 freeze and the config v1.0.2 release; until then every gate fails.
-S30SC_REGISTRY_VERSION <- "1.1"
-S30SC_REGISTRY_SHA256 <- "236f98682a2d8f671601d7eb00ac67cba8a9cc3925c26d75cc23f661f085af1a"  # RETRACK-PIN
-S30SC_REGISTRY_MD_SHA256 <- "c630a1bcf8d7652caaa0e156385a3d0bab237aca47fe0619cc51495b26915f27"  # RETRACK-PIN
+# multiplicity). v1.1: registry 236f98682a2d8f671601d7eb00ac67cba8a9cc3925c26d75cc23f661f085af1a, companion c630a1bcf8d7...,
+# reference table 0e8b4498d852..., release tables 4bd4686a / 1449106f / 49ba39d0 / cf367324 (v102_dv2_a46be6a).
+# The PHASE-B values come from the v1.2 freeze and the config v1.0.3 release; until then every gate fails.
+S30SC_REGISTRY_VERSION <- "1.2"
+S30SC_REGISTRY_SHA256 <- "PHASE-B"
+S30SC_REGISTRY_MD_SHA256 <- "PHASE-B"
 S30SC_V2_MANIFEST_SHA256 <- "bb33a111980913f4ddf97c40872ccdd96dd73accdbdc5c5867954b51aad2c571"
 S30SC_V2_N_FILES <- 24L
-S30SC_REF_TABLE_SHA256 <- "0e8b4498d852fadd26f3c669f37c1fa2834fb0a24f80f3f9c13ebd2fb8c86ecb"  # RETRACK-PIN (the config v1.0.2 release canonical_window_metrics.csv)
+S30SC_REF_TABLE_SHA256 <- "PHASE-B"  # the config v1.0.3 release canonical_window_metrics.csv
 S30SC_X401_SHA256 <- "a533b239852fbe46c8a4ff776754984f4fe1f29c0c4277082487c1546f7acf8a"
 S30SC_COOKIE_MANIFEST_SHA256 <- "0abe20ee9bcf34b422c81202bf58409d133e26834d3d395d8aa608c3b2c19666"
 S30SC_COOKIE_FILE_SHA256 <- c(cookie_response.csv = "329e2455a243a8e393f60bfe600f2f8a267fb03714571432890f7beb488e16d8",
                               animals.csv = "ce66d07475cee8ea384ebbd7b6708c24a83e0aaba04a6a5fa6467914c9fb0163",
                               cookie_windows.csv = "e7e7e27edc6288405b84001aaff524355fd2ae1d5777be34105d656e0c289e1d")
-# Stage 29 config v1.0.2 release tables read for the carry-over rows (release folder v102_dv2_<commit7>/tables)
-S30SC_S29_TABLE_SHA256 <- c(canonical_window_metrics.csv = "0e8b4498d852fadd26f3c669f37c1fa2834fb0a24f80f3f9c13ebd2fb8c86ecb", estimates.csv = "4bd4686afd8a811be273f2e8274bb1a1c6d986bbcabd6f5432988c8fdb161d33", continuous_estimates.csv = "1449106ff483cf8ee19e3e4b3380239343c2fe81aa35ed343322e857ad283dff",
-                            exposure_estimates.csv = "49ba39d066257473fdf8b713fa8003d2201572a179cdb29afd4cb6108f2b1be8", multiplicity.csv = "cf3673241fdd4bc83629f713fe1760e565c3b8324d6bdb5807039d746cf91780")  # RETRACK-PIN
+# Stage 29 config v1.0.3 release tables read for the carry-over rows (release folder v103_dv2_<commit7>/tables)
+S30SC_S29_TABLE_SHA256 <- c(canonical_window_metrics.csv = "PHASE-B", estimates.csv = "PHASE-B", continuous_estimates.csv = "PHASE-B",
+                            exposure_estimates.csv = "PHASE-B", multiplicity.csv = "PHASE-B")
 # frozen code identities (FREEZE_RECORD.csv; the config is gated on its analytic constants, not on its file hash)
 S30SC_CODE_SHA256 <- c("Functions/stage30_movement.R" = "9a368491ff373194a22e6baacd4874bfa260c4e1296e81d9be5863ed6bfde659",
                        "Functions/rfid_canonical_inference.R" = "886d8bc06807b5958482a31449d0b8e5886db106cc7d02f63863d535dc78b92c",
@@ -74,13 +77,13 @@ S30SC_RAW_SEED_SHA256 <- c(
   "B6/E9_SIS_B6_CC3_AnimalPos.csv" = "fe570ca5381cf6b5ff5b18506ef195985499170d50d59c209a6e996a60881727",
   "B6/E9_SIS_B6_CC4_AnimalPos.csv" = "af827417db646c6dc2756aaff3bea01f992813975e92dd5b742c238b016e5549")
 
-# Stage 29 config v1.0.2 release folder (registry stage29_release.stage29_run): .../29_canonical_behavior_releases/v102_dv2_<commit7>
-S30SC_S29_RELEASE_PATTERN <- "/analysis_ready/pipeline/29_canonical_behavior_releases/v102_dv2_([0-9a-f]{7})$"
-S30SC_S29_OUTCOME_VERSION <- "ov2_corrected_workbook"
+# Stage 29 config v1.0.3 release folder (registry stage29_release.stage29_run): .../29_canonical_behavior_releases/v103_dv2_<commit7>
+S30SC_S29_RELEASE_PATTERN <- "/analysis_ready/pipeline/29_canonical_behavior_releases/v103_dv2_([0-9a-f]{7})$"
+S30SC_S29_OUTCOME_VERSION <- "ov3_organ_exclusions"
 # numerics-relevant package versions gated against the Stage 29 release run_manifest (and R.version.string)
 S30SC_GATED_PACKAGES <- c("lme4", "lmerTest", "pbkrtest", "clubSandwich", "Matrix", "reformulas")
 # REAL output root entries that block a REAL run (any earlier REAL output or staging folder, at any commit)
-S30SC_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.1_"
+S30SC_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.2_"
 # lmerTest's silent Kenward-Roger -> Satterthwaite fallback (contest1D / contestMD warning text)
 S30SC_KR_FALLBACK_PATTERN <- "Unable to compute Kenward-Roger"
 # CombZ table columns: the label pre-flight (before outcome contact) never selects CombZ; the outcome read selects only these
@@ -1042,7 +1045,7 @@ s30sc_carry_over <- function(tables_dir, mask_values) {
                              stage30_sex_analysis_equivalent = data.table::fcase(estimand == "slope_sexavg", "sex-averaged slope", estimand == "slope_DiD_F_minus_M", "INT (slope F - M)",
                                                                                  estimand == "slope_Female", "F (slope in females)", estimand == "slope_Male", "M (slope in males)", default = NA_character_))]
   out <- data.table::rbindlist(list(cont_rows, cat_rows), fill = TRUE)
-  out[, `:=`(status = "CARRY_OVER", carry_over_rule = "Stage 29-determined combination: shown with its Stage 29 row as exported (release v1.0.2 / data version v2 / outcome version ov2); never re-tested; no Stage 30 p; not in any Stage 30 family",
+  out[, `:=`(status = "CARRY_OVER", carry_over_rule = "Stage 29-determined combination: shown with its Stage 29 row as exported (release v1.0.3 / data version v2 / outcome version ov3); never re-tested; no Stage 30 p; not in any Stage 30 family",
              values_masked = isTRUE(mask_values))]
   if (isTRUE(mask_values)) for (k in intersect(c("estimate", "se", "df", "ci_low", "ci_high", "p_raw", "se_cr2", "df_cr2", "stage29_p_adjusted_holm"), names(out)))
     data.table::set(out, j = k, value = NA_real_)

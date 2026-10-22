@@ -19,30 +19,32 @@
 
 # ---------------------------------------------------------------- frozen identities (DESIGN 2026-09-29 section 2)
 S30FB_SCHEMA_VERSION <- "1"
-S30FB_BUNDLE_PREFIX <- "s30b_v11"   # s30b_v10 = Stage 30 v1.0_be71e2f on ebb_v101 (outcome version ov1)
+S30FB_BUNDLE_PREFIX <- "s30b_v12"   # s30b_v10 = Stage 30 v1.0_be71e2f on ebb_v101 (ov1); s30b_v11 = v1.1_8f47527 on ebb_v102 (ov2)
 S30FB_STATUS_REAL <- "FROZEN"
 S30FB_STATUS_DRY <- "DRY_RUN_NOT_FOR_USE"
 # s30b_v10 pinned: Stage 30 v1.0_be71e2f (commit be71e2f07bfe..., registry 5c252bf6..., output manifest 77f271ad..., 27 files,
-# OK=48), ebb_v101_20260929_b2ce507 (ec59aa33...), sus dea3804b, combz 1f6a2a69. PHASE-B values: from the Stage 30 v1.1 run.
+# OK=48), ebb_v101_20260929_b2ce507 (ec59aa33...), sus dea3804b, combz 1f6a2a69. s30b_v11 pinned: Stage 30 v1.1_8f47527
+# (commit 8f47527d3815..., registry 236f9868..., output manifest 2bfb4ca4..., 27 files, OK=48), ebb_v102_20261019_677ed97
+# (41b8ce81...), sus 65821453, combz 5acb9a25. PHASE-B values: from the Stage 30 v1.2 run.
 S30FB_STAGE30 <- list(
-  run_name = "v1.1_8f47527",  # RETRACK-PIN (v1.1_<commit7>)
-  run_commit = "8f47527d3815d1305ff049a2f8189f8c4aaccd3c",  # RETRACK-PIN
+  run_name = "PHASE-B",  # v1.2_<commit7>
+  run_commit = "PHASE-B",
   run_mode = "REAL_EXPLORATORY_POST_HOC_CONTEXT",
-  registry_sha256 = "236f98682a2d8f671601d7eb00ac67cba8a9cc3925c26d75cc23f661f085af1a",  # RETRACK-PIN
-  registry_version = "1.1",
-  output_manifest_sha256 = "2bfb4ca4ca5a620bd3c1605e949a68269a80f81c5ce3a564327987924e391559",  # RETRACK-PIN
+  registry_sha256 = "PHASE-B",
+  registry_version = "1.2",
+  output_manifest_sha256 = "PHASE-B",
   output_manifest_n = 27L,
-  status_counts = "OK=48")  # RETRACK-PIN (check after the v1.1 run)
+  status_counts = "OK=48")  # check after the v1.2 run
 S30FB_STAGE29 <- list(
-  bundle_id = "ebb_v102_20261019_677ed97",  # RETRACK-PIN
-  manifest_sha256 = "41b8ce8170de64b739b4c3517e7280d4c1282332d873b75794e674220c6b7ff9")  # RETRACK-PIN
+  bundle_id = "ebb_v103_PHASE-B",
+  manifest_sha256 = "PHASE-B")
 # role in Stage 30 audit/input_hashes.csv -> pinned SHA-256 (the recorded and the on-disk hash must both equal it)
 S30FB_INPUT_SHA256 <- c(
-  "freeze_record:sus_list" = "65821453e64264b55cccdc86db2b161788e09fd1b5a4ee56e2786b513b00f131",  # RETRACK-PIN
+  "freeze_record:sus_list" = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
   "freeze_record:con_list" = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
-  "freeze_record:combz_table" = "5acb9a25a05cb32e44ce9523f9477a0bc307f52287e6d8cbd8d05110b9a40e10",  # RETRACK-PIN
+  "freeze_record:combz_table" = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",
   "inactivity_reference" = "a533b239852fbe46c8a4ff776754984f4fe1f29c0c4277082487c1546f7acf8a",
-  "registry" = "236f98682a2d8f671601d7eb00ac67cba8a9cc3925c26d75cc23f661f085af1a")  # RETRACK-PIN
+  "registry" = "PHASE-B")
 S30FB_W104 <- list(file = "w1_04_gate_values.csv", sha_list = "w1_99_output_sha256.txt",
                    sha256 = "ae80b7e12beb2c4e6beb1570f8f45bd047937f88fcb1b8a207fe023b4efa46ef")
 

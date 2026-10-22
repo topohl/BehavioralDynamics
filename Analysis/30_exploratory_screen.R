@@ -2,8 +2,8 @@
 # Stage 30 - Exploratory outcome screen (Exp9 SIS RFID)
 # MMMSociability -- Analysis/30_exploratory_screen.R
 # ================================================================
-# Runs the FROZEN Stage 30 registry v1.1 (analysis_ready/canonical/stage30_registry/v1.1/stage30_registry_v1.1.json;
-# identical copy docs/stage30/; v1.0 on the corrected outcome, v1.0 ran once as v1.0_be71e2f) exactly once: 48 DISCOVERY hypotheses (F, M, INT; local BH per family,
+# Runs the FROZEN Stage 30 registry v1.2 (analysis_ready/canonical/stage30_registry/v1.2/stage30_registry_v1.2.json;
+# identical copy docs/stage30/; v1.0 on outcome version ov3; v1.0 ran once as v1.0_be71e2f, v1.1 once as v1.1_8f47527) exactly once: 48 DISCOVERY hypotheses (F, M, INT; local BH per family,
 # global BH over the 48 as a descriptive column), 16 POOL ESTIMATION_ONLY entries (no p), every declared sensitivity,
 # leave-one-batch-out refits, animal influence, classification (D, A, B, C) and wording flags, plus the Stage 29
 # carry-over rows. Tier: exploratory, decision basis POST_HOC_CONTEXT; never primary, confirmatory or preregistered.
@@ -12,7 +12,7 @@
 #      analytic constants only, so config documentation edits do not block), frozen code hashes, clean committed
 #      code (REAL), no earlier REAL output or staging folder at any commit (REAL)
 #   1. data gates: data version v2 manifest + 24 files, raw_data seed files, cookie_postEPM_v1 manifest + files, Stage 29
-#      tables, the X4 inactivity reference table; the Stage 29 config v1.0.2 release folder (path, ancestry, manifest, read-only,
+#      tables, the X4 inactivity reference table; the Stage 29 config v1.0.3 release folder (path, ancestry, manifest, read-only,
 #      run_manifest incl. the outcome version) and the R / package versions of that release; the CombZ table header (first line only); the Stage 29
 #      carry-over rows and their count gate (all before any label or outcome contact)
 #   2. measures through Functions/stage30_movement.R (s30mv_*): CC1-CC4 canonical window metrics must equal the Stage 29 v2
@@ -27,10 +27,10 @@
 #
 # RUN MODES (exactly one must be selected explicitly; with neither variable set the driver refuses to run)
 #   REAL (the single registered run): MMM_STAGE30_REAL_RUN = the HEAD commit7 (explicit opt-in) AND
-#     MMM_STAGE30_S29_RELEASE_DIR = the Stage 29 config v1.0.2 release folder. Refuses unless the registry and every
+#     MMM_STAGE30_S29_RELEASE_DIR = the Stage 29 config v1.0.3 release folder. Refuses unless the registry and every
 #     FREEZE_RECORD hash match, the driver and its code are committed and clean, analysis_ready/pipeline/30_exploratory_screen/
-#     holds no v1.1_* output or .tmp_v1.1_* staging folder (any commit), and every gate passes; writes only to
-#     analysis_ready/pipeline/30_exploratory_screen/v1.1_<commit7>/ (staged in .tmp_v1.1_<commit7>/, created before the
+#     holds no v1.2_* output or .tmp_v1.2_* staging folder (any commit), and every gate passes; writes only to
+#     analysis_ready/pipeline/30_exploratory_screen/v1.2_<commit7>/ (staged in .tmp_v1.2_<commit7>/, created before the
 #     label lists are read and never deleted by the driver: an aborted REAL run leaves a documented blocking folder that
 #     needs a user decision; renamed at the end, then made read-only).
 #   DRY (code testing only): MMM_STAGE30_DRY_RUN_DIR = a new folder on C: under <evidence root>/evidence and outside the
@@ -42,7 +42,7 @@
 # Environment:
 #   MMM_STAGE30_REAL_RUN               REAL opt-in: must equal substr(HEAD, 1, 7)
 #   MMM_STAGE30_DRY_RUN_DIR            DRY mode + output folder (must not exist)
-#   MMM_STAGE30_S29_RELEASE_DIR        Stage 29 config v1.0.2 release folder (REAL: required; DRY: pass it, the default is the v1.0 evidence copy)
+#   MMM_STAGE30_S29_RELEASE_DIR        Stage 29 config v1.0.3 release folder (REAL: required; DRY: pass it, the default is the v1.0 evidence copy)
 #   MMM_STAGE30_SCREEN_HELPER          DRY only: explicit path to a (proposed) Functions/stage30_screen.R
 #   MMM_STAGE30_EVIDENCE_ROOT          root of the relative evidence/ paths in FREEZE_RECORD.csv
 #   MMM_STAGE30_ACK_PACKAGE_MISMATCH   "1" = the user explicitly accepts R / package versions differing from the release
@@ -65,13 +65,13 @@ DRY_DIR <- Sys.getenv("MMM_STAGE30_DRY_RUN_DIR"); REAL_OPTIN <- Sys.getenv("MMM_
 if (nzchar(DRY_DIR) && nzchar(REAL_OPTIN)) stop("Both MMM_STAGE30_DRY_RUN_DIR and MMM_STAGE30_REAL_RUN are set: set exactly one.", call. = FALSE)
 if (!nzchar(DRY_DIR) && !nzchar(REAL_OPTIN))
   stop("Refusing to run: no mode selected. DRY (code testing): MMM_STAGE30_DRY_RUN_DIR=<new C: folder under the evidence root>. ",
-       "REAL (the single registered run): MMM_STAGE30_REAL_RUN=<HEAD commit7> and MMM_STAGE30_S29_RELEASE_DIR=<Stage 29 config v1.0.2 release folder>.", call. = FALSE)
+       "REAL (the single registered run): MMM_STAGE30_REAL_RUN=<HEAD commit7> and MMM_STAGE30_S29_RELEASE_DIR=<Stage 29 config v1.0.3 release folder>.", call. = FALSE)
 DRY <- nzchar(DRY_DIR); MODE <- if (DRY) "DRY" else "REAL"
 if (!DRY && !(grepl("^[0-9a-f]{40}$", commit) && identical(REAL_OPTIN, substr(commit, 1, 7))))
   stop("REAL opt-in refused: MMM_STAGE30_REAL_RUN must equal the 7-character HEAD commit of this repo.", call. = FALSE)
 S29_ENV <- Sys.getenv("MMM_STAGE30_S29_RELEASE_DIR")
 if (!DRY && !nzchar(S29_ENV))
-  stop("REAL requires MMM_STAGE30_S29_RELEASE_DIR = the Stage 29 config v1.0.2 release folder (analysis_ready/pipeline/29_canonical_behavior_releases/v102_dv2_<commit7>).", call. = FALSE)
+  stop("REAL requires MMM_STAGE30_S29_RELEASE_DIR = the Stage 29 config v1.0.3 release folder (analysis_ready/pipeline/29_canonical_behavior_releases/v103_dv2_<commit7>).", call. = FALSE)
 
 for (h in c("project_paths.R", "behavior_analysis_config.R", "rfid_event_stream.R", "rfid_binfree_metrics.R", "rfid_canonical_inference.R",
             "stage30_movement.R")) source_mmm_helper(h)
@@ -207,10 +207,10 @@ gate("1-data", "X4 inactivity reference table SHA-256", s30sc_sha(X401) == S30SC
 cz_head <- gsub('^"|"$', "", strsplit(readLines(COMBZ, n = 1L, warn = FALSE), ",", fixed = TRUE)[[1]])
 gate("1-data", "CombZ table header (first line only) has the label and outcome columns", all(c(S30SC_COMBZ_LABEL_COLS, S30SC_COMBZ_OUTCOME_COLS) %in% cz_head),
      paste(length(cz_head), "columns"))
-# Stage 29 config v1.0.2 release folder (G2-05): required in REAL; in DRY enforced whenever the folder is passed explicitly
+# Stage 29 config v1.0.3 release folder (G2-05): required in REAL; in DRY enforced whenever the folder is passed explicitly
 REL_HARD <- !DRY || S29_IS_ARG
 REL_C7 <- s30sc_release_commit(S29_DIR)
-gate("1-release", "Stage 29 folder = .../29_canonical_behavior_releases/v102_dv2_<commit7> (registry stage29_release)", !is.na(REL_C7), S29_DIR, hard = REL_HARD)
+gate("1-release", "Stage 29 folder = .../29_canonical_behavior_releases/v103_dv2_<commit7> (registry stage29_release)", !is.na(REL_C7), S29_DIR, hard = REL_HARD)
 gate("1-release", "Stage 29 release commit is an ancestor of HEAD (git merge-base --is-ancestor)", !is.na(REL_C7) && git_ok("merge-base", "--is-ancestor", REL_C7, "HEAD"),
      paste(REL_C7, "->", commit), hard = REL_HARD)
 REL_MAN <- file.path(S29_DIR, "audit", "output_manifest.csv"); REL_RUN <- file.path(S29_DIR, "audit", "run_manifest.csv")
@@ -219,7 +219,7 @@ gate("1-release", "release audit/output_manifest.csv lists the 5 carried tables 
 ro <- vapply(file.path(S29_TABLES, names(S30SC_S29_TABLE_SHA256)), function(p) file.exists(p) && file.access(p, 2L) != 0L, TRUE)
 gate("1-release", "the 5 carried release tables are read-only", all(ro), paste(names(S30SC_S29_TABLE_SHA256)[!ro], collapse = ","), hard = REL_HARD)
 RM <- if (file.exists(REL_RUN)) fread(REL_RUN, colClasses = "character") else NULL
-gate("1-release", "release run_manifest: RELEASE mode, git_commit = folder commit7, data manifest = v2 (bb33a111), outcome version ov2",
+gate("1-release", "release run_manifest: RELEASE mode, git_commit = folder commit7, data manifest = v2 (bb33a111), outcome version ov3",
      !is.null(RM) && identical(RM$run_mode[1], "RELEASE") && !is.na(REL_C7) && startsWith(RM$git_commit[1], REL_C7) &&
        identical(RM$data_manifest_sha256[1], S30SC_V2_MANIFEST_SHA256) && identical(RM$outcome_version[1], S30SC_S29_OUTCOME_VERSION),
      REL_RUN, hard = REL_HARD)
