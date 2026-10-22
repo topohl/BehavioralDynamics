@@ -60,7 +60,7 @@ cat("1. pinned bytes\n")
 shared <- intersect(names(s32$S32_FROZEN_CODE_SHA256), names(s30$S30SC_CODE_SHA256))
 check(length(shared) == 4L && identical(s32$S32_FROZEN_CODE_SHA256[shared], s30$S30SC_CODE_SHA256[shared]),
       "S32_FROZEN_CODE_SHA256 and S30SC_CODE_SHA256 must pin the four shared files to the same sha256")
-# Stage 32 v1.3 (addendum A3) pins the exporter as the s30b_v12 / 29b / 29c v1.2 runs leave it (PHASE-B until then); the v1.1
+# Stage 32 v1.3 (addendum A3) pins the exporter as the s30b_v12 / 29b / 29c v1.2 runs leave it (6bb4ce9e, the file at 660e2f6); the v1.1
 # pin of the same file (db396fcd, the file at 5394f2f) and the v1.2 pin (15509cb1, the file at 5482c43) are checked at their
 # run commits in section 3.
 S32_V11_EXPORTER_SHA256 <- "db396fcd456e11e33908ecbb04233d9c4acaec960373d515cdcfba2a8fd0c05c"
