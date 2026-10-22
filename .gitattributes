@@ -16,7 +16,11 @@ docs/stage30/STAGE30_REGISTRY_v1.0.md eol=crlf
 # S30SC_REGISTRY_SHA256 / S30SC_REGISTRY_MD_SHA256 pin those bytes.
 docs/stage30/stage30_registry_v1.1.json eol=crlf
 docs/stage30/STAGE30_REGISTRY_v1.1.md eol=crlf
-# Frozen configuration (v1.0.2 since 2026-10-19): the R file sha256 491d4146... recorded in docs/STAGE29_RELEASE_v1.0.2_ov2.md.
+# Stage 30 registry v1.2 (built in Phase B' by Analysis/_supporting/stage30_registry_v1_2.R --build, which writes CRLF).
+docs/stage30/stage30_registry_v1.2.json eol=crlf
+docs/stage30/STAGE30_REGISTRY_v1.2.md eol=crlf
+# Frozen configuration (v1.0.2 from 2026-10-19: R file sha256 491d4146..., docs/STAGE29_RELEASE_v1.0.2_ov2.md; v1.0.3 from its
+# Phase B' freeze, docs/STAGE29_RELEASE_v1.0.3_ov3.md).
 Functions/behavior_analysis_config.R eol=lf
 # Stage 33 estimation plan v1.0, frozen: S33_PLAN (Functions/stage33_run.R) pins its LF sha256; the module C expected
 # values keep the CRLF bytes their pins were computed on.
