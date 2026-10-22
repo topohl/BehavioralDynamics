@@ -1,6 +1,6 @@
 # Stage 29 release on outcome version ov3: config v1.0.3 (narrowed organ exclusions)
 
-Status: PREPARED (2026-10-22); the run follows the Phase B' order below. Nothing analytic changes.
+Status: RELEASE completed on 2026-10-22, run `v103_dv2_78a6c60`, bundle `ebb_v103_20261022_26de745`. Nothing analytic changes.
 
 ## What this release is
 
@@ -17,8 +17,8 @@ The frozen Stage 29 characterisation rerun on the outcome of 2026-10-21 (erratum
 
   The ov3 table hash comes from two sandbox producer runs (byte-identical) on the installed workbook; the parity gate against the workbook passed (117 animals, max |CombZ difference| 5e-15, 0 group mismatches).
 - **Data version.** Unchanged: `v2_cage_label_correction_2026-09-28` (dv2).
-- **Stage 29 run.** `analysis_ready/pipeline/29_canonical_behavior_releases/v103_dv2_<commit7>/` (Phase B').
-- **Bundle.** `ebb_v103_<date>_<commit7>`; supersedes `ebb_v102_20261019_677ed97`.
+- **Stage 29 run.** `analysis_ready/pipeline/29_canonical_behavior_releases/v103_dv2_78a6c60/`.
+- **Bundle.** `ebb_v103_20261022_26de745`; supersedes `ebb_v102_20261019_677ed97`.
 - **Preserved unchanged as provenance:** configs v1.0.0 to v1.0.2, bundles ebb_v100 to ebb_v102, every earlier Stage 29 run, and the v1 and v2 CombZ tables (archived with receipts).
 
 ## Gates
@@ -44,3 +44,4 @@ No new gate: the v1.0.2 gates bind whichever outcome version is the release (Sta
   1 negative eigenvalue, optimizers disagree; it converged on ov2). Its rows are reported FAILED as registered; nothing was changed
   to make it converge. Singular fits: 55 (ov2: 53), retained and flagged. canonical_window_metrics `232446be...`, output manifest
   `cfb29e73...`, run inputs `f1639058...` (pin list `stage29_v103`).
+- Bundle `ebb_v103_20261022_26de745` (Stage 16b at `26de745`; manifest `c82a3957...`). The runs downstream of it are listed in `docs/BEHAVIOR_OUTPUT_ACTIVATION_RECORD.md` (2026-10-22).

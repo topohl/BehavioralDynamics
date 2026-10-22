@@ -240,6 +240,9 @@ reference, so the female threshold moves to −0.321735613; OR434 moves from SUS
 to RES (38 SUS). Components present: 1 animal with four, 4 with five, 112 with
 six. The producer (version 2) is unchanged; its pin `MMM_COMBZ_WORKBOOK_SHA256`
 moved to the workbook `7471c57d…` (outcome version ov3, configuration v1.0.3).
+The animal-level table is SHA-256 `ac6d6693…` (2026-10-22); the version 2 tables
+(`5acb9a25…`) are archived with a receipt under
+`analysis_ready/history/retired/later_outcome_combz_v2_5acb9a25/`.
 
 ---
 

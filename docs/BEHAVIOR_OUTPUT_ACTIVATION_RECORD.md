@@ -1505,3 +1505,29 @@ sha256 `a5936ce2...`). Producer version 2 (`Analysis/build_later_outcome_combz.R
 passed for all 117 animals (CombZ max difference 7e-15; every component and outcome label exact). New animal-level table
 `5acb9a25...`: CON 24 / RES 54 / SUS 39; 2, 10 and 105 animals with four, five and six components. Definition:
 `docs/COMBZ_CANONICAL_DEFINITION.md` section 4c.
+
+## 2026-10-22 outcome version ov3: narrowed organ exclusions (erratum E14)
+
+By user decision (2026-10-21/22) the seven adrenals with only a piece missing or broken and OR414's spleen are scored again
+(SISanalyzer 495ca71, workbook `7471c57d...`); OR434 moves from SUS to RES (CON 24 / RES 55 / SUS 38; RFID cohort 24 / 52 / 35).
+Every registered analysis was rerun on this outcome under configuration v1.0.3, with no analytic change (the CONTROL rehearsal
+reproduced all 23 v102 tables byte for byte with the v1.0.3 code).
+- CombZ producer version 2 live on the new workbook: table `ac6d6693...`; the ov2 tables are archived with a receipt under
+  `analysis_ready/history/retired/later_outcome_combz_v2_5acb9a25/`.
+- Stage 01 (only OR434's `Group` changes), Stage 08 (sandbox, then live; core tables identical apart from OR434's group; pins
+  `docs/frozen_output_pins/stage08_hmm_states_20261022.csv`), Stage 09 (both resolutions). Guard backups:
+  `_migration_control/pinned_inputs_before_stage0{1,8,9}_20261022_*`.
+- Stage 29 release `v103_dv2_78a6c60` (233 models; `S3|TR|shared_zone_use` FAILED under the registered failure rule and is
+  reported as such; 55 singular fits flagged) and bundle `ebb_v103_20261022_26de745`; post hoc 29b and 29c `v1.2_bd6d205`;
+  Stage 30 `v1.2_30c7000` (OK=48) and `s30b_v12_20261022_660e2f6`.
+- Stage 32 `v1.3_aff7c47` under addendum A3 (frozen at bf14319): H01-H13 fitted, none rejected, as in v1.2; the auxiliary fit
+  `C_CZ_PHASExCC|shared_zone_use` FAILED (not converged, optimizers disagree).
+- Stage 33 `v1.0_ABCDE_3bafe26` under addendum 2 (frozen at 8360749): 108 of 108 hard gates; GB-14b, GA-11 and GA-15 recorded as
+  not held, as in 3f99d4b. A first attempt at 887891d stopped at GB-13 before writing anything: the workbook gap completion of
+  2026-10-20 had restored the IDs OR419 and OR430 on the two OFT rows coded Y8G0 and I1E6, which the plan names as dropped for
+  lacking an ID. Both rows still carry no OFT value; 3bafe26 checks that instead (a plan reading in `S33B_DEVIATIONS`), so no
+  analysed value changes.
+- Stage 14 sandbox at 3bafe26 (independent validation 32/32; 2,655 fixed feature columns identical, only OR434's group changes),
+  promoted with backup `_migration_control/stage14_before_rerun_20261022` (record `stage14_20261022.csv`); then
+  `fsb_v6_20261022_26e7f43` (156/156 gates).
+Earlier runs and bundles stay. Protection: `docs/PROTECTED_OUTPUTS.md`.

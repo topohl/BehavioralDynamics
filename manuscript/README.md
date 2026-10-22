@@ -21,10 +21,10 @@ because the frozen configurations cite it; read it with `docs/MANUSCRIPT_ANALYSI
 
 Under `analysis_ready/canonical/` on the project root:
 
-- `behavior_bundle/ebb_v102_20261019_677ed97/`: the Stage 29 release bundle of the corrected outcome (writer: Stage 16b).
+- `behavior_bundle/ebb_v103_20261022_26de745/`: the Stage 29 release bundle of outcome version ov3 (writer: Stage 16b).
   Figure 1, ED5 and ED9 are rendered from it.
-- `figure_support_bundle/` (writer: Stage 16c) and `stage30_figure_bundle/` (writer: Stage 30b); current `fsb_v5_20261019_8212df4` and
-  `s30b_v11_20261019_5482c43`. Since v3 (`docs/FIGURE_SUPPORT_BUNDLE_v3.md`) the figure-support bundle also carries the Stage 14
+- `figure_support_bundle/` (writer: Stage 16c) and `stage30_figure_bundle/` (writer: Stage 30b); current `fsb_v6_20261022_26e7f43` and
+  `s30b_v12_20261022_660e2f6`. Since v3 (`docs/FIGURE_SUPPORT_BUNDLE_v3.md`) the figure-support bundle also carries the Stage 14
   domain-heatmap source table and the HMM figure tables, for manuscript candidates.
 - `later_outcome_combz/tables/`: the later outcome CombZ and the CON/RES/SUS classification
   (`Analysis/build_later_outcome_combz.R`, `docs/COMBZ_CANONICAL_DEFINITION.md`).

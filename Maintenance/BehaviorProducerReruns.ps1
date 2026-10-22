@@ -4,13 +4,16 @@
 # retained original stays as it was. docs/behavior_output_producer_reruns/
 # holds one CSV per reviewed rerun, applied in file-name order, with columns
 # group, target_root_rel, target_file, prior_sha256 ('' for an added file),
-# sha256 and change.
+# sha256 and change. Evidence tables kept beside the records (comparisons,
+# validations, protection reconciliations) have no target_file column and are skipped.
 
 function Import-BehaviorProducerReruns([string] $RerunDir) {
   $map = @{}
   if (-not (Test-Path -LiteralPath $RerunDir -PathType Container)) { return $map }
   foreach ($f in @(Get-ChildItem -LiteralPath $RerunDir -Filter '*.csv' -File | Sort-Object Name)) {
-    foreach ($r in @(Import-Csv -LiteralPath $f.FullName)) {
+    $rows = @(Import-Csv -LiteralPath $f.FullName)
+    if ($rows.Count -and $rows[0].PSObject.Properties.Name -notcontains 'target_file') { continue }
+    foreach ($r in $rows) {
       if (-not $r.group -or -not $r.target_file -or $r.sha256 -notmatch '^[0-9a-fA-F]{64}$' -or
           ($r.prior_sha256 -and $r.prior_sha256 -notmatch '^[0-9a-fA-F]{64}$')) {
         throw "Malformed producer rerun record in $($f.Name)"

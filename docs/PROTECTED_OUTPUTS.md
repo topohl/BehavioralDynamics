@@ -128,3 +128,11 @@ the new runs `32_behavior_exposure_adaptation/v1.2_7737eaa` (28) and `posthoc_co
 the read-only copy of Stage 32 addendum A2 (2), the Exp9_manuscript s30 candidate receipt re-rendered with house-style
 keys (1) and the publication registry as 7c1016a left it three minutes after the 18:42 check (1). Record:
 `docs/behavior_output_producer_reruns/corrected_outcome_20261019_round2_protection_reconciliation.csv` and `.json`.
+
+Outcome version ov3 round (2026-10-22): reference run `vpo_t1_20261022_0919_c22ce6c` (PASS, 3,335 checks); end check
+`vpo_t1_20261022_1418_c5758a0` against it (baseline unchanged): 11 of 12 content checks PASS (545 registered-run files,
+canonical bundles and manuscript imports intact); frozen_pins reported 123 pins against the expected 121 (the new ov3 pin
+lists; the expectation is now 123). baseline_diff reports 538 paths, all within the authorized rerun (Stage 01, 08 and 09
+outputs, the CombZ tables and their ov2 archive, config v1.0.3, and the new runs and bundles). Record:
+`docs/behavior_output_producer_reruns/organ_exclusions_20261022_protection_reconciliation.csv` and `.json`. Stage 14's 374
+files have their own hash record (`stage14_20261022.csv`).
