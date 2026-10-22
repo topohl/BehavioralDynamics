@@ -175,12 +175,32 @@ if (!in_work_tree || shallow) {
   current <- list(
     list(what = "Stage 32 numeric code since the aborted execution", commit = s32$S32_ABORTED$commit, files = s32$S32_NUMERIC_CODE),
     list(what = "Stage 29 config v1.0.3 release (run v103_dv2_78a6c60)", commit = "78a6c60b60654a14af2cee70acee714bf99bea06", files = set29),
-    list(what = "Stage 30 (run v1.2)", commit = PENDING, files = c(set30, "docs/stage30/stage30_registry_v1.2.json")),
+    list(what = "Stage 30 (run v1.2_30c7000)", commit = "30c7000f3e03e293369ea8c02d5dbf2a5b8e8284", files = c(set30, "docs/stage30/stage30_registry_v1.2.json")),
     list(what = "Stage 30 figure bundle (s30b_v12)", commit = PENDING, files = set30b),
-    list(what = "Stage 29b (run v1.2_bd6d205)", commit = "bd6d205349bcf9760694dd0d530e316b72b54302", files = set29b),
-    list(what = "Stage 29c (run v1.2_bd6d205)", commit = "bd6d205349bcf9760694dd0d530e316b72b54302", files = set29c),
+    # 29b / 29c v1.2 ran before the Stage 30 v1.2 run filled the S30FB_* constants of the exporter they source: its functions
+    # are compared, the rest of each set by git blob
+    list(what = "Stage 29b (run v1.2_bd6d205)", commit = "bd6d205349bcf9760694dd0d530e316b72b54302", files = set29b,
+         functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29c (run v1.2_bd6d205)", commit = "bd6d205349bcf9760694dd0d530e316b72b54302", files = set29c,
+         functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 32 (run v1.3)", commit = PENDING, files = set32))
-  for (cs in current) if (identical(cs$commit, PENDING)) note_pending(cs$what) else unchanged_since(cs$commit, cs$files, cs$what)
+  # top-level function definitions of a file (name -> deparsed body), to compare a file whose constants changed after a run
+  fun_defs <- function(lines) {
+    ex <- as.list(parse(text = lines, keep.source = FALSE))
+    fx <- Filter(function(e) is.call(e) && identical(e[[1]], as.name("<-")) && is.name(e[[2]]) && is.call(e[[3]]) &&
+                   identical(e[[3]][[1]], as.name("function")), ex)
+    stats::setNames(vapply(fx, function(e) paste(deparse(e[[3]], width.cutoff = 500L), collapse = "\n"), ""),
+                    vapply(fx, function(e) as.character(e[[2]]), ""))
+  }
+  for (cs in current) {
+    if (identical(cs$commit, PENDING)) { note_pending(cs$what); next }
+    unchanged_since(cs$commit, setdiff(cs$files, cs$functions_only), cs$what)
+    for (f in cs$functions_only) {
+      then <- fun_defs(git("show", paste0(cs$commit, ":", f))); now <- fun_defs(readLines(f, warn = FALSE))
+      check(length(now) > 0L && identical(then, now), paste0(cs$what, ": the functions of ", f, " differ from ", substr(cs$commit, 1, 7)))
+      ok(sprintf("%s: %d functions of %s unchanged since %s (constants filled later)", cs$what, length(now), f, substr(cs$commit, 1, 7)))
+    }
+  }
 
   cat("\n4. registry copies\n")
   regs <- list(
