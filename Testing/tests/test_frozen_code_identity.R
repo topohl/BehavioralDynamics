@@ -50,8 +50,8 @@ pending <- character()
 note_pending <- function(what) { pending <<- c(pending, what); cat("  pending:", what, "\n") }
 # The frozen configuration R file (LF bytes; .gitattributes eol=lf). v1.0.1: f34c7624... (docs/STAGE29_RELEASE_v1.0.1_dv2.md),
 # checked at its release commit in section 3. v1.0.2: 491d4146... (docs/STAGE29_RELEASE_v1.0.2_ov2.md), checked at its release
-# commit in section 3. v1.0.3: the draft (frozen_on PHASE-B) until the freeze writes the frozen file (docs/STAGE29_RELEASE_v1.0.3_ov3.md).
-CONFIG_R <- list(version = "1.0.3", sha256 = "a215c787ae38d49fa978c95c2e0efb8b23ef0da12c39b9863096ed91a6afb40a")
+# commit in section 3. v1.0.3: the frozen file (frozen_on 2026-10-22, commit 494e877; docs/STAGE29_RELEASE_v1.0.3_ov3.md).
+CONFIG_R <- list(version = "1.0.3", sha256 = "ab322542446b7b66040f80f3f6499164b2c34048a04b0e4d36f8686d689c0dfd")
 CONFIG_R_V102 <- list(commit = "a46be6a288032d97392a5f16f8eb81d7d1bd2890", sha256 = "491d41464a0098538a3ebb68899ec869e0b4c345e54473de90de29e250686bb7")
 CONFIG_R_V101 <- list(commit = "b2ce5072ccbfd94e203fa7efa614dcc11e623337", sha256 = "f34c762488279f38322f649d2ac6398ebb1f820675436b610cd48417f98fcb2d")
 
@@ -75,7 +75,7 @@ byte_pins <- c(s32$S32_FROZEN_CODE_SHA256,
                "docs/stage30/stage30_registry_v1.2.json" = s30$S30SC_REGISTRY_SHA256,
                "docs/stage30/STAGE30_REGISTRY_v1.2.md" = s30$S30SC_REGISTRY_MD_SHA256,
                # a literal: Testing/audits/verify_protected_outputs.R reads this pin by regular expression
-               "Functions/behavior_analysis_config.R" = "a215c787ae38d49fa978c95c2e0efb8b23ef0da12c39b9863096ed91a6afb40a")
+               "Functions/behavior_analysis_config.R" = "ab322542446b7b66040f80f3f6499164b2c34048a04b0e4d36f8686d689c0dfd")
 check(identical(unname(byte_pins[["Functions/behavior_analysis_config.R"]]), CONFIG_R$sha256), "the configuration byte pin must equal CONFIG_R")
 for (f in names(byte_pins)[byte_pins == PENDING]) note_pending(paste("byte pin of", f))
 byte_pins <- byte_pins[byte_pins != PENDING]
