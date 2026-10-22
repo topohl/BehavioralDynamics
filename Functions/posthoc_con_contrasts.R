@@ -31,9 +31,9 @@
 PHC_VERSION <- "1.2"
 PHC_REGISTRY <- list(
   version = "1.2", file = "POSTHOC_CON_CONTRASTS_REGISTRY_v1.2.md", repo_path = "docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.2.md",
-  sha256 = "PHASE-B",
+  sha256 = "443845e2e24bafe2027cb3da278ed89d48778fd3ca4a6dbadc1f384ca8fa52a4",
   canonical_rel = file.path("canonical", "posthoc_con_contrasts_registry", "v1.2"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+  freeze_commit = "d1a33f43d0690fda9f7540be9ab893eb8a6526a7", frozen_at = "2026-10-22T12:30:43+0200")
 PHC_STAGE29 <- list(bundle_id = "ebb_v103_20261022_26de745",
                     manifest_sha256 = "c82a3957aac328c170f38f86994b8f65a77eda3aa6c5316ce6bf9b2ec915a71a",
                     a1_file = "A1_animal_cc1.csv", a1_sha256 = "1cd8eb2521f6c6040650a3430c94ae9a55906088ab6e242a9437e959a8010b04",

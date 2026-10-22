@@ -27,9 +27,9 @@
 PMF_VERSION <- "1.2"
 PMF_REGISTRY <- list(
   version = "1.2", file = "POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.2.md", repo_path = "docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.2.md",
-  sha256 = "PHASE-B",
+  sha256 = "168a01a7e148b981a969258803ddf79c567b00da4776c07e71dc158b578d0c72",
   canonical_rel = file.path("canonical", "posthoc_movement_combz_fit_registry", "v1.2"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+  freeze_commit = "82dfabf220ee0282e3374f160e4480b1d9b63195", frozen_at = "2026-10-22T12:30:56+0200")
 PMF_STAGE29 <- list(bundle_id = "ebb_v103_20261022_26de745",
                     manifest_sha256 = "c82a3957aac328c170f38f86994b8f65a77eda3aa6c5316ce6bf9b2ec915a71a",
                     a2_file = "A2_prediction_animals.csv", a2_sha256 = "5cd574a964973e3601a5ed1078b81bcc4f88bce3fa6ecd5b148d85c6359a78a4")
