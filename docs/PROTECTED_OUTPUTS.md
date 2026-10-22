@@ -135,4 +135,5 @@ canonical bundles and manuscript imports intact); frozen_pins reported 123 pins 
 lists; the expectation is now 123). baseline_diff reports 538 paths, all within the authorized rerun (Stage 01, 08 and 09
 outputs, the CombZ tables and their ov2 archive, config v1.0.3, and the new runs and bundles). Record:
 `docs/behavior_output_producer_reruns/organ_exclusions_20261022_protection_reconciliation.csv` and `.json`. Stage 14's 374
-files have their own hash record (`stage14_20261022.csv`).
+files have their own hash record (`stage14_20261022.csv`). Closing check `vpo_t1_20261022_1428_ee2a75c` against the 14:18
+snapshot, after the records and the output index were refreshed: PASS (3,641 checks, 123 frozen pins); the next round's reference.
