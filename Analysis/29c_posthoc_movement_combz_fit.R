@@ -1,11 +1,11 @@
 # ================================================================
-# Stage 29c - post hoc per-sex least-squares display line, CombZ on early movement (registry v1.1)
+# Stage 29c - post hoc per-sex least-squares display line, CombZ on early movement (registry v1.2)
 # MMMSociability -- Analysis/29c_posthoc_movement_combz_fit.R
 # ================================================================
 # POST HOC descriptive display (decision basis USER_REQUEST_AFTER_DESCRIPTIVE_INSPECTION, 2026-10-12). Implements exactly
-# docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.1.md (registry v1.0 on the corrected outcome; FROZEN before any fit; read-only
-# copy on S: at analysis_ready/canonical/posthoc_movement_combz_fit_registry/v1.1/). It adds no test and changes no registered
-# result. v1.0 ran once as v1.0_fd61cd9 (ebb_v101).
+# docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.2.md (registry v1.0 on outcome version ov3; FROZEN before any fit; read-only
+# copy on S: at analysis_ready/canonical/posthoc_movement_combz_fit_registry/v1.2/). It adds no test and changes no registered
+# result. v1.0 ran once as v1.0_fd61cd9 (ebb_v101), v1.1 once on ebb_v102 (outcome version ov2).
 #   2 fits (Female, Male) of observed_CombZ ~ Movement_mean on A2_prediction_animals of the pinned Stage 29 bundle; the fitted line on a
 #   101-point grid over each sex's observed range with its pointwise 95% confidence band; coefficients without t or P.
 #   All code is in Functions/posthoc_movement_combz_fit.R.

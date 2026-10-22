@@ -1,11 +1,11 @@
 # ================================================================
-# Stage 29b - post hoc CON / RES / SUS contrasts, first active phase after CC1 (registry v1.1)
+# Stage 29b - post hoc CON / RES / SUS contrasts, first active phase after CC1 (registry v1.2)
 # MMMSociability -- Analysis/29b_posthoc_con_contrasts.R
 # ================================================================
 # POST HOC exploratory (decision basis USER_REQUEST_AFTER_DESCRIPTIVE_INSPECTION, 2026-09-30). Implements exactly
-# docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.1.md (registry v1.0 on the corrected outcome; FROZEN before any fit; read-only copy
-# on S: at analysis_ready/canonical/posthoc_con_contrasts_registry/v1.1/). It changes none of the frozen Stage 29 families
-# or results. v1.0 ran once as v1.0_7f1da1f (ebb_v101).
+# docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.2.md (registry v1.0 on outcome version ov3; FROZEN before any fit; read-only copy
+# on S: at analysis_ready/canonical/posthoc_con_contrasts_registry/v1.2/). It changes none of the frozen Stage 29 families
+# or results. v1.0 ran once as v1.0_7f1da1f (ebb_v101), v1.1 once on ebb_v102 (outcome version ov2).
 #   4 fits (crossing_rate, shared_zone_use x Female, Male) of y ~ Batch + group + (0 + conCage | CageEpisodeID) +
 #   (0 + sisCage | CageEpisodeID) on A1_animal_cc1 of the pinned Stage 29 bundle (PHC_STAGE29); batch-balanced CON / RES / SUS means (KR CI) and RES - CON,
 #   SUS - CON, SUS - RES (KR t, Holm m = 3 per measure x sex); sensitivity with one common cage variance; diagnostics.
