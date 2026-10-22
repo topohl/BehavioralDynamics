@@ -2,12 +2,15 @@
 # Frozen-input guard
 # MMMSociability
 # ================================================================
-# The registered runs recorded the sha256 of every input they read; the current runs (corrected outcome, 2026-10-19)
-# are listed in MMM_FROZEN_PIN_LISTS below (Stage 29 v102, 29b and 29c v1.1, Stage 30 v1.1, Stage 32 v1.2). The lists
-# of the earlier runs (v101, 29b/29c/30 v1.0, Stage 32 v1.1) stay in their run folders but no longer guard the inputs.
+# The registered runs recorded the sha256 of every input they read; the current runs are listed in MMM_FROZEN_PIN_LISTS
+# below. Outcome version ov3 (2026-10-22): the Stage 29 v102, Stage 30 v1.1 and Stage 32 v1.2 lists left the guard after
+# Stage 01 and 09 were rerun (they pin the ov2 CombZ table, the Stage 01 10-min table and the Stage 09 ladder input);
+# 29b / 29c v1.1 leave when ebb_v103 rewrites the bundle registry; each ov3 run is added after it runs. The lists of the
+# earlier runs (v101, v102, 29b/29c/30 v1.0 and v1.1, Stage 32 v1.1 and v1.2) stay in their run folders but no longer
+# guard the inputs.
 # Output pin lists in the repository (paths relative to the repository root) pin outputs that no run recorded:
 #   Stage 08 HMM outputs     docs/frozen_output_pins/stage08_hmm_states_20261022.csv (the 72 live files of
-#                            analysis_ready/analyses/hmm_states/{10min,5min}, rerun 2026-10-19; historical pins and backups retained)
+#                            analysis_ready/analyses/hmm_states/{10min,5min}, rerun 2026-10-22; historical pins and backups retained)
 # Some of those inputs are ordinary outputs that a producer stage rewrites in place:
 #   Stage 01  analysis_ready/foundations/behavior_metrics/10min_based/all_behavior_metrics.csv
 #   Stage 08  analysis_ready/analyses/hmm_states/{10min,5min}/... (every file)
@@ -28,15 +31,12 @@
 # The CombZ producer (Analysis/build_later_outcome_combz.R) is pinned by its git blob and therefore cannot call it.
 # ================================================================
 
-# Current mutable inputs are bound to the corrected-outcome release.
+# Current mutable inputs are bound to the release of the bound outcome version (ov3 since 2026-10-22).
 # Earlier registered runs and their input lists are retained; replacement
 # receipts preserve the former producer outputs under _migration_control.
 MMM_FROZEN_PIN_LISTS <- c(
   stage29c_v11 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.1_5482c43/audit/input_hashes.csv",
-  stage29b_v11 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.1_5482c43/audit/input_hashes.csv",
-  stage30_v11 = "analysis_ready/pipeline/30_exploratory_screen/v1.1_8f47527/audit/input_hashes.csv",
-  stage29_v102 = "analysis_ready/pipeline/29_canonical_behavior_releases/v102_dv2_a46be6a/audit/run_inputs.csv",
-  stage32_v12 = "analysis_ready/pipeline/32_behavior_exposure_adaptation/v1.2_7737eaa/audit/input_hashes.csv")
+  stage29b_v11 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.1_5482c43/audit/input_hashes.csv")
 # Same format (input = absolute path on the recorded root, sha256), read from the repository: always present, so the
 # protection cannot be lost with a file on the data drive. Like every pin list, they apply only on the recorded root.
 MMM_REPO_PIN_LISTS <- c(
