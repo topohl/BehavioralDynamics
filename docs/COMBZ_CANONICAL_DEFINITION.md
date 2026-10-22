@@ -228,6 +228,19 @@ animal-level table is SHA-256 `5acb9a25…` (2026-10-19); the version 1 tables
 `combz_as_recorded` keeps the former `zScore` CombZ in both versions. §4a still
 holds: the components are computed in the workbook, not here.
 
+### 4d. Version 2 on the workbook of 2026-10-21 (narrowed organ exclusions)
+
+The recorded weights showed that only a missing whole gland lowers the organ
+weight (adrenals with a piece missing or broken: −3%, 95% CI −17 to +15%; one
+gland missing: −54%). SISanalyzer `workbook_corrections` 18-20 therefore score
+the seven adrenals with a piece missing or broken (OQ764, 1546, OR414, OR416,
+OR425, OR429, OR434) and OR414's spleen again; OQ750's and OR419's adrenals and
+OR419's spleen stay unscored. OR414 and OR416 (CON) return to the female
+reference, so the female threshold moves to −0.321735613; OR434 moves from SUS
+to RES (38 SUS). Components present: 1 animal with four, 4 with five, 112 with
+six. The producer (version 2) is unchanged; its pin `MMM_COMBZ_WORKBOOK_SHA256`
+moved to the workbook `7471c57d…` (outcome version ov3, configuration v1.0.3).
+
 ---
 
 ## 5. Later outcome classification (CON / RES / SUS)

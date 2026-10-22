@@ -66,7 +66,7 @@ check(identical(MMM_COMBZ_SOURCE_WORKBOOK_SHA256,
                 "bf257c2c8b77fa35e2a8068ff19e3053b4fe83c61f7c20d5a9434a20f829e33d"),
       "the pinned source-workbook hash changed")
 check(identical(MMM_COMBZ_WORKBOOK_SHA256,
-                "30ab408cb0539b6c85ab7242d9bf5d09312210ccb149d58c3e9775c252c12efa"),
+                "7471c57dbb15528462c29f64944c6f2f53fe6e705e1f254477f787825ff12eef"),
       "the pinned corrected-workbook hash changed")
 check(any(grepl("wb\\s*<-\\s*mmm_combz_workbook\\(", prod)),
       "the producer must read the corrected workbook through mmm_combz_workbook()")
@@ -215,14 +215,16 @@ if (!have_out) {
   check(d <= 1e-12,
         paste0("CombZ is not the unweighted mean of the six components (max diff ",
                format(d), ")"))
-  # Since 2026-10-16 damaged, missing and blank organ weights carry no score:
-  # 104 animals have six components, 11 five and 2 four (OR414, OR419). Before,
-  # 2 animals had five and the rest six.
+  # Since 2026-10-21 only OQ750's and OR419's adrenals (one gland missing),
+  # OR419's spleen and the blank adrenal weights (00314, OR126) carry no organ
+  # score: 112 animals have six components, 4 five and 1 four (OR419).
+  # 2026-10-16 to 2026-10-21 every damaged organ was unscored (2 / 10 / 105);
+  # before 2026-10-16, 2 animals had five and the rest six.
   check(all(a$n_components_present %in% 4:6),
         "every animal must have four to six components present")
   n_by <- table(factor(a$n_components_present, levels = 4:6))
-  check(identical(as.integer(n_by), c(2L, 10L, 105L)),
-        paste0("expected 2 / 10 / 105 animals with 4 / 5 / 6 components, got ",
+  check(identical(as.integer(n_by), c(1L, 4L, 112L)),
+        paste0("expected 1 / 4 / 112 animals with 4 / 5 / 6 components, got ",
                paste(as.integer(n_by), collapse = " / ")))
   ok(paste0("CombZ = unweighted mean of six components (max diff ", format(d), ")"))
 
@@ -236,7 +238,10 @@ if (!have_out) {
   # corrections 09-14: batch 1 novel-object D2, damaged and blank organ weights
   # unscored, female corticosterone reference rebuilt; OQ765 kept): Female
   # -0.333634857, Male -0.433242738; OQ750, OQ752, OR419 and OR434 RES -> SUS.
-  EXPECT <- c(Male = -0.433242738233, Female = -0.333634856715)
+  # 2026-10-21 (workbook corrections 18-20: adrenals with only a piece missing
+  # or broken and OR414's spleen scored again; OR414 and OR416 back in the
+  # female CON reference): Female -0.321735613, Male unchanged; OR434 SUS -> RES.
+  EXPECT <- c(Male = -0.433242738233, Female = -0.321735612970)
   for (sx in names(EXPECT)) {
     got <- thr$susceptibility_threshold[thr$Sex == sx]
     check(length(got) == 1L, paste0("no threshold row for Sex=", sx))
@@ -247,7 +252,7 @@ if (!have_out) {
   check(all(thr$n_control == 12L), "each sex must have 12 control reference animals")
   check(all(grepl("population", thr$sd_convention, ignore.case = TRUE)),
         "the recorded SD convention must be population SD")
-  ok("Male -0.433242738 and Female -0.333634857, 12 controls per sex, population SD")
+  ok("Male -0.433242738 and Female -0.321735613, 12 controls per sex, population SD")
 
   # the rule must reproduce the labels from CombZ alone
   pop_sd <- function(v) { v <- v[is.finite(v)]; sqrt(mean((v - mean(v))^2)) }

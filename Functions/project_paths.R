@@ -1227,8 +1227,10 @@ mmm_combz_source_workbook <- function(root = mmm_project_root()) {
 
 # The corrected endpoint workbook (sheet 'combz_canonical') that the canonical
 # CombZ producer reads since version 2. Its hash is pinned: a later workbook
-# correction stops the producer until this pin is moved on purpose.
-MMM_COMBZ_WORKBOOK_SHA256 <- "30ab408cb0539b6c85ab7242d9bf5d09312210ccb149d58c3e9775c252c12efa"
+# correction stops the producer until this pin is moved on purpose. Moved
+# 2026-10-21 from 30ab408c (outcome version ov2) to the workbook with narrowed
+# organ exclusions (ov3; SISanalyzer workbook_corrections 18-20).
+MMM_COMBZ_WORKBOOK_SHA256 <- "7471c57dbb15528462c29f64944c6f2f53fe6e705e1f254477f787825ff12eef"
 mmm_combz_workbook <- function(root = mmm_project_root()) {
   wb <- mmm_path_get("behavior.combz_upstream_workbook", "workbook", root = root)
   sha <- mmm_file_sha256(wb)
