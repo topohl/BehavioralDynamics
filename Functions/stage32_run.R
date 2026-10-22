@@ -12,12 +12,15 @@
 # Addendum A2 (corrected outcome, user decision 2026-10-17): the third execution writes v1.2_<commit7> once with the A1 write
 # step on the config v1.0.2 inputs (ebb_v102, outcome version ov2); the A1 determinism gate does not apply (no comparator
 # on corrected inputs) and is replaced by a recorded comparison with the v1.1 tables (audit/prior_run_comparison.csv).
+# Addendum A3 (outcome version ov3, user decisions 2026-10-21/22): the fourth execution writes v1.3_<commit7> once with the A1
+# write step on the config v1.0.3 inputs (ebb_v103, outcome version ov3; narrowed organ exclusions, erratum E14); as in A2 the
+# determinism gate does not apply and the recorded comparison is with the v1.2 tables.
 # Requires: data.table, digest; Functions/stage30_figure_bundle.R (s30fb_sha, s30fb_write_csv, s30fb_gate_row,
 # s30fb_manifest_check, s30fb_files_on_disk) sourced first; ggplot2 for the QC plots.
 # ================================================================
 
 S32_VERSION <- "1.0"          # registry version (analysis registry v1.0, unchanged)
-S32_RUN_VERSION <- "1.2"      # run-folder version (addendum A2: the corrected-outcome execution; v1.1 = addendum A1)
+S32_RUN_VERSION <- "1.3"      # run-folder version (addendum A3: the outcome-version ov3 execution; v1.2 = addendum A2, v1.1 = addendum A1)
 S32_REGISTRY <- list(
   version = "1.0", file = "STAGE32_REGISTRY_v1.0.md", csv = "STAGE32_HYPOTHESES_v1.0.csv",
   repo_path = "docs/STAGE32_REGISTRY_v1.0.md", repo_csv = "docs/STAGE32_HYPOTHESES_v1.0.csv",
@@ -28,7 +31,7 @@ S32_REGISTRY <- list(
 S32_STAGE_DIR <- "32_behavior_exposure_adaptation"
 S32_OPTIN_ENV <- "MMM_STAGE32_REAL_RUN"
 S32_LOCAL_STAGING_ENV <- "MMM_STAGE32_LOCAL_STAGING"   # optional local staging root (default: the R session tempdir())
-S32_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.2_"
+S32_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.3_"
 # registry addendum A1 (FROZEN before the v1.1 execution; committed alone, S: copy read-only next to the registry)
 S32_ADDENDUM <- list(
   id = "A1", file = "STAGE32_REGISTRY_v1.0_ADDENDUM_A1.md", repo_path = "docs/STAGE32_REGISTRY_v1.0_ADDENDUM_A1.md",
@@ -41,9 +44,20 @@ S32_ADDENDUM2 <- list(
   sha_file = "ADDENDUM_A2_SHA256.txt",
   sha256 = "3ce81320e0d15ab03311dc4c186c3a76cb73c6ff1385b55be57da5449cfeafeb", freeze_commit = "dac358863516ca002f3954f01192d87e788c53e3",
   frozen_at = "2026-10-19T22:06:29+0200")
-# the registered second execution (addendum A1): allowed in the stage folder; its tables are the recorded comparison of A2
-S32_PRIOR_RUN <- list(name = "v1.1_f4c7a31", commit = "f4c7a31dfa76486b5af2fdc5024b0c023f0e1921",
-                      output_manifest_sha256 = "454a794460cdcac34fedf3adace59961c9da17f5247606dcb65a8e7fe78dfc68")
+# registry addendum A3 (FROZEN before the v1.3 execution; committed alone, S: copy read-only next to the registry). The PHASE-B
+# values are set at the A3 freeze; until then every A3 gate fails closed.
+S32_ADDENDUM3 <- list(
+  id = "A3", file = "STAGE32_REGISTRY_v1.0_ADDENDUM_A3.md", repo_path = "docs/STAGE32_REGISTRY_v1.0_ADDENDUM_A3.md",
+  sha_file = "ADDENDUM_A3_SHA256.txt",
+  sha256 = "PHASE-B", freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+# the registered second execution (addendum A1): allowed in the stage folder; its tables were the recorded comparison of A2
+S32_V11_RUN <- list(name = "v1.1_f4c7a31", commit = "f4c7a31dfa76486b5af2fdc5024b0c023f0e1921",
+                    output_manifest_sha256 = "454a794460cdcac34fedf3adace59961c9da17f5247606dcb65a8e7fe78dfc68")
+# the registered third execution (addendum A2): allowed in the stage folder; its tables are the recorded comparison of A3
+S32_PRIOR_RUN <- list(name = "v1.2_7737eaa", commit = "7737eaa91d352e12353bea703fbe5d9135eea053",
+                      output_manifest_sha256 = "4f8e8c68823b3574d6a2f3a83a6eb42b52eee99c4688ded20448082ab2bc014e")
+# the registered runs that may sit beside the aborted v1.0 staging folder (addendum A2 item 3, addendum A3 item 3)
+S32_REGISTERED_RUNS <- c(S32_V11_RUN$name, S32_PRIOR_RUN$name)
 # the aborted first execution (addendum A1 section A): its staging folder and the 14 files it holds (sha256 as left on S:)
 S32_ABORTED <- list(
   name = ".tmp_v1.0_4f9c016", commit = "4f9c0169b975d9d1efce49791ff9815b2c6d93a7",
@@ -68,22 +82,25 @@ S32_NUMERIC_CODE <- c("Functions/stage32_windows.R", "Functions/stage32_inferenc
 S32_TIER <- "POST HOC relative to the original experiment and the earlier analysis plans; registered before its own fitting"
 S32_DECISION_BASIS <- "POST_HOC_CONTEXT"
 S32_RUN_MODE <- "REAL_POST_HOC_CONTEXT"
-# frozen inputs (registry sections 1, 5, 8; addendum A2 item 1); relative to the RFID project root unless absolute.
+# frozen inputs (registry sections 1, 5, 8; addendum A3 item 1); relative to the RFID project root unless absolute.
+# v1.2 (outcome version ov2): ebb_v102_20261019_677ed97 (manifest 41b8ce81..., B1 56ac6608...), combz 5acb9a25..., sus 65821453...,
+# stage09_input 8870b353..., Stage 29 v102_dv2_a46be6a exposure 49ba39d0..., stage09_cv 1ea2b80c..., continuous 1449106f....
+# The PHASE-B values are set from the config v1.0.3 runs (Stage 09, Stage 29 v103, ebb_v103) before the A3 freeze.
 # v1.1 (outcome version ov1): ebb_v101_20260929_b2ce507 (manifest ec59aa33..., B1 2a710a8a...), combz 1f6a2a69..., sus dea3804b...,
 # stage09_input da78f80e..., Stage 29 v101_dv2_b2ce507 exposure 33d91929..., stage09_cv 6cc3027e..., continuous cc549c24....
 S32_INPUT_SHA256 <- c(
   v2_manifest = "bb33a111980913f4ddf97c40872ccdd96dd73accdbdc5c5867954b51aad2c571",
-  ebb_manifest = "41b8ce8170de64b739b4c3517e7280d4c1282332d873b75794e674220c6b7ff9",  # RETRACK-PIN
-  combz_table = "5acb9a25a05cb32e44ce9523f9477a0bc307f52287e6d8cbd8d05110b9a40e10",  # RETRACK-PIN
-  sus_list = "65821453e64264b55cccdc86db2b161788e09fd1b5a4ee56e2786b513b00f131",  # RETRACK-PIN
+  ebb_manifest = "PHASE-B",
+  combz_table = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",
+  sus_list = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
   con_list = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
-  stage09_input = "8870b35346e84e867589fea65bc8d367f99444dff156efc704bdc7d7718f5dac",  # RETRACK-PIN
-  stage29_exposure_estimates = "49ba39d066257473fdf8b713fa8003d2201572a179cdb29afd4cb6108f2b1be8",  # RETRACK-PIN
-  stage29_stage09_cv_sensitivities = "1ea2b80c751ef2b76acd3be57a36dbfffd1731e061da64e98312b84ea135ea4d",  # RETRACK-PIN
-  stage29_continuous_estimates = "1449106ff483cf8ee19e3e4b3380239343c2fe81aa35ed343322e857ad283dff")   # RETRACK-PIN (addendum A1: H13 comparator only)
-S32_EBB <- list(bundle_id = "ebb_v102_20261019_677ed97", manifest_sha256 = S32_INPUT_SHA256[["ebb_manifest"]],  # RETRACK-PIN
-                b1_file = "B1_animal_longitudinal.csv", b1_sha256 = "56ac66082f8e2ac98326f9963454ee24b38ac69990485284164593690d0dc923")  # RETRACK-PIN
-S32_S29_RELEASE <- "v102_dv2_a46be6a"  # RETRACK-PIN
+  stage09_input = "PHASE-B",
+  stage29_exposure_estimates = "PHASE-B",
+  stage29_stage09_cv_sensitivities = "PHASE-B",
+  stage29_continuous_estimates = "PHASE-B")   # addendum A1: H13 comparator only
+S32_EBB <- list(bundle_id = "ebb_v103_PHASE-B", manifest_sha256 = S32_INPUT_SHA256[["ebb_manifest"]],
+                b1_file = "B1_animal_longitudinal.csv", b1_sha256 = "PHASE-B")
+S32_S29_RELEASE <- "v103_dv2_PHASE-B"
 S32_V2_DIR <- "v2_cage_label_correction_2026-09-28"
 S32_V2_N_FILES <- 24L
 # raw_data AnimalPos files: the canonical seed source and the raw records of the board observation interval
@@ -119,11 +136,11 @@ S32_FROZEN_CODE_SHA256 <- c(
   "Functions/rfid_canonical_inference.R" = "886d8bc06807b5958482a31449d0b8e5886db106cc7d02f63863d535dc78b92c",
   "Functions/rfid_event_stream.R" = "3fda3d40f154d2423c1a2e16b687a14369ac9f8c070d883534a713d9a5dceb68",
   "Functions/rfid_binfree_metrics.R" = "ffc1235dbef6b05e63ee6dee7b7b22f3e7107157be2c0a3ff491706079e0d8d0",
-  "Functions/stage30_figure_bundle.R" = "15509cb1477b32885747637cff5f756f2bafb786a00d776d880b9f5daf08ce47")  # addendum A2 item 5 (the file at 5482c43, s30b_v11; constants only changed since v1.1: db396fcd..., the file at 5394f2f)
+  "Functions/stage30_figure_bundle.R" = "PHASE-B")  # addendum A3 item 5: re-pinned at the A3 freeze (the file with the s30b_v12 constants; constants only changed since A2: 15509cb1..., the file at 5482c43; v1.1: db396fcd..., the file at 5394f2f)
 S32_BOUT_CRITERION_S <- 39.3970988275363
 S32_PACKAGES <- c(lme4 = "2.0.1", lmerTest = "3.2.1", pbkrtest = "0.5.5", clubSandwich = "0.7.0", Matrix = "1.7.5", reformulas = "0.4.4")
 S32_R_VERSION <- "R version 4.5.1 (2025-06-13 ucrt)"
-S32_POP <- list(n_animals = 111L, n_sis = 87L, by_sex_group = list(Female = c(CON = 12L, RES = 26L, SUS = 20L), Male = c(CON = 12L, RES = 25L, SUS = 16L)),  # RETRACK-PIN (v1.1: F 12/28/18)
+S32_POP <- list(n_animals = 111L, n_sis = 87L, by_sex_group = list(Female = c(CON = 12L, RES = 27L, SUS = 19L), Male = c(CON = 12L, RES = 25L, SUS = 16L)),  # v1.1: F 12/28/18; v1.2: 12/26/20
                 sex_batches = list(Female = c("B3", "B4", "B6"), Male = c("B1", "B2", "B5")), overlap_nonfinite_A1_CC1 = c("OQ770", "OQ771"),
                 n_clean_phase_cc = 24L, n_c_rows = 1554L, n_d_rows = 1332L, n_e_rows = 1110L)
 S32_FORBIDDEN_WORDS <- c("acute", "immediate response", "sleep", "settled state", "confirmatory", "preregistered", "significant", "stars", "\\brest\\b")
@@ -206,7 +223,7 @@ s32r_blocking_entries <- function(out_root) {
   e <- list.files(out_root, all.files = TRUE, no.. = TRUE); e[grepl(S32_REAL_OUT_PATTERN, e)]
 }
 
-#' Addendum gates (A1, A2): S: copy (bytes) and repository copy (LF form) = the frozen sha256; the addendum sha list names it;
+#' Addendum gates (A1, A2, A3): S: copy (bytes) and repository copy (LF form) = the frozen sha256; the addendum sha list names it;
 #' S: files read-only; status line FROZEN.
 s32r_addendum_gates <- function(canon_dir, repo_md, expect = S32_ADDENDUM) {
   s_md <- file.path(canon_dir, expect$file); s_sha <- file.path(canon_dir, expect$sha_file)
@@ -223,10 +240,10 @@ s32r_addendum_gates <- function(canon_dir, repo_md, expect = S32_ADDENDUM) {
         s32r_gate("0-addendum", paste(a, "S: files read-only"), length(ro) == 2L && all(file.access(ro, 2L) != 0L), paste(ro, collapse = "; ")))
 }
 
-#' Addendum A1 section B2 / A2 item 3: the Stage 32 folder holds only the aborted v1.0 staging folder (whose files are exactly
+#' Addendum A1 section B2 / A2 and A3 item 3: the Stage 32 folder holds only the aborted v1.0 staging folder (whose files are exactly
 #' the 14 pinned files, sha256, all read-only) and the registered earlier runs (`prior`). Returns list(gates, evidence)
 #' (evidence = audit/aborted_run_evidence.csv).
-s32r_aborted_check <- function(out_root, expect = S32_ABORTED, prior = S32_PRIOR_RUN$name) {
+s32r_aborted_check <- function(out_root, expect = S32_ABORTED, prior = S32_REGISTERED_RUNS) {
   entries <- if (dir.exists(out_root)) list.files(out_root, all.files = TRUE, no.. = TRUE) else character()
   ad <- file.path(out_root, expect$name)
   pinned <- c(stats::setNames(expect$table_sha256, paste0("tables/", names(expect$table_sha256), ".csv")),
@@ -317,12 +334,12 @@ s32r_determinism <- function(stage_dir, expect = S32_ABORTED$table_sha256) {
                          sha256_aborted_v1_0 = unname(expect), identical = !is.na(obs) & obs == unname(expect))
 }
 
-#' Addendum A2 item 4: the 12 staged tables against the tables of the registered v1.1 run (recorded, not a gate). The v1.1
-#' output manifest must hash to its pin; returns one row per table (sha256 of this run and of v1.1, identical or not).
+#' Addendum A2 / A3 item 4: the 12 staged tables against the tables of the prior registered run (A3: v1.2; recorded, not a gate).
+#' Its output manifest must hash to its pin; returns one row per table (sha256 of this run and of v1.1, identical or not).
 s32r_prior_comparison <- function(stage_dir, prior_dir, expect = S32_PRIOR_RUN) {
   man_file <- file.path(prior_dir, "audit", "output_manifest.csv")
   if (!file.exists(man_file) || !identical(s30fb_sha(man_file), expect$output_manifest_sha256))
-    stop("The v1.1 output manifest is missing or differs from its pin: ", man_file, call. = FALSE)
+    stop("The prior run's output manifest is missing or differs from its pin: ", man_file, call. = FALSE)
   man <- data.table::fread(man_file, colClasses = "character")
   f <- paste0("tables/", S32_TABLES, ".csv"); p <- file.path(stage_dir, f)
   obs <- vapply(p, function(z) if (file.exists(z)) s30fb_sha(z) else NA_character_, "", USE.NAMES = FALSE)
