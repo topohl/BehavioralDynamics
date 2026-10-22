@@ -176,7 +176,7 @@ if (!in_work_tree || shallow) {
     list(what = "Stage 32 numeric code since the aborted execution", commit = s32$S32_ABORTED$commit, files = s32$S32_NUMERIC_CODE),
     list(what = "Stage 29 config v1.0.3 release (run v103_dv2_78a6c60)", commit = "78a6c60b60654a14af2cee70acee714bf99bea06", files = set29),
     list(what = "Stage 30 (run v1.2_30c7000)", commit = "30c7000f3e03e293369ea8c02d5dbf2a5b8e8284", files = c(set30, "docs/stage30/stage30_registry_v1.2.json")),
-    list(what = "Stage 30 figure bundle (s30b_v12)", commit = PENDING, files = set30b),
+    list(what = "Stage 30 figure bundle (s30b_v12_20261022_660e2f6)", commit = "660e2f60dd40861d1f53126818d246b0bf83e49b", files = set30b),
     # 29b / 29c v1.2 ran before the Stage 30 v1.2 run filled the S30FB_* constants of the exporter they source: its functions
     # are compared, the rest of each set by git blob
     list(what = "Stage 29b (run v1.2_bd6d205)", commit = "bd6d205349bcf9760694dd0d530e316b72b54302", files = set29b,
