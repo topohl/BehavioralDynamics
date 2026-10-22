@@ -33,8 +33,8 @@ for (f in c("Functions/rfid_canonical_inference.R", "Functions/stage32_inference
             "Functions/stage33_run.R", "Functions/behavior_analysis_config.R", "Functions/stage33_a_components.R")) source(f)
 fx <- file.path(tempdir(), paste0("s33a_", Sys.getpid())); dir.create(fx, recursive = TRUE, showWarnings = FALSE)
 pats <- s33_lint_patterns(MMM_BEHAVIOR_CONFIG)
-# the bound outcome: the real run binds ov2 (addendum 1); the synthetic fixture follows plan v1.0's declared structure (ov1)
-check(identical(S33_OUTCOME$version, "ov2_corrected_workbook") && identical(S33_OUTCOME_VERSION, S33_OUTCOME$version), "the run binds ov2 (addendum 1)")
+# the bound outcome: the real run binds ov3 (addendum 2); the synthetic fixture follows plan v1.0's declared structure (ov1)
+check(identical(S33_OUTCOME$version, "ov3_organ_exclusions") && identical(S33_OUTCOME_VERSION, S33_OUTCOME$version), "the run binds ov3 (addendum 2)")
 S33_OUTCOME <- S33_OUTCOME_SPECS$ov1_original
 
 # ---------------------------------------------------------------- synthetic design (declared structure, invented values)
@@ -358,13 +358,19 @@ gg <- s33a_gates(s33a_chk("GA-6", "x", TRUE), c("GA-6", "GA-7"))
 check(isTRUE(gg[gate_id == "GA-6", passed]) && !isTRUE(gg[gate_id == "GA-7", passed]) && gg[gate_id == "GA-7", detail] == "no check evaluated", "a gate without checks fails")
 gr <- s33a_gates(rbind(s33a_chk("GA-11", "x", FALSE), s33a_chk("GA-6", "y", FALSE)), c("GA-6", "GA-11"), recorded = c("GA-11", "GA-15"))
 check(identical(gr$hard, c(TRUE, FALSE)) && !isTRUE(gr[gate_id == "GA-11", passed]) && grepl("^pre-correction target; not held", gr[gate_id == "GA-11", detail]),
-      "a recorded gate (addendum 1: GA-11, GA-15) keeps its result but cannot stop the run; the others stay hard")
-o2 <- S33_OUTCOME_SPECS$ov2_corrected_workbook
+      "a recorded gate (addenda 1 and 2: GA-11, GA-15) keeps its result but cannot stop the run; the others stay hard")
+for (ov in c("ov2_corrected_workbook", "ov3_organ_exclusions")) { o2 <- S33_OUTCOME_SPECS[[ov]]
 check(setequal(names(o2$missing), S33_COMPONENTS) && setequal(names(S33_OUTCOME_SPECS$ov1_original$missing), S33_COMPONENTS) &&
         identical(o2$recorded_gates, c("GA-11", "GA-15")) && !length(S33_OUTCOME_SPECS$ov1_original$recorded_gates) &&
         sum(o2$canonical) == 117L && sum(o2$tracked) == 111L && sum(o2$sis_87) == 87L && sum(o2$focal_85) == 85L &&
         identical(o2$lists[["sus"]], o2$canonical[["SUS"]]) && o2$sis_87[["SUS"]] == o2$tracked[["SUS"]] && !length(o2$con_reference$sd),
-      "outcome versions: every component declared; ov2 counts add up (117 / 111 / 87 / 85), sus list = canonical SUS, CON SD 1 throughout")
+      paste("outcome versions: every component declared;", ov, "counts add up (117 / 111 / 87 / 85), sus list = canonical SUS, CON SD 1 throughout")) }
+o3 <- S33_OUTCOME_SPECS$ov3_organ_exclusions; o2 <- S33_OUTCOME_SPECS$ov2_corrected_workbook
+check(o3$tracked[["SUS"]] == o2$tracked[["SUS"]] - 1L && o3$canonical[["SUS"]] == o2$canonical[["SUS"]] - 1L &&
+        setequal(o3$missing$adrenal_weight, c("314", "OQ750", "OR126", "OR419")) && identical(o3$missing$spleen_weight, "OR419") &&
+        identical(o3$con_reference$n, c(Male.adrenal_weight = 11L)) && all(is.na(s33a_reference(o3)$value[-(1:7)])) &&
+        identical(s33a_reference(o3)$value[1:7], S33A_REFERENCE_OV2$value[1:7]),
+      "ov3: OR434 SUS -> RES only; whole missing glands and blank weights only; GA-T8 rows other than H01 fail closed until the addendum 2 freeze")
 tz <- data.table(AnimalNum = c("a", "b", "c"), NOR = c(1, NA, 2), delta_cort = c(NA, 1, 1))
 check(identical(unname(s33_outcome_missing_ok(tz, tz$AnimalNum, c("NOR", "delta_cort"), list(missing = list(NOR = "b", delta_cort = "a")))), c(TRUE, TRUE)) &&
         identical(unname(s33_outcome_missing_ok(tz, tz$AnimalNum, c("NOR", "delta_cort"), list(missing = list(NOR = character(), delta_cort = "a")))), c(FALSE, TRUE)),

@@ -191,10 +191,13 @@ check(!isTRUE(s33_gate_rows("X", "x", NA)$passed) && !isTRUE(s33_gate_rows("X", 
 check(isTRUE(s33_stop_on_gates(s33_gate_not_evaluated("X1", "x", "partner absent"))), "not-evaluated rows never stop")
 ok("NA, empty, not evaluated")
 
-cat("\nGC-2: plan and addendum 1\n")
+cat("\nGC-2: plan and addenda\n")
 g2 <- s33_plan_gates(getwd())
-check(isTRUE(g2$passed) && g2$n_checked == 11L, "GC-2: the plan and the frozen addendum 1 pass")
-check(identical(S33_ADDENDA[[1]]$outcome_version, S33_OUTCOME_VERSION), "addendum 1 binds the outcome version the code binds")
+a2_frozen <- grepl("^[0-9a-f]{40}$", S33_ADDENDA[[2]]$freeze_commit)
+check(g2$n_checked == 17L && identical(isTRUE(g2$passed), a2_frozen),
+      if (a2_frozen) "GC-2: the plan and the frozen addenda 1 and 2 pass" else "GC-2 fails closed while addendum 2 is a draft (PHASE-B)")
+check(identical(S33_ADDENDA[[length(S33_ADDENDA)]]$outcome_version, S33_OUTCOME_VERSION) && identical(S33_ADDENDA[[1]]$outcome_version, "ov2_corrected_workbook"),
+      "the latest addendum binds the outcome version the code binds; addendum 1 stays bound to ov2")
 ok("GC-2 covers the addenda")
 
 unlink(fx, recursive = TRUE)

@@ -16,12 +16,17 @@ S33_PLAN <- list(
   blob = "8632be0da3a9b4bd25b85f15db824309cf7f1f97")
 
 # Addenda: frozen re-execution records of plan v1.0 (each committed alone; LF sha256 and blob pinned; GC-2 checks them).
-# Addendum 1: the rerun on the corrected outcome (S33_OUTCOME_VERSION ov2_corrected_workbook, erratum E13).
+# Addendum 1: the rerun on the corrected outcome (outcome version ov2_corrected_workbook, erratum E13; run v1.0_ABCDE_3f99d4b).
+# Addendum 2: the rerun on outcome version ov3_organ_exclusions (erratum E14). The latest addendum binds S33_OUTCOME_VERSION;
+# its PHASE-B values are set at its freeze, until then GC-2 fails closed.
 S33_ADDENDA <- list(
   list(id = "1", path = "docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_1.md", outcome_version = "ov2_corrected_workbook",
        freeze_commit = "548097b790938bbbd08eb6d0cb1a65aabd8e78aa", sha256_lf = "cbfc42a23cb01e5efe1b494599637620057e33163aa8ea063ef231c6a35068c2",
-       blob = "6c0a8a08ea9c660ea19230a3498ce91a488c9052"))
+       blob = "6c0a8a08ea9c660ea19230a3498ce91a488c9052"),
+  list(id = "2", path = "docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_2.md", outcome_version = "ov3_organ_exclusions",
+       freeze_commit = "PHASE-B", sha256_lf = "PHASE-B", blob = "PHASE-B"))
 S33_RERUN_REASON_ADDENDUM1 <- "addendum 1: corrected outcome (erratum E13)"
+S33_RERUN_REASON_ADDENDUM2 <- "addendum 2: narrowed organ exclusions (erratum E14)"
 
 S33_STAGE_FOLDER <- "posthoc_cohort_followups"
 S33_MODULES <- c(A = "A_components", B = "B_presis_arena", C = "C_cc1_cage", D = "D_hourly", E = "E_cagemates")
@@ -72,28 +77,35 @@ S33_B <- c(nonparametric = 4000L, parametric = 1999L, parametric_sensitivity = 9
 S33_CODE_PINS <- list(
   sha256 = c("Functions/stage30_movement.R" = "9a368491", "Functions/rfid_canonical_inference.R" = "886d8bc0",
              "Functions/rfid_event_stream.R" = "3fda3d40", "Functions/rfid_binfree_metrics.R" = "ffc1235d",
-             "Functions/stage30_figure_bundle.R" = "15509cb1",  # addendum 1 item 2 (s30b_v11, 5482c43; plan v1.0: db396fcd)
-             "Functions/behavior_analysis_config.R" = "491d41464a0098538a3ebb68899ec869e0b4c345e54473de90de29e250686bb7"),  # v1.0.2 (plan v1.0: f34c7624...)
-  blob_commit = "7737eaa",  # the Stage 32 v1.2 run commit: the frozen code as it ran (plan v1.0: f4c7a31)
+             "Functions/stage30_figure_bundle.R" = "PHASE-B",  # addendum 2 item 2 (s30b_v12; addendum 1: 15509cb1, s30b_v11; plan v1.0: db396fcd)
+             "Functions/behavior_analysis_config.R" = "PHASE-B"),  # v1.0.3 (addendum 1: v1.0.2 491d4146...; plan v1.0: f34c7624...)
+  blob_commit = "PHASE-B",  # the Stage 32 v1.3 run commit: the frozen code as it ran (addendum 1: 7737eaa; plan v1.0: f4c7a31)
   blob_globs = c("Functions/stage32_*.R", "Functions/stage30_*.R", "Functions/rfid_*.R", "Functions/behavior_analysis_config.R"),
   canonical_id_srcref_sha256 = "f7f22a336c219eb8483afcc3ab3ec3318888c9f3911131a0908e2209ba26b622",
   bout_criterion_s = 39.3970988275363)
 
-# ---------------------------------------------------------------- inputs (plan section 4; addendum 1 item 1)
-# The inputs that addendum 1 re-pins to the corrected outcome (plan v1.0 values in git history, run v1.0_ABCDE_6b50c1f).
+# ---------------------------------------------------------------- inputs (plan section 4; addenda 1 and 2, item 1)
+# The inputs that addendum 2 re-pins to outcome version ov3 (addendum 1 values: ebb_v102_20261019_677ed97, Stage 32
+# v1.2_7737eaa, Stage 29 v102_dv2_a46be6a, CombZ 5acb9a25, sus 65821453, workbook 30ab408c; plan v1.0 values in git history,
+# run v1.0_ABCDE_6b50c1f). The PHASE-B values are set from the config v1.0.3 runs before the addendum 2 freeze.
 # The timeline workbook is the live file since the batch 6 SIS-start correction of 2026-10-12 (fsb pins the same bytes).
 S33_A1_INPUTS <- list(
-  bundle_id = "ebb_v102_20261019_677ed97", s32_run = "v1.2_7737eaa", s29_run = "v102_dv2_a46be6a",
-  sha256 = c(bundle_manifest = "41b8ce8170de64b739b4c3517e7280d4c1282332d873b75794e674220c6b7ff9", bundle_a1 = "61be3f00cd4c976fb0dc25c70f599bc8c3764031be5f7edbc77c23660de3580a", bundle_b1 = "56ac66082f8e2ac98326f9963454ee24b38ac69990485284164593690d0dc923", bundle_a2 = "bca1fd829a42d5920119c83e7da742ccdf3c8fcf22120edce712208bae52f792", bundle_a4 = "802b06b9a0315fbe0de896a9660f04b06b7cd1df9648821f8d2d3dbd3ffafc45",
-             bundle_g = "edc862797922b8eba8992426d6971ec9e3c4cc253d2bbc07bc05207e9c1fe2e1", bundle_h = "bbf9d3b8496b73cc517dc7d8534da2947558a016c1a5c136906da4528b98b647", combz_table = "5acb9a25a05cb32e44ce9523f9477a0bc307f52287e6d8cbd8d05110b9a40e10", combz_components = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49", combz_thresholds = "70950e4aa3c36cd3ffb3e27d3e3060af07db72eb1b7ba5048062a9d562ef035b",
-             s32_window_metrics = "91a65f481b5094828a29e17f72f0828e5cd0af98583a04485882bdb625aad4f7", s32_coverage = "e5352ac5add6a7dc02521952e77c4ce9ed921dbc537026c592bbd363d955e493", s32_diagnostics = "9305837b77ff9735b22e3035d745a96193f5f64b06396c620c65b3b41cf8d75f", s32_estimates = "3b4de5fe0338b7894f2f5b83467dca602891ee7f103e7576ac989bad280798b4",
-             s32_multiplicity = "6c8bd37cfc43f734f4ae31ad52fe1da807ae75469343b52156be6f9d37b99362", s32_output_manifest = "4f8e8c68823b3574d6a2f3a83a6eb42b52eee99c4688ded20448082ab2bc014e", s29_continuous_estimates = "1449106ff483cf8ee19e3e4b3380239343c2fe81aa35ed343322e857ad283dff", s29_output_manifest = "bb6ff791d763d50ed5942b59f66880d54108973ae7c3d06ba711e067f8a68cb3",
-             sus_list = "65821453e64264b55cccdc86db2b161788e09fd1b5a4ee56e2786b513b00f131", workbook = "30ab408cb0539b6c85ab7242d9bf5d09312210ccb149d58c3e9775c252c12efa",
+  bundle_id = "ebb_v103_PHASE-B", s32_run = "v1.3_PHASE-B", s29_run = "v103_dv2_PHASE-B",
+  sha256 = c(bundle_manifest = "PHASE-B", bundle_a1 = "PHASE-B", bundle_b1 = "PHASE-B", bundle_a2 = "PHASE-B", bundle_a4 = "PHASE-B",
+             bundle_g = "PHASE-B", bundle_h = "PHASE-B",
+             combz_table = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",
+             combz_components = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49",
+             combz_thresholds = "940157fed91c295744f56d91f3481a6bc1129c06fb5e751c828d7a78fcece7ef",
+             s32_window_metrics = "PHASE-B", s32_coverage = "PHASE-B", s32_diagnostics = "PHASE-B", s32_estimates = "PHASE-B",
+             s32_multiplicity = "PHASE-B", s32_output_manifest = "PHASE-B", s29_continuous_estimates = "PHASE-B", s29_output_manifest = "PHASE-B",
+             sus_list = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
+             workbook = "7471c57dbb15528462c29f64944c6f2f53fe6e705e1f254477f787825ff12eef",
              timeline = "098f22db860253712e58423c20987c15a5e136ddb37d69bfb9bd03b3da8ec582"))
 #' Every declared input with its expected sha256. Roots come from the project-root accessors, never from a literal.
 s33_input_spec <- function(root, ep, pl, sl, a4 = NA_character_, repo) {
   ar <- file.path(root, "analysis_ready")
-  # addendum 1 (S33_A1_INPUTS; plan v1.0 read ebb_v101_20260929_b2ce507, Stage 32 v1.1_f4c7a31, Stage 29 v101_dv2_b2ce507)
+  # addendum 2 (S33_A1_INPUTS; addendum 1 read ebb_v102, Stage 32 v1.2_7737eaa, Stage 29 v102_dv2_a46be6a; plan v1.0 read
+  # ebb_v101_20260929_b2ce507, Stage 32 v1.1_f4c7a31, Stage 29 v101_dv2_b2ce507)
   bun <- file.path(ar, "canonical/behavior_bundle", S33_A1_INPUTS$bundle_id)
   s32 <- file.path(ar, "pipeline/32_behavior_exposure_adaptation", S33_A1_INPUTS$s32_run)
   s29 <- file.path(ar, "pipeline/29_canonical_behavior_releases", S33_A1_INPUTS$s29_run)
@@ -365,16 +377,19 @@ s33_plan_gates <- function(repo) {
                                                  stdout = FALSE, stderr = FALSE)), "status") %s33or% 0L, 0L)
   blob_head <- s33_git(repo, "rev-parse", paste0("HEAD:", S33_PLAN$path))[1]
   log <- s33_git(repo, "log", "--format=%H", paste0(S33_PLAN$freeze_commit, "..HEAD"), "--", S33_PLAN$path)
-  ad <- unlist(lapply(S33_ADDENDA, function(a) {   # each addendum the same way, and it binds the outcome version
+  last_id <- S33_ADDENDA[[length(S33_ADDENDA)]]$id
+  ad <- unlist(lapply(S33_ADDENDA, function(a) {   # each addendum the same way; the latest binds the outcome version, earlier ones an earlier one
     p <- file.path(repo, a$path); if (!file.exists(p) || !grepl("^[0-9a-f]{40}$", a$freeze_commit)) return(rep(FALSE, 6L))
     x <- s33_plan_sha_lf(p)
     a_anc <- identical(attr(suppressWarnings(system2("git", c("-C", shQuote(repo), "merge-base", "--is-ancestor", a$freeze_commit, "HEAD"),
                                                      stdout = FALSE, stderr = FALSE)), "status") %s33or% 0L, 0L)
     c(identical(x$sha256, a$sha256_lf), identical(s33_git(repo, "rev-parse", paste0("HEAD:", a$path))[1], a$blob), a_anc,
       length(s33_git(repo, "log", "--format=%H", paste0(a$freeze_commit, "..HEAD"), "--", a$path)) == 0L,
-      grepl("**Status.** FROZEN", x$text, fixed = TRUE), identical(a$outcome_version, S33_OUTCOME$version)) }))
+      grepl("**Status.** FROZEN", x$text, fixed = TRUE),
+      if (identical(a$id, last_id)) identical(a$outcome_version, S33_OUTCOME$version)
+      else isTRUE(a$outcome_version %in% names(S33_OUTCOME_SPECS)) && !identical(a$outcome_version, S33_OUTCOME$version)) }))
   s33_gate_rows("GC-2", paste("plan and addenda: LF sha256 and blob pinned; unchanged since their freeze commits (ancestors of HEAD); status FROZEN;",
-                              "the addendum binds the outcome version"),
+                              "the latest addendum binds the outcome version"),
                 c(identical(sha, S33_PLAN$sha256_lf), identical(blob_head, S33_PLAN$blob), anc, length(log) == 0L,
                   grepl("**Status.** FROZEN", lf, fixed = TRUE), ad))
 }
