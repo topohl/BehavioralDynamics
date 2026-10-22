@@ -71,7 +71,7 @@ FSB_STAGE14 <- list(
   sha256 = c(domain_heatmap = "PHASE-B", transition_means = "PHASE-B", transition_differences = "PHASE-B",
              resolution_sensitivity = "PHASE-B", state_display_labels = "PHASE-B"))
 FSB_HMM_DWELL <- list(root_rel = "analyses/hmm_states/10min", file = "tables/hmm_state_dwell_times.csv",
-                      sha256 = "PHASE-B", bin_size_sec = 600, n_records = 3346L)  # v5: 6860bff8...; v4: be4ba0cf...
+                      sha256 = "025968c24c7d9aa4e5767bd148ebe617a3ebda52a7b99944ac3ada7b03bfc935", bin_size_sec = 600, n_records = 3346L)  # ov3 rerun 2026-10-22; v5: 6860bff8...; v4: be4ba0cf...
 FSB_HMM_RESOLUTION <- "10min_based"           # the HMM resolution of the Stage 14 HMM figures (hmm_primary_bin_level)
 FSB_HMM_STATES <- as.character(1:4)
 FSB_HMM_GROUPS <- c("CON", "RES", "SUS")

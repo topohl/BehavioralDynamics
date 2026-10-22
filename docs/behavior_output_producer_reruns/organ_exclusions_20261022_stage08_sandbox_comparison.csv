@@ -1,0 +1,79 @@
+resolution,file,status,differing_columns,animals_with_group_change
+10min,figures/exploratory/README.txt,identical,,
+10min,figures/hmm_state_occupancy.pdf,differs,,
+10min,figures/hmm_state_occupancy.png,differs,,
+10min,figures/hmm_state_occupancy.svg,differs,,
+10min,figures/interactive/README.txt,identical,,
+10min,figures/publication_panels/hmm_state_occupancy.pdf,only live,,
+10min,figures/publication_panels/hmm_state_occupancy.png,only live,,
+10min,figures/publication_panels/hmm_state_occupancy.svg,only live,,
+10min,figures/publication_panels/README.txt,differs,,
+10min,figures/qc/README.txt,identical,,
+10min,figures/supplementary/hmm_state_occupancy.pdf,differs,,
+10min,figures/supplementary/hmm_state_occupancy.png,differs,,
+10min,figures/supplementary/hmm_state_occupancy.svg,differs,,
+10min,figures/supplementary/README.txt,differs,,
+10min,manifest/input_output_manifest.csv,differs,input_files;output_directory;timestamp,
+10min,manifest/output_manifest.csv,identical,,
+10min,output_manifest.csv,identical,,
+10min,tables/epoch_duration_qc.csv,differs,Group,1
+10min,tables/hmm_canonical_animal_roster.csv,differs,Group,1
+10min,tables/hmm_data_quality_exclusions.csv,identical,,
+10min,tables/hmm_epoch_data_quality_exclusions.csv,identical,,
+10min,tables/hmm_fit_attempt_audit.csv,identical,,
+10min,tables/hmm_gap_segmentation_audit.csv,differs,Group,1
+10min,tables/hmm_identity_alias_audit.csv,identical,,
+10min,tables/hmm_identity_concordance.csv,differs,source_group;roster_group,
+10min,tables/hmm_identity_conflicts.csv,identical,,
+10min,tables/hmm_identity_summary.csv,identical,,
+10min,tables/hmm_input_provenance.csv,differs,path;git_sha;code_md5;generated_utc,
+10min,tables/hmm_model_qc.csv,identical,,
+10min,tables/hmm_sequence_design.csv,differs,Group,1
+10min,tables/hmm_sequence_quality_audit.csv,differs,Group,1
+10min,tables/hmm_state_assignments.csv,differs,Group,1
+10min,tables/hmm_state_dwell_times.csv,differs,Group;Sex;Phase;CageChange;AnimalNum;State;mean_dwell_bins;median_dwell_bins;max_dwell_bins;n_bouts;mean_dwell_hours;median_dwell_hours;max_dwell_hours;observed_bins;expected_bins;total_observation_duration_hours;regrouping_exposure_dose_hours;active_duration_hours;inactive_duration_hours;duration_completeness_fraction;cage_change_duration_fraction;cage_change_phase_block_fraction;cage_change_duration_class;short_epoch;short_regrouping_epoch,8
+10min,tables/hmm_state_occupancy.csv,differs,Group;Sex;Phase;CageChange;AnimalNum;State;n;frac_time;observed_bins;expected_bins;total_observation_duration_hours;regrouping_exposure_dose_hours;active_duration_hours;inactive_duration_hours;duration_completeness_fraction;cage_change_duration_fraction;cage_change_phase_block_fraction;cage_change_duration_class;short_epoch;short_regrouping_epoch,8
+10min,tables/hmm_state_summary.csv,identical,,
+10min,tables/hmm_transition_counts.csv,differs,Group;Sex;Phase;CageChange;AnimalNum;State;NextState;Transitions;observed_bins;expected_bins;total_observation_duration_hours;regrouping_exposure_dose_hours;active_duration_hours;inactive_duration_hours;duration_completeness_fraction;cage_change_duration_fraction;cage_change_phase_block_fraction;cage_change_duration_class;short_epoch;short_regrouping_epoch;Transitions_per_hour,6
+10min,tables/hmm_transition_probabilities.csv,differs,Group;Sex;Phase;CageChange;AnimalNum;State;NextState;Transitions;observed_bins;expected_bins;total_observation_duration_hours;regrouping_exposure_dose_hours;active_duration_hours;inactive_duration_hours;duration_completeness_fraction;cage_change_duration_fraction;cage_change_phase_block_fraction;cage_change_duration_class;short_epoch;short_regrouping_epoch;Transitions_per_hour;TransitionProbability,6
+10min,tables/output_figure_inventory.csv,differs,shape differs (9 x 6 vs 6 x 6),
+10min,tables/output_folder_summary.csv,differs,n_figures;status,
+5min,figures/exploratory/README.txt,identical,,
+5min,figures/hmm_state_occupancy.pdf,differs,,
+5min,figures/hmm_state_occupancy.png,differs,,
+5min,figures/hmm_state_occupancy.svg,differs,,
+5min,figures/interactive/README.txt,identical,,
+5min,figures/publication_panels/hmm_state_occupancy.pdf,only live,,
+5min,figures/publication_panels/hmm_state_occupancy.png,only live,,
+5min,figures/publication_panels/hmm_state_occupancy.svg,only live,,
+5min,figures/publication_panels/README.txt,differs,,
+5min,figures/qc/README.txt,identical,,
+5min,figures/supplementary/hmm_state_occupancy.pdf,differs,,
+5min,figures/supplementary/hmm_state_occupancy.png,differs,,
+5min,figures/supplementary/hmm_state_occupancy.svg,differs,,
+5min,figures/supplementary/README.txt,differs,,
+5min,manifest/input_output_manifest.csv,differs,input_files;output_directory;timestamp,
+5min,manifest/output_manifest.csv,identical,,
+5min,output_manifest.csv,identical,,
+5min,tables/epoch_duration_qc.csv,differs,Group,1
+5min,tables/hmm_canonical_animal_roster.csv,differs,Group,1
+5min,tables/hmm_data_quality_exclusions.csv,identical,,
+5min,tables/hmm_epoch_data_quality_exclusions.csv,identical,,
+5min,tables/hmm_fit_attempt_audit.csv,identical,,
+5min,tables/hmm_gap_segmentation_audit.csv,differs,Group,1
+5min,tables/hmm_identity_alias_audit.csv,identical,,
+5min,tables/hmm_identity_concordance.csv,differs,source_group;roster_group,
+5min,tables/hmm_identity_conflicts.csv,identical,,
+5min,tables/hmm_identity_summary.csv,identical,,
+5min,tables/hmm_input_provenance.csv,differs,path;git_sha;code_md5;generated_utc,
+5min,tables/hmm_model_qc.csv,identical,,
+5min,tables/hmm_sequence_design.csv,differs,Group,1
+5min,tables/hmm_sequence_quality_audit.csv,differs,Group,1
+5min,tables/hmm_state_assignments.csv,differs,Group,1
+5min,tables/hmm_state_dwell_times.csv,differs,Group;Sex;Phase;CageChange;AnimalNum;State;mean_dwell_bins;median_dwell_bins;max_dwell_bins;n_bouts;mean_dwell_hours;median_dwell_hours;max_dwell_hours;observed_bins;expected_bins;total_observation_duration_hours;regrouping_exposure_dose_hours;active_duration_hours;inactive_duration_hours;duration_completeness_fraction;cage_change_duration_fraction;cage_change_phase_block_fraction;cage_change_duration_class;short_epoch;short_regrouping_epoch,8
+5min,tables/hmm_state_occupancy.csv,differs,Group;Sex;Phase;CageChange;AnimalNum;State;n;frac_time;observed_bins;expected_bins;total_observation_duration_hours;regrouping_exposure_dose_hours;active_duration_hours;inactive_duration_hours;duration_completeness_fraction;cage_change_duration_fraction;cage_change_phase_block_fraction;cage_change_duration_class;short_epoch;short_regrouping_epoch,8
+5min,tables/hmm_state_summary.csv,identical,,
+5min,tables/hmm_transition_counts.csv,differs,Group;Sex;Phase;CageChange;AnimalNum;State;NextState;Transitions;observed_bins;expected_bins;total_observation_duration_hours;regrouping_exposure_dose_hours;active_duration_hours;inactive_duration_hours;duration_completeness_fraction;cage_change_duration_fraction;cage_change_phase_block_fraction;cage_change_duration_class;short_epoch;short_regrouping_epoch;Transitions_per_hour,8
+5min,tables/hmm_transition_probabilities.csv,differs,Group;Sex;Phase;CageChange;AnimalNum;State;NextState;Transitions;observed_bins;expected_bins;total_observation_duration_hours;regrouping_exposure_dose_hours;active_duration_hours;inactive_duration_hours;duration_completeness_fraction;cage_change_duration_fraction;cage_change_phase_block_fraction;cage_change_duration_class;short_epoch;short_regrouping_epoch;Transitions_per_hour;TransitionProbability,8
+5min,tables/output_figure_inventory.csv,differs,shape differs (9 x 6 vs 6 x 6),
+5min,tables/output_folder_summary.csv,differs,n_figures;status,
