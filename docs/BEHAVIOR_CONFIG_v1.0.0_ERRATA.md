@@ -259,3 +259,14 @@ The endpoint workbook was corrected on 2026-10-16 by logged scripts (SISanalyzer
 CombZ changes for every animal. The whole cohort has 39 SUS instead of 35 (OQ750, OQ752, OR419 and OR434 move from RES to SUS); among the 111 RFID animals only OR419 and OR434 change group. The CombZ producer reads the corrected workbook from version 2 on (`docs/COMBZ_CANONICAL_DEFINITION.md` section 4c).
 
 Every frozen run used the earlier outcome (CombZ table `1f6a2a69...`, list `dea3804b...`). Config v1.0.2 therefore binds Stage 29 to a hashed outcome version (`outcome_versions`), as v1.0.1 bound it to a data version: `ov1_original` is that earlier outcome and carries the frozen v1.0.0 RES/SUS counts, `ov2_corrected_workbook` the corrected one. No numeric or logical leaf changes; `population$primary$expected_by_sex_group` keeps the v1.0.0 values. Release record: `docs/STAGE29_RELEASE_v1.0.2_ov2.md`.
+
+## E14. Fewer organ exclusions; outcome version ov3 and config v1.0.3 (2026-10-22)
+
+E13 left every organ with a dissection note unscored. The recorded weights show that only a missing whole gland lowers the weight: against intact animals of the same sex, batch and condition, adrenals with a piece missing or broken weigh -3% (95% CI -17 to +15%; individually 93-110% of comparable animals) and adrenals with one gland missing -54% (SISanalyzer `workbook_corrections/18_validate_organ_exclusions.R`). On 2026-10-21 the workbook was corrected again (`workbook_corrections` 18-20; `SIS_Analysis/WORKBOOK_LOG.csv`):
+
+- the adrenals of OQ764, 1546, OR414, OR416, OR425, OR429 and OR434 and the spleen of OR414 are scored again, and OR414 and OR416 (CON) return to the female reference;
+- OQ750's and OR419's adrenals (one gland missing) and OR419's spleen stay unscored.
+
+CombZ changes for 57 females and OQ764; the female threshold moves from -0.333634857 to -0.321735613. The cohort has 38 SUS instead of 39; OR434 (an RFID animal) moves from SUS to RES and is the only group change. The producer is unchanged (version 2; `docs/COMBZ_CANONICAL_DEFINITION.md` section 4d).
+
+An outcome version is immutable, so config v1.0.3 adds `ov3_organ_exclusions` (release; CombZ table `ac6d6693...`, list `83e097e9...`, workbook `7471c57d...`) and marks `ov2_corrected_workbook` superseded, with its table archived. No numeric or logical leaf changes. Release record: `docs/STAGE29_RELEASE_v1.0.3_ov3.md`.

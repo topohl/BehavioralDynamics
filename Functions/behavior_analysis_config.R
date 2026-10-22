@@ -43,13 +43,21 @@
 #     keeps the v1.0.0 (outcome version ov1) values; Stage 29 reads the counts of the bound outcome version.
 #   * Analytic parent unchanged: v1.0.0; the identity gate proves no numeric or logical leaf changed.
 #   * Changed AFTER outcome inspection (meta$change_log). User approval: 2026-10-17 ("rerun on corrected workbook").
+#
+# VERSION 1.0.3 (a further outcome version; NO analytic change).
+#   * The endpoint workbook was corrected upstream on 2026-10-21 (SISanalyzer workbook_corrections 18-20; erratum E14): the
+#     adrenals with only a piece missing or broken and OR414's spleen are scored again (their recorded weights equal those of
+#     intact animals), so OR414 and OR416 return to the female CON reference and OR434 moves from SUS to RES. outcome_versions
+#     gains ov3_organ_exclusions (release); ov2 is superseded and archived. The CombZ producer is unchanged (version 2).
+#   * Analytic parent unchanged: v1.0.0; the identity gate proves no numeric or logical leaf changed.
+#   * Changed AFTER outcome inspection (meta$change_log). User approval: 2026-10-21/22 (organ exclusions; "Everything, as last week").
 # ================================================================
 
 MMM_BEHAVIOR_CONFIG <- list(
   meta = list(
     config_id = "E9_SIS_RFID_BEHAVIOR_CANONICAL",
-    config_version = "1.0.2",
-    frozen_on = "2026-10-19",  # RETRACK-PIN (the freeze date in Phase B)
+    config_version = "1.0.3",
+    frozen_on = "PHASE-B",  # the freeze date (Phase B' step 3)
     frozen_before_res_sus_outcome_models = FALSE,
     alpha = 0.05, sidedness = "two-sided for every t and z test; F and chi-square tests are omnibus",
     ci_level = 0.95,
@@ -87,7 +95,19 @@ MMM_BEHAVIOR_CONFIG <- list(
            design_choices_changed = "none: models, endpoints, contrasts, multiplicity, inference, sensitivities, thresholds, constants and RNG are those of v1.0.0 (analytic_parent identity gate)",
            allowed_triggers_invoked = "none (this is not a respecification; change_rule$allowed_triggers concern analytic changes)",
            approval = "user decision 2026-10-17 ('rerun on corrected workbook'; scope: every registered analysis on the corrected labels)",
-           errata = "docs/BEHAVIOR_CONFIG_v1.0.0_ERRATA.md E13", release_record = "docs/STAGE29_RELEASE_v1.0.2_ov2.md")),
+           errata = "docs/BEHAVIOR_CONFIG_v1.0.0_ERRATA.md E13", release_record = "docs/STAGE29_RELEASE_v1.0.2_ov2.md"),
+      list(version = "1.0.3", date = "2026-10-22", label = "changed after outcome inspection",
+           summary = "v1.0.3: outcome version ov3 (narrowed organ exclusions); no analytic change; changed after outcome inspection (erratum E14)",
+           technical_reason = paste("E14: the endpoint workbook was corrected upstream on 2026-10-21 (SIS_Analysis/WORKBOOK_LOG.csv; SISanalyzer",
+                                    "workbook_corrections 18-20): the recorded weights of the adrenals with only a piece missing or broken equal those of",
+                                    "intact animals (-3%, 95% CI -17 to +15%), so these seven adrenals and OR414's spleen are scored again; OQ750's and",
+                                    "OR419's adrenals (one gland missing, -54%) and OR419's spleen stay unscored. CombZ changes for 57 females and OQ764",
+                                    "and the RES/SUS label of OR434 among the RFID animals, so a new outcome version is bound (an outcome version is",
+                                    "immutable)."),
+           design_choices_changed = "none: models, endpoints, contrasts, multiplicity, inference, sensitivities, thresholds, constants and RNG are those of v1.0.0 (analytic_parent identity gate)",
+           allowed_triggers_invoked = "none (this is not a respecification; change_rule$allowed_triggers concern analytic changes)",
+           approval = "user decisions 2026-10-21/22 (organ exclusions narrowed; scope 'Everything, as last week': every registered analysis on the new outcome)",
+           errata = "docs/BEHAVIOR_CONFIG_v1.0.0_ERRATA.md E14", release_record = "docs/STAGE29_RELEASE_v1.0.3_ov3.md")),
     analytic_parent = list(
       config_version = "1.0.0", config_sha256 = "33d22430b0e6d3a45a28bea8546a185c523aedf72055ddf5ae208cff51f8950e",
       frozen_commit = "a9b7a2c01972145d33eeeb28f42a65c0f02ec0e0", data_version = "v1_original", outcome_version = "ov1_original",
@@ -98,12 +118,13 @@ MMM_BEHAVIOR_CONFIG <- list(
     release = list(
       stage29_release_root = "analysis_ready/pipeline/29_canonical_behavior_releases",
       stage29_run_folder_rule = "v<config_version without dots>_<data_versions[[release]]$tag>_<commit7>; immutable; never overwritten",
-      supersedes_bundle = "ebb_v101_20260929_b2ce507",
+      supersedes_bundle = "ebb_v102_20261019_677ed97",
       superseded_stage29_runs = I(c("v100_dv1_0555c90 (archived read-only snapshot of the run behind ebb_v100_20260927_95e5dc8)",
                                     "pipeline/29_canonical_behavior (f3a25da re-run, config v1.0.0, data version v1; never written again)",
-                                    "v101_dv2_b2ce507 (config v1.0.1, data version v2, outcome version ov1; behind ebb_v101_20260929_b2ce507)")),
+                                    "v101_dv2_b2ce507 (config v1.0.1, data version v2, outcome version ov1; behind ebb_v101_20260929_b2ce507)",
+                                    "v102_dv2_a46be6a (config v1.0.2, data version v2, outcome version ov2; behind ebb_v102_20261019_677ed97)")),
       manuscript_facing = TRUE,
-      preserved = paste("configs v1.0.0 and v1.0.1, bundles ebb_v100_20260927_95e5dc8 and ebb_v101_20260929_b2ce507 and every earlier",
+      preserved = paste("configs v1.0.0, v1.0.1 and v1.0.2, bundles ebb_v100_20260927_95e5dc8, ebb_v101_20260929_b2ce507 and ebb_v102_20261019_677ed97 and every earlier",
                         "Stage 29 run stay unchanged as provenance")),
     errata_applied = list(
       E1_E1b = I(c("/event_stream/seed")), E2 = I(c("/sensitivities/SHARED_ZONE/D1/longitudinal")),
@@ -680,11 +701,11 @@ MMM_BEHAVIOR_CONFIG <- list(
       d2 = list(cc1_cage_epochs = 22, cc1_dyads = 123, tr_cage_epochs = 94, tr_dyads = 480, tr_rank = 102))
   ),
 
-  # ---------------------------------------------------------------- outcome versions (v1.0.2; erratum E13)
+  # ---------------------------------------------------------------- outcome versions (v1.0.2 on; errata E13, E14)
   # Binding of the Stage 29 outcome (CombZ and the RES/SUS labels) to a hashed CombZ table. Every entry is an outcome-version
   # FACT (upstream workbook, classification lists, table hash and the counts the frozen models must see), never a design choice.
   outcome_versions = list(
-    release = "ov2_corrected_workbook",
+    release = "ov3_organ_exclusions",
     rule = paste("A RELEASE run reads analysis_ready/canonical/later_outcome_combz/tables/later_outcome_combz_animal_level.csv and stops",
                  "before any model unless the file hashes to combz_table_sha256 of outcome_versions[[release]] and the CC1 RES/SUS counts of",
                  "the SIS animals equal its expected_by_sex_group; a CONTROL or DRY run may bind another declared outcome version",
@@ -704,19 +725,35 @@ MMM_BEHAVIOR_CONFIG <- list(
       expected_by_sex_group = list(Female = list(RES = 28, SUS = 18), Male = list(RES = 25, SUS = 16))),
     ov2_corrected_workbook = list(
       tag = "ov2",
-      status = "release: manuscript-facing Stage 29 outcome from config v1.0.2 (user decision 2026-10-17)",
+      status = "superseded by ov3 (the outcome of config v1.0.2; Stage 29 run v102_dv2_a46be6a; bundle ebb_v102_20261019_677ed97)",
       producer = paste("Analysis/build_later_outcome_combz.R version 2 (git blob 3303304e, commit 708e615): sheet combz_canonical of the",
                        "corrected E9_Behavior_Data.xlsx, no correction applied in the producer"),
-      workbook_sha256 = "30ab408cb0539b6c85ab7242d9bf5d09312210ccb149d58c3e9775c252c12efa",  # RETRACK-PIN
-      combz_table_sha256 = "5acb9a25a05cb32e44ce9523f9477a0bc307f52287e6d8cbd8d05110b9a40e10",  # RETRACK-PIN
-      sus_list_sha256 = "65821453e64264b55cccdc86db2b161788e09fd1b5a4ee56e2786b513b00f131",  # RETRACK-PIN
+      workbook_sha256 = "30ab408cb0539b6c85ab7242d9bf5d09312210ccb149d58c3e9775c252c12efa",
+      combz_table_sha256 = "5acb9a25a05cb32e44ce9523f9477a0bc307f52287e6d8cbd8d05110b9a40e10",
+      sus_list_sha256 = "65821453e64264b55cccdc86db2b161788e09fd1b5a4ee56e2786b513b00f131",
       con_list_sha256 = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
       corrections = paste("SIS_Analysis/WORKBOOK_LOG.csv: batch 1 novel-object D2 = analysed SLEAP value; blank adrenal weights (00314;",
                           "OR126 in the male reference) unscored; damaged or missing organs carry no organ score and leave the CON reference",
-                          "(OQ765 kept); female corticosterone sex-pooled reference rebuilt; 00317's novel object re-tracked"),  # RETRACK-PIN
-      changed_groups_rfid = "OR419 and OR434 RES -> SUS (OQ750 and OQ752 also move to SUS but are not RFID-tracked)",  # RETRACK-PIN
-      n_sus_listed = 39,  # RETRACK-PIN
-      expected_by_sex_group = list(Female = list(RES = 26, SUS = 20), Male = list(RES = 25, SUS = 16)))  # RETRACK-PIN
+                          "(OQ765 kept); female corticosterone sex-pooled reference rebuilt; 00317's novel object re-tracked"),
+      changed_groups_rfid = "OR419 and OR434 RES -> SUS (OQ750 and OQ752 also move to SUS but are not RFID-tracked)",
+      archived_table = "analysis_ready/history/retired/later_outcome_combz_v2_5acb9a25/tables/later_outcome_combz_animal_level.csv",
+      n_sus_listed = 39,
+      expected_by_sex_group = list(Female = list(RES = 26, SUS = 20), Male = list(RES = 25, SUS = 16))),
+    ov3_organ_exclusions = list(
+      tag = "ov3",
+      status = "release: manuscript-facing Stage 29 outcome from config v1.0.3 (user decisions 2026-10-21/22)",
+      producer = paste("Analysis/build_later_outcome_combz.R version 2 (git blob 3303304e, unchanged): sheet combz_canonical of the",
+                       "corrected E9_Behavior_Data.xlsx, no correction applied in the producer"),
+      workbook_sha256 = "7471c57dbb15528462c29f64944c6f2f53fe6e705e1f254477f787825ff12eef",
+      combz_table_sha256 = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",
+      sus_list_sha256 = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
+      con_list_sha256 = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
+      corrections = paste("SIS_Analysis/WORKBOOK_LOG.csv: the ov2 corrections, and on 2026-10-21 the adrenals with only a piece missing or",
+                          "broken (OQ764, 1546, OR414, OR416, OR425, OR429, OR434) and OR414's spleen scored again; OQ750's and OR419's",
+                          "adrenals (one gland missing) and OR419's spleen unscored; OR414 and OR416 back in the female CON reference"),
+      changed_groups_rfid = "OR434 SUS -> RES (the only group change)",
+      n_sus_listed = 38,
+      expected_by_sex_group = list(Female = list(RES = 27, SUS = 19), Male = list(RES = 25, SUS = 16)))
   )
 )
 
