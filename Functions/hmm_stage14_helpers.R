@@ -787,13 +787,13 @@ dhm_resolution <- function(variant, component) {
 # v101_dv2_b2ce507 with canonical_window_metrics fc053468..., sus list dea3804b..., CombZ 1f6a2a69....
 # The Stage 30 v1.0 features stay the source of the group-blind inactivity values (v1.1 recomputes the same features).
 MMM_DHM_EBB_ID <- "ebb_v103_PHASE-B"
-MMM_DHM_S29_RELEASE <- "v103_dv2_PHASE-B"
+MMM_DHM_S29_RELEASE <- "v103_dv2_78a6c60"
 MMM_DHM_INPUT_SHA256 <- c(
   sus_animals = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
   con_animals = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
   later_outcome_combz = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",
   ebb_manifest = "PHASE-B",
-  stage29_canonical_window_metrics = "PHASE-B",
+  stage29_canonical_window_metrics = "232446be282a8821114a1b5175462db9c073a36608b61aadc546de78c4a4020f",
   stage30_features_full_precision = "5d196b218ea6e441bc346a2f3d494fa5419742199e2d367b664ec8e7e599bb83"
 )
 

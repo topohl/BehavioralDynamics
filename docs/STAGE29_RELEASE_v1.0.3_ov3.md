@@ -37,4 +37,10 @@ No new gate: the v1.0.2 gates bind whichever outcome version is the release (Sta
 - Config v1.0.3 frozen 2026-10-22 at `061b47e` (config commit `494e877`): JSON SHA-256 `7f99d9e8a73758b80a66cc7c5ee12d26ff29a97f67da6da2cf7ae730eac7dee2`, R file `ab322542...`; analytic identity against v1.0.0 passed 12/12 checks, 0 disallowed; ov1 and ov2 archived tables, ov3 table, lists and workbook verified.
 - ov2 CombZ tables archived to `analysis_ready/history/retired/later_outcome_combz_v2_5acb9a25/` with `ARCHIVE_RECEIPT.csv` (7 files, read-only, hashes verified); producer run live: animal-level table `ac6d6693...` (= ov3).
 - CONTROL rehearsal (Order, step 2): 23 of 23 tables byte-identical to `v102_dv2_a46be6a` (233 models); evidence `docs/behavior_output_producer_reruns/organ_exclusions_20261022_stage29_control_comparison.csv`.
-- RELEASE: to be filled after the run.
+- Stage 01 (2026-10-22, 4 workers): the 10-min table changes only in `Group` (OR434 SUS -> RES, 1,728 rows); Stage 08 (sandbox, then live):
+  every core HMM table identical apart from OR434's group; Stage 09 (10 and 5 min): ladder outcome = CombZ `ac6d6693` for 111 animals.
+- RELEASE at `78a6c60` (2026-10-22 12:20-12:26): `analysis_ready/pipeline/29_canonical_behavior_releases/v103_dv2_78a6c60/`, 23 tables,
+  233 models. One model is FAILED under `fitting$failure_rule`: `S3|TR|shared_zone_use` (a sensitivity model; lmer did not converge,
+  1 negative eigenvalue, optimizers disagree; it converged on ov2). Its rows are reported FAILED as registered; nothing was changed
+  to make it converge. Singular fits: 55 (ov2: 53), retained and flagged. canonical_window_metrics `232446be...`, output manifest
+  `cfb29e73...`, run inputs `f1639058...` (pin list `stage29_v103`).

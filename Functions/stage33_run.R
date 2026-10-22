@@ -90,14 +90,15 @@ S33_CODE_PINS <- list(
 # run v1.0_ABCDE_6b50c1f). The PHASE-B values are set from the config v1.0.3 runs before the addendum 2 freeze.
 # The timeline workbook is the live file since the batch 6 SIS-start correction of 2026-10-12 (fsb pins the same bytes).
 S33_A1_INPUTS <- list(
-  bundle_id = "ebb_v103_PHASE-B", s32_run = "v1.3_PHASE-B", s29_run = "v103_dv2_PHASE-B",
+  bundle_id = "ebb_v103_PHASE-B", s32_run = "v1.3_PHASE-B", s29_run = "v103_dv2_78a6c60",
   sha256 = c(bundle_manifest = "PHASE-B", bundle_a1 = "PHASE-B", bundle_b1 = "PHASE-B", bundle_a2 = "PHASE-B", bundle_a4 = "PHASE-B",
              bundle_g = "PHASE-B", bundle_h = "PHASE-B",
              combz_table = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",
              combz_components = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49",
              combz_thresholds = "940157fed91c295744f56d91f3481a6bc1129c06fb5e751c828d7a78fcece7ef",
              s32_window_metrics = "PHASE-B", s32_coverage = "PHASE-B", s32_diagnostics = "PHASE-B", s32_estimates = "PHASE-B",
-             s32_multiplicity = "PHASE-B", s32_output_manifest = "PHASE-B", s29_continuous_estimates = "PHASE-B", s29_output_manifest = "PHASE-B",
+             s32_multiplicity = "PHASE-B", s32_output_manifest = "PHASE-B", s29_continuous_estimates = "dbdd6486fc68c2da092439b2bfa1efe7fb1113dd293afc7d515a617c60e5cb09",
+             s29_output_manifest = "cfb29e7322b2031bceb417739ec2292cf1d02ed5d509fed96c773ceea6e4ea51",
              sus_list = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
              workbook = "7471c57dbb15528462c29f64944c6f2f53fe6e705e1f254477f787825ff12eef",
              timeline = "098f22db860253712e58423c20987c15a5e136ddb37d69bfb9bd03b3da8ec582"))

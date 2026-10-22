@@ -174,7 +174,7 @@ if (!in_work_tree || shallow) {
   # registered and current: unchanged since the run commit (pending until the run exists)
   current <- list(
     list(what = "Stage 32 numeric code since the aborted execution", commit = s32$S32_ABORTED$commit, files = s32$S32_NUMERIC_CODE),
-    list(what = "Stage 29 config v1.0.3 release (run v103_dv2)", commit = PENDING, files = set29),
+    list(what = "Stage 29 config v1.0.3 release (run v103_dv2_78a6c60)", commit = "78a6c60b60654a14af2cee70acee714bf99bea06", files = set29),
     list(what = "Stage 30 (run v1.2)", commit = PENDING, files = c(set30, "docs/stage30/stage30_registry_v1.2.json")),
     list(what = "Stage 30 figure bundle (s30b_v12)", commit = PENDING, files = set30b),
     list(what = "Stage 29b (run v1.2)", commit = PENDING, files = set29b),
