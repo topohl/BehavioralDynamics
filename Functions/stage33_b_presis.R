@@ -88,8 +88,11 @@ S33B_DEVIATIONS <- c(
   paste("SD_w (per-SD units of age and weight) is the n - 1 residual SD on cohort in sis_87, over the cohorts in which the",
         "covariate varies (source-cage level for w_srcmean), for the rate and the CombZ rows alike; S6 uses the tp2 values."),
   "S11 (glmmTMB) slopes carry the engine's Wald interval, named t_Inf (t_<df> with infinite df) in the section 7 vocabulary.",
-  paste("The workbook readers also read the oft blind-code column (to identify the two rows without animal_id that GB-13 names)",
+  paste("The workbook readers also read the oft blind-code column (to identify the two rows that GB-13 names)",
         "and the socialPreference_long phase column (HAB, S1, S2)."),
+  paste("GB-13 names the OFT rows coded Y8G0 and I1E6 as dropped (rows without animal_id). Since the workbook gap completion of",
+        "2026-10-20 they carry the IDs OR419 and OR430 and still no OFT value, so GB-13 checks that the two coded rows carry no",
+        "OFT value and that no other row lacks an ID; no analysed value changes (PLAN ISSUE)."),
   "GB-13 also checks the arena-matched SIS counts of the Populations line (OFT 85, EPM 87, NOR 87, HAB/S1/S2 87).",
   paste("Re-expressions of an interval (per SD_w, u units, percent scale of the log offsets) are named lower / upper, so that",
         "the README interval count does not count them twice."))
@@ -274,7 +277,15 @@ s33b_parse_arena <- function(raw, canon, ids) {
     codes_without_id = paste(sort(as.character(s[[nm]]$na_id$code %s33or% character()), method = "radix"), collapse = ";"),
     n_matched = data.table::uniqueN(s[[nm]]$x$AnimalNum), unmatched_ids = paste(s[[nm]]$unmatched, collapse = ";"),
     duplicated_ids = dup[[nm]])))
+  # the two OFT rows that GB-13 names: without animal_id in the plan's workbook, with the IDs OR419 and OR430 since 2026-10-20
+  named <- s$oft$x[as.character(code) %in% S33B_OFT_DROPPED_CODES]
+  named_na <- s$oft$na_id[as.character(code) %in% S33B_OFT_DROPPED_CODES]
+  fin <- function(v) sum(is.finite(suppressWarnings(as.numeric(v))))
+  named_values <- fin(named$raw_distance) + fin(named$raw_speed) + fin(named_na$raw_distance) + fin(named_na$raw_speed) +
+    sum(is.finite(a$oft_distance[a$AnimalNum %in% named$AnimalNum]))
   list(arena = a, sleap_v2 = v2, dropped_codes = sort(as.character(s$oft$na_id$code %s33or% character()), method = "radix"),
+       named_codes = sort(unique(as.character(c(named$code, named_na$code))), method = "radix"),
+       named_ids = sort(unique(as.character(named$AnimalNum)), method = "radix"), named_values = as.integer(named_values),
        duplicates = dup, oft_check = c(n_both = sum(both), n_equal = sum(abs(oft_raw[both] - a$oft_distance[both]) < 1e-9)),
        audit = audit)
 }
@@ -322,11 +333,16 @@ s33b_gate_gb13 <- function(parsed, tracked_ids, sis_tracked_ids) {
     length(d) > 0L && mean(abs(d - m$nominal_s[i]) <= 45) >= 0.98 }, TRUE)
   s33_gate_rows("GB-13", paste("arena data: non-missing 113/117/117/116 over all and 107/111/111/110 over tracked animals",
                                "(OFT/EPM/NOR/three-chamber; arena-matched SIS 85/87/87/87); implied durations 600/300/300/600 s",
-                               "within 45 s for >= 98%; OFT codes Y8G0, I1E6 dropped; one row per animal and sheet"),
+                               "within 45 s for >= 98%; the OFT rows coded Y8G0, I1E6 carry no OFT value (dropped without animal_id,",
+                               "or IDs restored 2026-10-20) and no other row lacks an ID; one row per animal and sheet"),
                 c(n_all == m$n_all, n_trk == m$n_tracked, n_sis == unname(S33B_ARENA_SIS_N[m$measure]), dur,
-                  identical(parsed$dropped_codes, sort(S33B_OFT_DROPPED_CODES, method = "radix")), !parsed$duplicates),
-                detail = sprintf("all %s; tracked %s; tracked SIS %s; dropped codes %s", paste(n_all, collapse = "/"),
-                                 paste(n_trk, collapse = "/"), paste(n_sis, collapse = "/"), paste(parsed$dropped_codes, collapse = ",")))
+                  all(parsed$dropped_codes %in% S33B_OFT_DROPPED_CODES),
+                  identical(parsed$named_codes, sort(S33B_OFT_DROPPED_CODES, method = "radix")), identical(parsed$named_values, 0L),
+                  !parsed$duplicates),
+                detail = sprintf("all %s; tracked %s; tracked SIS %s; dropped codes %s; coded rows %s (IDs %s; OFT values %d)",
+                                 paste(n_all, collapse = "/"), paste(n_trk, collapse = "/"), paste(n_sis, collapse = "/"),
+                                 paste(parsed$dropped_codes, collapse = ","), paste(parsed$named_codes, collapse = ","),
+                                 if (length(parsed$named_ids)) paste(parsed$named_ids, collapse = ",") else "none", parsed$named_values))
 }
 s33b_gate_gb14a <- function(ratios) {
   s33_gate_rows("GB-14a", "SLEAP v2 / legacy per-cohort median ratio in [0.98, 1.02] for OFT, EPM and NOR",

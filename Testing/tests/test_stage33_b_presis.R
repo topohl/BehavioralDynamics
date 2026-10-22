@@ -170,6 +170,16 @@ raw <- mk_raw_sheets(D$arena, extra_unmatched = TRUE)
 pa <- s33b_parse_arena(raw, canon, D$animals$AnimalNum)
 check(nrow(pa$arena) == nrow(D$animals) && identical(pa$arena$AnimalNum, sort(D$animals$AnimalNum, method = "radix")), "one parsed row per canonical animal")
 check(identical(pa$dropped_codes, c("I1E6", "Y8G0")) && pa$audit[item == "nor", unmatched_ids] == "OR999" && !any(pa$duplicates), "dropped codes, unmatched ids, no duplicates")
+check(identical(pa$named_codes, c("I1E6", "Y8G0")) && !length(pa$named_ids) && identical(pa$named_values, 0L), "the two coded OFT rows: no ID, no value")
+# since the 2026-10-20 gap completion the two coded rows carry IDs (still without an OFT value)
+raw_id <- copy(raw); i2 <- which(raw_id$oft$code %in% c("Y8G0", "I1E6")); an2 <- D$animals$AnimalNum[1:2]
+raw_id$oft[i2, animal_id := an2]; raw_id$oft <- raw_id$oft[!(animal_id %in% an2 & is.na(code))]
+raw_id$master_wide[animal_id %in% an2, oft_distance := NA]
+pa_id <- s33b_parse_arena(raw_id, canon, D$animals$AnimalNum)
+check(!length(pa_id$dropped_codes) && identical(pa_id$named_codes, c("I1E6", "Y8G0")) && identical(pa_id$named_ids, sort(an2, method = "radix")) &&
+        identical(pa_id$named_values, 0L) && !any(pa_id$duplicates), "restored IDs: nothing dropped, the coded rows matched and empty")
+raw_v <- copy(raw_id); raw_v$oft[code %in% "Y8G0", raw_speed := 1]
+check(identical(s33b_parse_arena(raw_v, canon, D$animals$AnimalNum)$named_values, 1L), "a value in a coded row is counted")
 check(pa$oft_check[["n_both"]] == pa$oft_check[["n_equal"]] && pa$oft_check[["n_both"]] > 0, "master_wide oft_distance = oft raw_distance")
 check(near(pa$arena[AnimalNum == "B2S1N1", hab_distance], D$arena[AnimalNum == "B2S1N1", hab_distance]) &&
         near(pa$arena[AnimalNum == "B2S1N1", s2_speed], D$arena[AnimalNum == "B2S1N1", s2_distance] / 600), "three-chamber phases by column")
@@ -195,10 +205,16 @@ for (k in seq_len(nrow(S33B_ARENA))) { v <- rep(1000, 117); set(ar, j = S33B_ARE
   set(ar, j = S33B_ARENA$speed[k], value = v / S33B_ARENA$nominal_s[k]) }
 ar[AnimalNum %in% c("A086", "A087", "A100", "A101"), oft_distance := NA]                    # 2 SIS, 2 CON among the tracked
 ar[AnimalNum == "A102", c("hab_distance", "s1_distance", "s2_distance") := NA]              # one tracked CON
-g13 <- function(a, codes = c("I1E6", "Y8G0"), dup = c(a = FALSE)) s33b_gate_gb13(list(arena = a, dropped_codes = codes, duplicates = dup), trk, sis)
+g13 <- function(a, codes = c("I1E6", "Y8G0"), dup = c(a = FALSE), named = c("I1E6", "Y8G0"), values = 0L)
+  s33b_gate_gb13(list(arena = a, dropped_codes = codes, named_codes = named, named_ids = character(), named_values = values,
+                      duplicates = dup), trk, sis)
 check(isTRUE(g13(ar)$passed), "GB-13 passes with 113/117/117/116, 107/111/111/110 and SIS 85/87/87/87")
 check(!isTRUE(g13(copy(ar)[AnimalNum == "A001", epm_distance := NA])$passed), "GB-13 fails on one more missing value")
-check(!isTRUE(g13(ar, codes = "Y8G0")$passed) && !isTRUE(g13(ar, dup = c(a = TRUE))$passed), "GB-13 fails on other dropped codes or a duplicate")
+check(!isTRUE(g13(ar, codes = c("I1E6", "X0X0"))$passed) && !isTRUE(g13(ar, dup = c(a = TRUE))$passed), "GB-13 fails on other dropped codes or a duplicate")
+check(isTRUE(g13(ar, codes = character())$passed) && isTRUE(g13(ar, codes = "Y8G0")$passed),
+      "GB-13 passes when the coded rows carry IDs (restored 2026-10-20) and no value")
+check(!isTRUE(g13(ar, named = "Y8G0")$passed) && !isTRUE(g13(ar, codes = character(), values = 1L)$passed),
+      "GB-13 fails when a coded row is missing or carries an OFT value")
 check(!isTRUE(g13(copy(ar)[1:10, epm_speed := epm_distance / 400])$passed), "GB-13 fails when durations are off")
 check(!isTRUE(g13(copy(ar)[AnimalNum == "A050", oft_distance := NA][AnimalNum == "A100", oft_distance := 1])$passed),
       "GB-13 fails when the SIS count differs at the same tracked count")
