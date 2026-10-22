@@ -44,8 +44,8 @@ FSB_STATUS_REAL <- "FROZEN"
 FSB_STATUS_DRY <- "DRY_RUN_NOT_FOR_USE"
 FSB_TOL <- 1e-12
 
-FSB_STAGE29 <- list(bundle_id = "ebb_v103_PHASE-B",
-                    manifest_sha256 = "PHASE-B")  # v5: ebb_v102_20261019_677ed97, 41b8ce81...
+FSB_STAGE29 <- list(bundle_id = "ebb_v103_20261022_26de745",
+                    manifest_sha256 = "c82a3957aac328c170f38f86994b8f65a77eda3aa6c5316ce6bf9b2ec915a71a")  # v5: ebb_v102_20261019_677ed97, 41b8ce81...
 # v2: the post hoc run 29b (Analysis/29b_posthoc_con_contrasts.R, registry POSTHOC_CON_CONTRASTS; v5: v1.1_5482c43; v6: v1.2), REAL, run once
 FSB_POSTHOC <- list(stage_dir = "29b_posthoc_con_contrasts", run_name = "PHASE-B",
                     run_commit = "PHASE-B",

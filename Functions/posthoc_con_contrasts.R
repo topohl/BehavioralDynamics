@@ -34,9 +34,9 @@ PHC_REGISTRY <- list(
   sha256 = "PHASE-B",
   canonical_rel = file.path("canonical", "posthoc_con_contrasts_registry", "v1.2"), sha_file = "REGISTRY_SHA256.txt",
   freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
-PHC_STAGE29 <- list(bundle_id = "ebb_v103_PHASE-B",
-                    manifest_sha256 = "PHASE-B",
-                    a1_file = "A1_animal_cc1.csv", a1_sha256 = "PHASE-B",
+PHC_STAGE29 <- list(bundle_id = "ebb_v103_20261022_26de745",
+                    manifest_sha256 = "c82a3957aac328c170f38f86994b8f65a77eda3aa6c5316ce6bf9b2ec915a71a",
+                    a1_file = "A1_animal_cc1.csv", a1_sha256 = "1cd8eb2521f6c6040650a3430c94ae9a55906088ab6e242a9437e959a8010b04",
                     config_file = "I_analysis_config.json")
 # the frozen engine versions (Stage 29 v1.0.1 / Stage 30 package gate)
 PHC_PACKAGES <- c(lme4 = "2.0.1", lmerTest = "3.2.1", pbkrtest = "0.5.5")

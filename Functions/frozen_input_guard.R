@@ -5,7 +5,7 @@
 # The registered runs recorded the sha256 of every input they read; the current runs are listed in MMM_FROZEN_PIN_LISTS
 # below. Outcome version ov3 (2026-10-22): the Stage 29 v102, Stage 30 v1.1 and Stage 32 v1.2 lists left the guard after
 # Stage 01 and 09 were rerun (they pin the ov2 CombZ table, the Stage 01 10-min table and the Stage 09 ladder input);
-# 29b / 29c v1.1 leave when ebb_v103 rewrites the bundle registry; each ov3 run is added after it runs. The lists of the
+# 29b / 29c v1.1 left when ebb_v103 rewrote the bundle registry; each ov3 run is added after it runs. The lists of the
 # earlier runs (v101, v102, 29b/29c/30 v1.0 and v1.1, Stage 32 v1.1 and v1.2) stay in their run folders but no longer
 # guard the inputs.
 # Output pin lists in the repository (paths relative to the repository root) pin outputs that no run recorded:
@@ -35,8 +35,6 @@
 # Earlier registered runs and their input lists are retained; replacement
 # receipts preserve the former producer outputs under _migration_control.
 MMM_FROZEN_PIN_LISTS <- c(
-  stage29c_v11 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.1_5482c43/audit/input_hashes.csv",
-  stage29b_v11 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.1_5482c43/audit/input_hashes.csv",
   stage29_v103 = "analysis_ready/pipeline/29_canonical_behavior_releases/v103_dv2_78a6c60/audit/run_inputs.csv")
 # Same format (input = absolute path on the recorded root, sha256), read from the repository: always present, so the
 # protection cannot be lost with a file on the data drive. Like every pin list, they apply only on the recorded root.

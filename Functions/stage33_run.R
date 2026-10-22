@@ -90,9 +90,14 @@ S33_CODE_PINS <- list(
 # run v1.0_ABCDE_6b50c1f). The PHASE-B values are set from the config v1.0.3 runs before the addendum 2 freeze.
 # The timeline workbook is the live file since the batch 6 SIS-start correction of 2026-10-12 (fsb pins the same bytes).
 S33_A1_INPUTS <- list(
-  bundle_id = "ebb_v103_PHASE-B", s32_run = "v1.3_PHASE-B", s29_run = "v103_dv2_78a6c60",
-  sha256 = c(bundle_manifest = "PHASE-B", bundle_a1 = "PHASE-B", bundle_b1 = "PHASE-B", bundle_a2 = "PHASE-B", bundle_a4 = "PHASE-B",
-             bundle_g = "PHASE-B", bundle_h = "PHASE-B",
+  bundle_id = "ebb_v103_20261022_26de745", s32_run = "v1.3_PHASE-B", s29_run = "v103_dv2_78a6c60",
+  sha256 = c(bundle_manifest = "c82a3957aac328c170f38f86994b8f65a77eda3aa6c5316ce6bf9b2ec915a71a",
+             bundle_a1 = "1cd8eb2521f6c6040650a3430c94ae9a55906088ab6e242a9437e959a8010b04",
+             bundle_b1 = "d24ff505131174cb080508069665afedae2a3edc33a4bafc59b1044c3842330b",
+             bundle_a2 = "5cd574a964973e3601a5ed1078b81bcc4f88bce3fa6ecd5b148d85c6359a78a4",
+             bundle_a4 = "868e6e2b2bd94e32ee5dfc12371f94cd8c4e35c33d50e5f720afb69e545c3b66",
+             bundle_g = "443e7db846c202b0761ceb8dd2513b7cb4f742d02ffa5c1c1cd2bb47cf15651e",
+             bundle_h = "c2f56c1b742858ce9471bfbc219c5007f66a1555947f4f241d2dfab19ec41d0c",
              combz_table = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",
              combz_components = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49",
              combz_thresholds = "940157fed91c295744f56d91f3481a6bc1129c06fb5e751c828d7a78fcece7ef",
