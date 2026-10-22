@@ -368,9 +368,9 @@ check(setequal(names(o2$missing), S33_COMPONENTS) && setequal(names(S33_OUTCOME_
 o3 <- S33_OUTCOME_SPECS$ov3_organ_exclusions; o2 <- S33_OUTCOME_SPECS$ov2_corrected_workbook
 check(o3$tracked[["SUS"]] == o2$tracked[["SUS"]] - 1L && o3$canonical[["SUS"]] == o2$canonical[["SUS"]] - 1L &&
         setequal(o3$missing$adrenal_weight, c("314", "OQ750", "OR126", "OR419")) && identical(o3$missing$spleen_weight, "OR419") &&
-        identical(o3$con_reference$n, c(Male.adrenal_weight = 11L)) && all(is.na(s33a_reference(o3)$value[-(1:7)])) &&
+        identical(o3$con_reference$n, c(Male.adrenal_weight = 11L)) && !anyNA(s33a_reference(o3)$value) &&
         identical(s33a_reference(o3)$value[1:7], S33A_REFERENCE_OV2$value[1:7]),
-      "ov3: OR434 SUS -> RES only; whole missing glands and blank weights only; GA-T8 rows other than H01 fail closed until the addendum 2 freeze")
+      "ov3: OR434 SUS -> RES only; whole missing glands and blank weights only; GA-T8 rows all filled, H01 as in ov2")
 tz <- data.table(AnimalNum = c("a", "b", "c"), NOR = c(1, NA, 2), delta_cort = c(NA, 1, 1))
 check(identical(unname(s33_outcome_missing_ok(tz, tz$AnimalNum, c("NOR", "delta_cort"), list(missing = list(NOR = "b", delta_cort = "a")))), c(TRUE, TRUE)) &&
         identical(unname(s33_outcome_missing_ok(tz, tz$AnimalNum, c("NOR", "delta_cort"), list(missing = list(NOR = character(), delta_cort = "a")))), c(FALSE, TRUE)),

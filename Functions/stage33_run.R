@@ -77,9 +77,9 @@ S33_B <- c(nonparametric = 4000L, parametric = 1999L, parametric_sensitivity = 9
 S33_CODE_PINS <- list(
   sha256 = c("Functions/stage30_movement.R" = "9a368491", "Functions/rfid_canonical_inference.R" = "886d8bc0",
              "Functions/rfid_event_stream.R" = "3fda3d40", "Functions/rfid_binfree_metrics.R" = "ffc1235d",
-             "Functions/stage30_figure_bundle.R" = "PHASE-B",  # addendum 2 item 2 (s30b_v12; addendum 1: 15509cb1, s30b_v11; plan v1.0: db396fcd)
-             "Functions/behavior_analysis_config.R" = "PHASE-B"),  # v1.0.3 (addendum 1: v1.0.2 491d4146...; plan v1.0: f34c7624...)
-  blob_commit = "PHASE-B",  # the Stage 32 v1.3 run commit: the frozen code as it ran (addendum 1: 7737eaa; plan v1.0: f4c7a31)
+             "Functions/stage30_figure_bundle.R" = "6bb4ce9e",  # addendum 2 item 2 (s30b_v12, 660e2f6; addendum 1: 15509cb1, s30b_v11; plan v1.0: db396fcd)
+             "Functions/behavior_analysis_config.R" = "ab322542"),  # v1.0.3 (addendum 1: v1.0.2 491d4146...; plan v1.0: f34c7624...)
+  blob_commit = "aff7c47",  # the Stage 32 v1.3 run commit: the frozen code as it ran (addendum 1: 7737eaa; plan v1.0: f4c7a31)
   blob_globs = c("Functions/stage32_*.R", "Functions/stage30_*.R", "Functions/rfid_*.R", "Functions/behavior_analysis_config.R"),
   canonical_id_srcref_sha256 = "f7f22a336c219eb8483afcc3ab3ec3318888c9f3911131a0908e2209ba26b622",
   bout_criterion_s = 39.3970988275363)
@@ -87,10 +87,10 @@ S33_CODE_PINS <- list(
 # ---------------------------------------------------------------- inputs (plan section 4; addenda 1 and 2, item 1)
 # The inputs that addendum 2 re-pins to outcome version ov3 (addendum 1 values: ebb_v102_20261019_677ed97, Stage 32
 # v1.2_7737eaa, Stage 29 v102_dv2_a46be6a, CombZ 5acb9a25, sus 65821453, workbook 30ab408c; plan v1.0 values in git history,
-# run v1.0_ABCDE_6b50c1f). The PHASE-B values are set from the config v1.0.3 runs before the addendum 2 freeze.
+# run v1.0_ABCDE_6b50c1f).
 # The timeline workbook is the live file since the batch 6 SIS-start correction of 2026-10-12 (fsb pins the same bytes).
 S33_A1_INPUTS <- list(
-  bundle_id = "ebb_v103_20261022_26de745", s32_run = "v1.3_PHASE-B", s29_run = "v103_dv2_78a6c60",
+  bundle_id = "ebb_v103_20261022_26de745", s32_run = "v1.3_aff7c47", s29_run = "v103_dv2_78a6c60",
   sha256 = c(bundle_manifest = "c82a3957aac328c170f38f86994b8f65a77eda3aa6c5316ce6bf9b2ec915a71a",
              bundle_a1 = "1cd8eb2521f6c6040650a3430c94ae9a55906088ab6e242a9437e959a8010b04",
              bundle_b1 = "d24ff505131174cb080508069665afedae2a3edc33a4bafc59b1044c3842330b",
@@ -101,8 +101,13 @@ S33_A1_INPUTS <- list(
              combz_table = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",
              combz_components = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49",
              combz_thresholds = "940157fed91c295744f56d91f3481a6bc1129c06fb5e751c828d7a78fcece7ef",
-             s32_window_metrics = "PHASE-B", s32_coverage = "PHASE-B", s32_diagnostics = "PHASE-B", s32_estimates = "PHASE-B",
-             s32_multiplicity = "PHASE-B", s32_output_manifest = "PHASE-B", s29_continuous_estimates = "dbdd6486fc68c2da092439b2bfa1efe7fb1113dd293afc7d515a617c60e5cb09",
+             s32_window_metrics = "904f84f2d2cbc736ae030f5c94c3bfd31013483e5a089482a87c2f88e53c69ba",
+             s32_coverage = "e5352ac5add6a7dc02521952e77c4ce9ed921dbc537026c592bbd363d955e493",
+             s32_diagnostics = "c01881ad82133036679c0ac78e1c3bed0a80480c5794b7d4a4a87f84f14a9ffe",
+             s32_estimates = "4007daa3e5e264690f35d59058f8be79186b9e18236a90fba2e96b6e81a0860a",
+             s32_multiplicity = "ba02d279b49fddae9878a22631a646656f88495d82895cb9bd192a165454cd49",
+             s32_output_manifest = "cb85e50125bdc70e8ab1c84c638d94c1c977d886d1a3d3abda90ddd74913767f",
+             s29_continuous_estimates = "dbdd6486fc68c2da092439b2bfa1efe7fb1113dd293afc7d515a617c60e5cb09",
              s29_output_manifest = "cfb29e7322b2031bceb417739ec2292cf1d02ed5d509fed96c773ceea6e4ea51",
              sus_list = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
              workbook = "7471c57dbb15528462c29f64944c6f2f53fe6e705e1f254477f787825ff12eef",
