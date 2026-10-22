@@ -177,8 +177,8 @@ if (!in_work_tree || shallow) {
     list(what = "Stage 29 config v1.0.3 release (run v103_dv2_78a6c60)", commit = "78a6c60b60654a14af2cee70acee714bf99bea06", files = set29),
     list(what = "Stage 30 (run v1.2)", commit = PENDING, files = c(set30, "docs/stage30/stage30_registry_v1.2.json")),
     list(what = "Stage 30 figure bundle (s30b_v12)", commit = PENDING, files = set30b),
-    list(what = "Stage 29b (run v1.2)", commit = PENDING, files = set29b),
-    list(what = "Stage 29c (run v1.2)", commit = PENDING, files = set29c),
+    list(what = "Stage 29b (run v1.2_bd6d205)", commit = "bd6d205349bcf9760694dd0d530e316b72b54302", files = set29b),
+    list(what = "Stage 29c (run v1.2_bd6d205)", commit = "bd6d205349bcf9760694dd0d530e316b72b54302", files = set29c),
     list(what = "Stage 32 (run v1.3)", commit = PENDING, files = set32))
   for (cs in current) if (identical(cs$commit, PENDING)) note_pending(cs$what) else unchanged_since(cs$commit, cs$files, cs$what)
 
