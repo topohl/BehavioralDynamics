@@ -183,7 +183,7 @@ if (!in_work_tree || shallow) {
          functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 29c (run v1.2_bd6d205)", commit = "bd6d205349bcf9760694dd0d530e316b72b54302", files = set29c,
          functions_only = "Functions/stage30_figure_bundle.R"),
-    list(what = "Stage 32 (run v1.3)", commit = PENDING, files = set32))
+    list(what = "Stage 32 (run v1.3_aff7c47)", commit = "aff7c47120184b29c7a387be55d1256ce1a094ab", files = set32))
   # top-level function definitions of a file (name -> deparsed body), to compare a file whose constants changed after a run
   fun_defs <- function(lines) {
     ex <- as.list(parse(text = lines, keep.source = FALSE))
