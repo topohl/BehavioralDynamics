@@ -1,3 +1,4 @@
+# Re-frozen 2026-10-22 after the ov3 rerun (OR434 SUS -> RES): roster 24 CON / 51 RES / 36 SUS -> 24 CON / 52 RES / 35 SUS.
 # Re-frozen 2026-10-19 after the authorized corrected-outcome rerun (ov2).
 # Stage09 primary predictions independently checked by PRESS and 111 held-out OLS refits;
 # model registry, permutation draws and all111 target/labels checked before these pins changed.
@@ -160,13 +161,14 @@ if (file.exists(s01)) {
                                       Sex = col_character())) %>% distinct()
   check(n_distinct(r$AnimalNum) == 111, "3: canonical roster must be 111 animals")
   g <- r %>% distinct(AnimalNum, Group) %>% count(Group)
-  # RFID subset of the corrected CombZ cohort (outcome version ov2, 2026-10-19).
-  # The full cohort is 24/54/39; the six animals without RFID data account for
-  # the difference. Earlier rosters: 24/49/38, then 24/53/34 from 2026-09-21
+  # RFID subset of the CombZ cohort (outcome version ov3, 2026-10-22). The full
+  # cohort is 24/55/38; the six animals without RFID data account for the
+  # difference. Earlier rosters: 24/49/38, then 24/53/34 from 2026-09-21
   # (OR424, OR430, OR434, OR554 SUS -> RES), then 24/51/36 on 2026-10-19 (OR419
-  # and OR434 RES -> SUS), each shift verified animal by animal.
-  check(g$n[g$Group == "CON"] == 24 && g$n[g$Group == "RES"] == 51 && g$n[g$Group == "SUS"] == 36,
-        "3: roster must be 24 CON / 51 RES / 36 SUS")
+  # and OR434 RES -> SUS), then 24/52/35 on 2026-10-22 (OR434 SUS -> RES), each
+  # shift verified animal by animal.
+  check(g$n[g$Group == "CON"] == 24 && g$n[g$Group == "RES"] == 52 && g$n[g$Group == "SUS"] == 35,
+        "3: roster must be 24 CON / 52 RES / 35 SUS")
   s <- r %>% distinct(AnimalNum, Sex) %>% count(Sex)
   check(s$n[s$Sex == "Female"] == 58 && s$n[s$Sex == "Male"] == 53,
         "3: roster must be 58 Female / 53 Male")

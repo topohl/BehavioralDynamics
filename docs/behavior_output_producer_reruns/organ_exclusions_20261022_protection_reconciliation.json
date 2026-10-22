@@ -1,0 +1,25 @@
+{
+  "vpo_run": "vpo_t1_20261022_1418_c5758a0",
+  "baseline": "vpo_t1_20261022_0919_c22ce6c",
+  "baseline_diff_rows": 572,
+  "failed_paths": 538,
+  "out_of_scope": 0,
+  "by_scope": {
+    "config v1.0.3 R file (B'3, frozen 061b47e)": 1,
+    "repo pin lists / records added by the rerun (Stage 08 pins 20261022)": 1,
+    "Stage 08 HMM states (B'6)": 64,
+    "Stage 33 rerun (B'14)": 77,
+    "ebb_v103 (B'10)": 25,
+    "config v1.0.3 frozen copy + config registry row (B'3)": 7,
+    "fsb_v6 (B'16)": 25,
+    "canonical CombZ tables (producer live on ov3, B'2)": 7,
+    "29b/29c registries v1.2 + runs (B'11)": 20,
+    "s30b_v12 (B'12)": 22,
+    "Stage 30 registry v1.2 + run (B'12)": 32,
+    "Stage 32 addendum A3 copy + run v1.3 (B'13)": 30,
+    "Stage 01 behaviour metrics, all scales (B'5)": 29,
+    "Stage 09 early prediction (B'7)": 170,
+    "Stage 29 v103 release + CONTROL (B'4, B'9)": 28
+  },
+  "note": "Every failed baseline_diff path is a change of the authorized ov3 rerun (2026-10-22); the raw audit stays FAIL; the next round starts from this run."
+}
