@@ -93,7 +93,14 @@ VPO_REGISTERED_RUNS <- c(
                          "analysis_ready/pipeline/32_behavior_exposure_adaptation/v1.2_7737eaa",
                          "analysis_ready/analyses/posthoc_cohort_followups/v1.0_ABCDE_6b50c1f",
                          "analysis_ready/analyses/posthoc_cohort_followups/v1.0_D_fb52ad9",
-                         "analysis_ready/analyses/posthoc_cohort_followups/v1.0_ABCDE_3f99d4b")
+                         "analysis_ready/analyses/posthoc_cohort_followups/v1.0_ABCDE_3f99d4b",
+                         # outcome version ov3 (2026-10-22)
+                         "analysis_ready/pipeline/29_canonical_behavior_releases/v103_dv2_78a6c60",
+                         "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.2_bd6d205",
+                         "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.2_bd6d205",
+                         "analysis_ready/pipeline/30_exploratory_screen/v1.2_30c7000",
+                         "analysis_ready/pipeline/32_behavior_exposure_adaptation/v1.3_aff7c47",
+                         "analysis_ready/analyses/posthoc_cohort_followups/v1.0_ABCDE_3bafe26")
 VPO_STAGE19_RECORDS <- c("docs/behavior_output_producer_reruns/stage19_20261012.csv",
                          "docs/behavior_output_producer_reruns/stage19_20261012b.csv")
 VPO_STAGE19_ROOT <- "analyses/spatial_occupancy"   # relative to analysis_ready, as the record's target_root_rel
