@@ -34,4 +34,7 @@ No new gate: the v1.0.2 gates bind whichever outcome version is the release (Sta
 
 ## Verification record
 
-To be filled after the run.
+- Config v1.0.3 frozen 2026-10-22 at `061b47e` (config commit `494e877`): JSON SHA-256 `7f99d9e8a73758b80a66cc7c5ee12d26ff29a97f67da6da2cf7ae730eac7dee2`, R file `ab322542...`; analytic identity against v1.0.0 passed 12/12 checks, 0 disallowed; ov1 and ov2 archived tables, ov3 table, lists and workbook verified.
+- ov2 CombZ tables archived to `analysis_ready/history/retired/later_outcome_combz_v2_5acb9a25/` with `ARCHIVE_RECEIPT.csv` (7 files, read-only, hashes verified); producer run live: animal-level table `ac6d6693...` (= ov3).
+- CONTROL rehearsal (Order, step 2): 23 of 23 tables byte-identical to `v102_dv2_a46be6a` (233 models); evidence `docs/behavior_output_producer_reruns/organ_exclusions_20261022_stage29_control_comparison.csv`.
+- RELEASE: to be filled after the run.
