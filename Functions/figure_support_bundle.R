@@ -39,7 +39,7 @@
 FSB_SCHEMA_VERSION <- "5"   # v5 adds E3 (the Stage 09 early-window coverage summary)
 FSB_BUNDLE_PREFIX <- "fsb_v6"   # v1 (fsb_v1_20260930_f06552c), v2 (fsb_v2_20260930_a23d699), v3 (fsb_v3_20261007_a2acd57), v4 (fsb_v4_20261012_f4c2ba6) and v5 (fsb_v5_20261019_8212df4), all FROZEN, are never rewritten
 # v5 = v4 on the corrected outcome (config v1.0.2, outcome version ov2); v6 = v5 on outcome version ov3 (config v1.0.3, narrowed organ
-# exclusions), with the pins of the ov3 runs (PHASE-B until they exist); the v5 values are in git history (8212df4)
+# exclusions), with the pins of the ov3 runs; the v5 values are in git history (8212df4)
 FSB_STATUS_REAL <- "FROZEN"
 FSB_STATUS_DRY <- "DRY_RUN_NOT_FOR_USE"
 FSB_TOL <- 1e-12
@@ -62,14 +62,14 @@ FSB_POSTHOC_DISPLAY_COLS <- c("measure_label", "unit", "estimand_label", "displa
 # v3: the Stage 14 display tables of the ov3 run (v5: the run promoted 2026-10-19; the promotion record lists every file with this SHA-256;
 # Stage 14 is not re-run for the bundle) and the Stage 08 10-minute dwell-time table Stage 14 reads
 FSB_STAGE14 <- list(
-  root_rel = "analyses/systems_dashboard/5min", record = "docs/behavior_output_producer_reruns/stage14_PHASE-B.csv",  # v5: stage14_20261019.csv
+  root_rel = "analyses/systems_dashboard/5min", record = "docs/behavior_output_producer_reruns/stage14_20261022.csv",  # v5: stage14_20261019.csv
   files = c(domain_heatmap = "stats_tables/systems_sis_domain_heatmap_source_data.csv",
             transition_means = "tables/systems_hmm_transition_probability_summary.csv",
             transition_differences = "tables/systems_hmm_transition_probability_differences.csv",
             resolution_sensitivity = "stats_tables/systems_sis_hmm_resolution_sensitivity.csv",
             state_display_labels = "tables/systems_hmm_state_display_labels.csv"),
-  sha256 = c(domain_heatmap = "PHASE-B", transition_means = "PHASE-B", transition_differences = "PHASE-B",
-             resolution_sensitivity = "PHASE-B", state_display_labels = "PHASE-B"))
+  sha256 = c(domain_heatmap = "c4b7a21cc4ed00a23bf849ab0d34afe6717d3c477db476bcd9796f8baca7733d", transition_means = "5c1905ca21f148b7913a5f170cd78f2d2513323c028f5c55dd57894450b28bfb", transition_differences = "1aefcb576f0e906eed6f139c1f38f7c220ce23837bfe4908eb9fd43b384ddcd5",
+             resolution_sensitivity = "f70997cac9b597fada1b13450623f3b8531d6d5af309003b84357c8eeb83f9db", state_display_labels = "60ec75e62b4b407fef8c3ef8750cd816b821d231df473c3f5cb72e18b1132c29"))
 FSB_HMM_DWELL <- list(root_rel = "analyses/hmm_states/10min", file = "tables/hmm_state_dwell_times.csv",
                       sha256 = "025968c24c7d9aa4e5767bd148ebe617a3ebda52a7b99944ac3ada7b03bfc935", bin_size_sec = 600, n_records = 3346L)  # ov3 rerun 2026-10-22; v5: 6860bff8...; v4: be4ba0cf...
 FSB_HMM_RESOLUTION <- "10min_based"           # the HMM resolution of the Stage 14 HMM figures (hmm_primary_bin_level)
