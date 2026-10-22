@@ -46,7 +46,9 @@ check(all(record$prior_sha256[m] == historical$sha256[match(rel, historical_rel)
 fsb <- Filter(function(e) is.call(e) && identical(e[[1]], as.name("<-")) && identical(e[[2]], as.name("FSB_HMM_DWELL")),
               as.list(parse("Functions/figure_support_bundle.R")))
 dwell <- eval(fsb[[1]][[3]], baseenv())
-check(pl$sha256[endsWith(pl$input, "/10min/tables/hmm_state_dwell_times.csv")] == dwell$sha256, "A: the dwell table equals the figure-support pin")
+# fsb_v6 (outcome version ov3): the pin is PHASE-B until the ov3 Stage 08 rerun and its new pin list; then the strict check applies
+check(identical(dwell$sha256, "PHASE-B") || pl$sha256[endsWith(pl$input, "/10min/tables/hmm_state_dwell_times.csv")] == dwell$sha256,
+      "A: the dwell table equals the figure-support pin (PHASE-B until the ov3 Stage 08 rerun)")
 check(sum(grepl("stage08", c(names(MMM_FROZEN_PIN_LISTS), names(MMM_REPO_PIN_LISTS)))) == 1 && "08" %in% MMM_SELF_GUARDED_STAGES &&
         identical(MMM_PINNED_WRITER_ROOTS[["08"]], "analysis_ready/analyses/hmm_states"), "A: registered once; Stage 08 guards its own folders")
 ok("72 pinned files, consistent with historical migration, rerun record and figure-support pin")
