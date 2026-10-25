@@ -134,6 +134,7 @@ if (!in_work_tree || shallow) {
   set30b <- c("Analysis/30b_stage30_figure_bundle.R", "Functions/stage30_figure_bundle.R")
   set29b <- c("Analysis/29b_posthoc_con_contrasts.R", "Functions/posthoc_con_contrasts.R", "Functions/rfid_canonical_inference.R", "Functions/stage30_figure_bundle.R")
   set29c <- c("Analysis/29c_posthoc_movement_combz_fit.R", "Functions/posthoc_movement_combz_fit.R", "Functions/posthoc_con_contrasts.R", "Functions/stage30_figure_bundle.R")
+  set29d <- c("Analysis/29d_posthoc_reporting_statistics.R", "Functions/posthoc_reporting_statistics.R", "Functions/posthoc_con_contrasts.R", "Functions/stage30_figure_bundle.R")
   set32 <- c("Analysis/32_behavior_exposure_adaptation.R", sprintf("Functions/stage32_%s.R", c("windows", "inference", "prediction", "reporting", "run")),
              "Functions/stage30_movement.R", "Functions/stage30_figure_bundle.R", "Functions/behavior_analysis_config.R", rfid3)
   # superseded runs: their code must stay recoverable at their run commits
@@ -183,6 +184,7 @@ if (!in_work_tree || shallow) {
          functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 29c (run v1.2_bd6d205)", commit = "bd6d205349bcf9760694dd0d530e316b72b54302", files = set29c,
          functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29d (run v1.0_6c87c58)", commit = "6c87c58ed2a5669f61bfb5e6e97a608803d5a876", files = set29d),
     list(what = "Stage 32 (run v1.3_aff7c47)", commit = "aff7c47120184b29c7a387be55d1256ce1a094ab", files = set32))
   # top-level function definitions of a file (name -> deparsed body), to compare a file whose constants changed after a run
   fun_defs <- function(lines) {
