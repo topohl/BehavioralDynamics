@@ -1,0 +1,14 @@
+{
+  "vpo_run": "vpo_t1_20261025_2028_a36baa4",
+  "baseline": "vpo_t1_20261025_1902_4c66cd8",
+  "baseline_diff_rows": 82,
+  "failed_paths": 58,
+  "out_of_scope": 0,
+  "by_scope": {
+    "Stage 19 record stage19_20261025.csv (a36baa4)": 1,
+    "Stage 19 rerun on outcome version ov3 (promotion 2026-10-25 with backup; record stage19_20261025.csv)": 38,
+    "Stage 19 publication copies of the same promotion": 19
+  },
+  "frozen_pins": "129, unchanged",
+  "note": "Every failed baseline_diff path is the authorised Stage 19 rerun on ov3 (user request 2026-10-25): its 38 live files, 19 publication copies and its record; the raw audit stays FAIL; the closing check runs against this run."
+}
