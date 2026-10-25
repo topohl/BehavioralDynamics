@@ -154,6 +154,10 @@ P29C_DIR <- file.path(AR, "pipeline", FSB_POSTHOC29C$stage_dir, FSB_POSTHOC29C$r
 VP29C <- fsb_verify_posthoc_run(P29C_DIR, FSB_POSTHOC29C, FSB_POSTHOC29C_TABLES, "1e-posthoc29c"); gate_rows(VP29C$gates)
 for (f in VP29C$manifest$file) inp(file.path(P29C_DIR, f), paste0("posthoc29c_run_file ", f), VP29C$check[file == f, observed_sha256])
 inp(file.path(P29C_DIR, "audit", "output_manifest.csv"), "posthoc29c_run_output_manifest", VP29C$manifest_sha256)
+P29D_DIR <- file.path(AR, "pipeline", FSB_POSTHOC29D$stage_dir, FSB_POSTHOC29D$run_name)
+VP29D <- fsb_verify_posthoc_run(P29D_DIR, FSB_POSTHOC29D, FSB_POSTHOC29D_TABLES, "1f-posthoc29d"); gate_rows(VP29D$gates)
+for (f in VP29D$manifest$file) inp(file.path(P29D_DIR, f), paste0("posthoc29d_run_file ", f), VP29D$check[file == f, observed_sha256])
+inp(file.path(P29D_DIR, "audit", "output_manifest.csv"), "posthoc29d_run_output_manifest", VP29D$manifest_sha256)
 
 # ---------------------------------------------------------------- 1f. planning workbook (v4; the bytes Stage 33 pins)
 TIMELINE <- file.path(dirname(mmm_endpoint_source_root()), "Planning", FSB_TIMELINE$file)
@@ -290,12 +294,15 @@ gate_rows(fsb_coverage_gates(E3, S09_COV))
 P29C_LABEL <- paste("pipeline", FSB_POSTHOC29C$stage_dir, FSB_POSTHOC29C$run_name, sep = "/")
 P29C <- lapply(FSB_POSTHOC29C_TABLES, function(rel) fsb_posthoc_copy(P29C_DIR, rel, VP29C$check[file == rel, observed_sha256], P29C_LABEL))
 gate_rows(fsb_posthoc29c_gates(P29C, P29C_DIR, A2))
+P29D_LABEL <- paste("pipeline", FSB_POSTHOC29D$stage_dir, FSB_POSTHOC29D$run_name, sep = "/")
+P29D <- lapply(FSB_POSTHOC29D_TABLES, function(rel) fsb_posthoc_copy(P29D_DIR, rel, VP29D$check[file == rel, observed_sha256], P29D_LABEL))
+gate_rows(fsb_posthoc29d_gates(P29D, P29D_DIR, E1))
 DA <- fsb_design_ages(TL, A4, V29T)
 gate_rows(fsb_design_age_gates(DA, TL))
 TABLES <- c(list(F1_con_cage_means = F1, F1b_con_reference_means = F1b, F2_combz_components = F2, F2b_combz_definition = F2b), PT,
             list(D1_domain_heatmap_cells = D1, M1_hmm_transition_difference = M1, M2_hmm_transition_flows = M2,
                  M3_hmm_dwell_distribution = M3, M4_hmm_resolution_sensitivity = M4, E1_movement_combz_spearman_by_sex = E1),
-            P29C, list(E3_early_window_coverage = E3, T1_design_ages = DA$T1, T1b_design_ages_by_animal = DA$T1b))
+            P29C, list(E3_early_window_coverage = E3), P29D, list(T1_design_ages = DA$T1, T1b_design_ages_by_animal = DA$T1b))
 gate("6-tables", "display text free of banned wording (labels, F2b text)", { fsb_check_display(F1, c("measure_label", "unit"), "F1")
   fsb_check_display(F1b, c("measure_label", "unit"), "F1b"); TRUE })
 
@@ -332,6 +339,9 @@ H <- fsb_provenance(list(
   posthoc29c_run_dir = normalizePath(P29C_DIR, winslash = "/", mustWork = FALSE), posthoc29c_run_commit = FSB_POSTHOC29C$run_commit,
   posthoc29c_output_manifest_sha256 = VP29C$manifest_sha256, posthoc29c_registry_sha256 = FSB_POSTHOC29C$registry_sha256,
   posthoc29c_tier = paste(FSB_POSTHOC29C$tier, "(decision basis USER_REQUEST_AFTER_DESCRIPTIVE_INSPECTION, 2026-10-12); adds no test"),
+  posthoc29d_run_dir = normalizePath(P29D_DIR, winslash = "/", mustWork = FALSE), posthoc29d_run_commit = FSB_POSTHOC29D$run_commit,
+  posthoc29d_output_manifest_sha256 = VP29D$manifest_sha256, posthoc29d_registry_sha256 = FSB_POSTHOC29D$registry_sha256,
+  posthoc29d_tier = paste(FSB_POSTHOC29D$tier, "(decision basis USER_REQUEST, 2026-10-25); adds no test"),
   timeline_workbook = paste0(normalizePath(TIMELINE, winslash = "/", mustWork = FALSE), " (sheet ", FSB_TIMELINE$sheet, ")"),
   timeline_workbook_sha256 = tl_sha, design_age_unit = FSB_DESIGN_UNIT,
   design_steps = paste(sprintf("%s: %s", FSB_DESIGN_EVENTS$event_id, FSB_DESIGN_EVENTS$definition), collapse = "; "),
@@ -352,7 +362,8 @@ W <- fsb_write_bundle(TABLES, OUT_ROOT, bundle_id, H, IN, GT, STATUS, FSB_STAGE2
                       verbatim = c(stats::setNames(file.path(PH_DIR, FSB_POSTHOC_TABLES), names(FSB_POSTHOC_TABLES)),
                                    D1_domain_heatmap_cells = file.path(S14_DIR, FSB_STAGE14$files[["domain_heatmap"]]),
                                    E1_movement_combz_spearman_by_sex = S09, E3_early_window_coverage = S09_COV,
-                                   stats::setNames(file.path(P29C_DIR, FSB_POSTHOC29C_TABLES), names(FSB_POSTHOC29C_TABLES))))
+                                   stats::setNames(file.path(P29C_DIR, FSB_POSTHOC29C_TABLES), names(FSB_POSTHOC29C_TABLES)),
+                                   stats::setNames(file.path(P29D_DIR, FSB_POSTHOC29D_TABLES), names(FSB_POSTHOC29D_TABLES))))
 gate_rows(W$post_gates)
 message("Stage 16c ", MODE, " complete: bundle ", bundle_id, " ", STATUS, " at ", W$dir, " (manifest sha256 ", W$manifest_sha256, ")")
 message("  gate log ", W$log, " (", fsb_gate_count(W$gates), " gates passed; sha256 ", W$log_sha256, ")")

@@ -6,7 +6,7 @@
 #   1. static: no model / test / adjustment call in the helper or the runner; the runner parses its mode before any read,
 #      sources no Analysis/ file other than _pipeline_setup.R and never sources or evaluates the CombZ producer file; the
 #      helper parses (never sources) it; this test sources only Analysis/_pipeline_setup.R;
-#   2. run mode and bundle id fsb_v6_<YYYYMMDD>_<commit7>;
+#   2. run mode and bundle id fsb_v7_<YYYYMMDD>_<commit7>;
 #   3. frozen CombZ definition parser: constants and composite rule read without executing the file; refusal of a missing,
 #      duplicated or non-literal constant and of a missing / non-consecutive rule; the real producer source yields the
 #      six components and three inversions;
@@ -74,7 +74,7 @@ check(grepl("Both", errmsg(fsb_parse_mode(c("--dry-run", "--real")))), "both mod
 check(identical(fsb_parse_mode("--dry-run"), "DRY") && identical(fsb_parse_mode("--real"), "REAL"), "modes parse")
 cm <- "0123456789abcdef0123456789abcdef01234567"
 bid <- fsb_bundle_id(as.Date("2026-09-30"), cm)
-check(identical(bid, "fsb_v6_20260930_0123456") && grepl("^fsb_v[0-9]+_[0-9]{8}_[0-9a-f]{7}$", bid), "bundle id fsb_v6_<YYYYMMDD>_<commit7>")
+check(identical(bid, "fsb_v7_20260930_0123456") && grepl("^fsb_v[0-9]+_[0-9]{8}_[0-9a-f]{7}$", bid), "bundle id fsb_v7_<YYYYMMDD>_<commit7>")
 check(grepl("full git commit", errmsg(fsb_bundle_id(Sys.Date(), "abc1234"))), "a short commit is refused")
 ok("run mode and bundle id")
 
@@ -397,13 +397,28 @@ g3 <- fsb_coverage_gates(E3s, COVF)
 check(nrow(g3) == 3L && all(g3$passed), "E3: verbatim copy, coverage columns and the one-row / 111-animal / 72-slot gates pass")
 E3bad <- copy(E3s)[, n_animals := "110"]
 check(!all(fsb_coverage_gates(E3bad, COVF)$passed), "E3: a changed cell or animal count fails")
+# E4 / E4b (v7): a synthetic post hoc run 29d, copied verbatim and gated against E1
+P29D <- file.path(TMP, "p29d"); dir.create(file.path(P29D, "tables"), recursive = TRUE)
+regd <- function(x) x[, `:=`(tier = FSB_POSTHOC29D$tier, registry_version = FSB_POSTHOC29D$registry_version, registry_sha256 = FSB_POSTHOC29D$registry_sha256)][]
+e1d <- as.data.table(E1s)
+t4 <- regd(data.table(item = rep(c("1 Spearman association, all animals", "2 Spearman association, per sex", "3 feature x sex term", "4 batch-adjusted feature x sex difference"), c(3, 6, 3, 3)),
+                      feature = c(FSB_STAGE09$features, e1d$feature, rep(FSB_STAGE09$features, 2)), Sex = c(rep("all", 3), e1d$Sex, rep("all", 6)),
+                      t = seq_len(15) / 10, df = 50, term = "Spearman rho"))
+t4b <- regd(data.table(Sex = e1d$Sex, feature = e1d$feature, n = e1d$n, rho = e1d$spearman_rho, ci_low = -1, ci_high = 1,
+                       interval = "95% percentile bootstrap interval (post hoc)"))
+s30fb_write_csv(t4, file.path(P29D, FSB_POSTHOC29D_TABLES[["E4_stage09_test_statistics"]])); s30fb_write_csv(t4b, file.path(P29D, FSB_POSTHOC29D_TABLES[["E4b_spearman_by_sex_ci"]]))
+P29Ds <- lapply(FSB_POSTHOC29D_TABLES, function(rel) fsb_posthoc_copy(P29D, rel, s30fb_sha(file.path(P29D, rel)), "pipeline/29d/v1.0_x"))
+g4 <- fsb_posthoc29d_gates(P29Ds, P29D, E1s)
+check(all(g4$passed), "E4 / E4b: verbatim copies, registry identity and the per-sex rho / n = E1 gates pass")
+P29Dbad <- copy(P29Ds); P29Dbad$E4b_spearman_by_sex_ci <- copy(P29Ds$E4b_spearman_by_sex_ci)[1, rho := "0.123"]
+check(!all(fsb_posthoc29d_gates(P29Dbad, P29D, E1s)$passed), "E4b: a rho that differs from E1 fails")
 tabs <- c(list(F1_con_cage_means = F1, F1b_con_reference_means = F1b, F2_combz_components = F2, F2b_combz_definition = F2b), PTS,
           list(D1_domain_heatmap_cells = D1s, M1_hmm_transition_difference = M1s, M2_hmm_transition_flows = M2s,
                M3_hmm_dwell_distribution = M3s, M4_hmm_resolution_sensitivity = M4s, E1_movement_combz_spearman_by_sex = E1s),
-          P29s, list(E3_early_window_coverage = E3s, T1_design_ages = Ds$T1, T1b_design_ages_by_animal = Ds$T1b))
+          P29s, list(E3_early_window_coverage = E3s), P29Ds, list(T1_design_ages = Ds$T1, T1b_design_ages_by_animal = Ds$T1b))
 VB <- c(setNames(file.path(PHR, FSB_POSTHOC_TABLES), names(FSB_POSTHOC_TABLES)), D1_domain_heatmap_cells = file.path(S14, "stats_tables", "domain.csv"),
         E1_movement_combz_spearman_by_sex = S09F, E3_early_window_coverage = COVF,
-        setNames(file.path(P29, FSB_POSTHOC29C_TABLES), names(FSB_POSTHOC29C_TABLES)))
+        setNames(file.path(P29, FSB_POSTHOC29C_TABLES), names(FSB_POSTHOC29C_TABLES)), setNames(file.path(P29D, FSB_POSTHOC29D_TABLES), names(FSB_POSTHOC29D_TABLES)))
 
 GTS <- rbind(s30fb_gate_row("0-code", "synthetic pre-write gate", TRUE, "c"), s30fb_gate_row("0-code", "soft gate", FALSE, "not met", hard = FALSE))
 pf <- setNames(as.list(paste0("v_", FSB_PROVENANCE_KEYS)), FSB_PROVENANCE_KEYS)
@@ -425,8 +440,8 @@ check(nrow(reg) == 1L && identical(names(reg), FSB_REGISTRY_COLS) && identical(r
 f2back <- fread(file.path(w$dir, "F2_combz_components.csv"))
 check(nrow(f2back) == nrow(F2) && isTRUE(all(f2back$signed_z == F2$signed_z, na.rm = TRUE)) && identical(is.na(f2back$signed_z), is.na(F2$signed_z)), "F2 written at full precision")
 lg <- fread(w$log, colClasses = "character")
-check(nrow(lg) == 2L + 14L && identical(lg$stage[3:16], c(rep("7-write", 13), "8-register")) && all(lg$passed[3:16] == "TRUE") && sum(grepl("the source line", lg$gate)) == 9L,
-      "gate log = pre-write + post-write (incl. 9 line-level verbatim gates: P1-P1c, D1, E1, E2-E2c, E3) + registration")
+check(nrow(lg) == 2L + 16L && identical(lg$stage[3:18], c(rep("7-write", 15), "8-register")) && all(lg$passed[3:18] == "TRUE") && sum(grepl("the source line", lg$gate)) == 11L,
+      "gate log = pre-write + post-write (incl. 11 line-level verbatim gates: P1-P1c, D1, E1, E2-E2c, E3, E4-E4b) + registration")
 p1w <- readLines(file.path(w$dir, "P1_posthoc_con_contrasts.csv"), encoding = "UTF-8"); p1s <- readLines(VB[["P1_posthoc_con_contrasts"]], encoding = "UTF-8")
 check(length(p1w) == 25L && all(startsWith(p1w, paste0(p1s, ","))) && grepl(paste("SUS", mn, "RES"), p1w[7], fixed = TRUE), "written P1 lines = the source lines + provenance cells (UTF-8 labels kept)")
 OUT5 <- file.path(TMP, "o5"); tb5 <- tabs; tb5$P1b_posthoc_sensitivity <- copy(tb5$P1b_posthoc_sensitivity)[2, estimate := "9"]
