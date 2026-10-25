@@ -61,7 +61,7 @@ VPO_CHECKS <- c(
   frozen_pins = "pin lists of the registered runs (audit/run_inputs.csv, audit/input_hashes.csv) and docs/frozen_output_pins/",
   stage29_v101_release = "the release's audit/output_manifest.csv (tables/ listed by base name; audit/ not listed)",
   registered_runs = "each run's audit/output_manifest.csv",
-  stage19_record = "docs/behavior_output_producer_reruns/stage19_20261012.csv overlaid by stage19_20261012b.csv (sha256 only)",
+  stage19_record = "docs/behavior_output_producer_reruns/stage19_20261012.csv overlaid by stage19_20261012b.csv and stage19_20261025.csv (sha256 only)",
   stage31_runs = "manifest.csv (31b-31d) or audit/output_manifest.csv (31) of each run folder (sha256 only)",
   stage31_censored = "audit/output_manifest.csv of each censored run (sha256 only)",
   ranm_runs = "each run's manifest/output_files_sha256.csv",
@@ -102,7 +102,8 @@ VPO_REGISTERED_RUNS <- c(
                          "analysis_ready/pipeline/32_behavior_exposure_adaptation/v1.3_aff7c47",
                          "analysis_ready/analyses/posthoc_cohort_followups/v1.0_ABCDE_3bafe26")
 VPO_STAGE19_RECORDS <- c("docs/behavior_output_producer_reruns/stage19_20261012.csv",
-                         "docs/behavior_output_producer_reruns/stage19_20261012b.csv")
+                         "docs/behavior_output_producer_reruns/stage19_20261012b.csv",
+                         "docs/behavior_output_producer_reruns/stage19_20261025.csv")   # rerun on outcome version ov3
 VPO_STAGE19_ROOT <- "analyses/spatial_occupancy"   # relative to analysis_ready, as the record's target_root_rel
 VPO_STAGE19_N <- 38L
 VPO_STAGE19_COPIES <- c("publication_ready/tables/spatial_occupancy", "publication_ready/figures/single_panels/spatial_occupancy")

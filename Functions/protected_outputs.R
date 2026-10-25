@@ -45,7 +45,7 @@ for (.po_dep in c("project_paths.R", "qc_run_protection.R", "frozen_input_guard.
 rm(.po_dep, .po_probe)
 
 # Protected trees under the project root (relative path = note). Stage 19 has no pin list: its record is
-# docs/behavior_output_producer_reruns/stage19_20261012.csv overlaid by stage19_20261012b.csv.
+# docs/behavior_output_producer_reruns/stage19_20261012.csv overlaid by stage19_20261012b.csv and stage19_20261025.csv.
 MMM_PROTECTED_PROJECT_LOCATIONS <- c(
   "analysis_ready/analyses/spatial_occupancy" = "Stage 19 live outputs (record: docs/behavior_output_producer_reruns/stage19_*.csv)",
   "analysis_ready/analyses/cc4_grid_exposure" = "Stage 31, 31b, 31c and 31d run folders (each with its own manifest)",

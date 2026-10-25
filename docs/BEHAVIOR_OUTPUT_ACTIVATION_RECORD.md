@@ -1531,3 +1531,37 @@ reproduced all 23 v102 tables byte for byte with the v1.0.3 code).
   promoted with backup `_migration_control/stage14_before_rerun_20261022` (record `stage14_20261022.csv`); then
   `fsb_v6_20261022_26e7f43` (156/156 gates).
 Earlier runs and bundles stay. Protection: `docs/PROTECTED_OUTPUTS.md`.
+
+## 2026-10-25 Stages 19, 20 and 22 rerun on outcome version ov3; Stage 01 and 08 records completed
+
+By user request the three individually run stages were brought onto the current labels (ov3; RFID cohort 24 CON / 52 RES /
+35 SUS). Their last runs (Stage 19 2026-10-12, Stages 20 and 22 2026-09-22) predate the label corrections; within the RFID
+cohort the only net change is OR419 (Female, B3) RES to SUS. Code at `8c6204c`; no code change.
+- **Stages 20 and 22** rewrite in place (no record). Their 32 and 39 files were backed up, hash-verified, to
+  `_migration_control/stage20_before_rerun_20261025/` and `stage22_before_rerun_20261025/`, then both ran live from the ov3
+  Stage 01 metrics; every file was rewritten and no stale file remains. Male results are identical. Stage 20: all six group
+  contrasts null (min BH q 0.664, was 0.730). Stage 22: the phenotype-dependent CC4−CC1 contrasts null (q 0.743, was
+  0.877-0.892).
+- **Stage 19** ran in a sandbox (`run_stage19_sandbox.R`, 7.6 min; the 57 live files unchanged during the run). Against the
+  live outputs of 2026-10-12: the raw-antenna audit, identity tables, run log and two figures are byte-identical; the five
+  animal-level tables differ only in OR419's `Group`; group summaries, effect sizes and the source comparison differ only in
+  female rows; male model estimates are identical (their BH q moves because the longitudinal family pools both sexes).
+  Primary CC1 contrasts: 0 of 48 with q < 0.05 (min 0.353). Longitudinal: 3 of 384 now have q = 0.046 (was min 0.055), all
+  at reader R8: Female inactive CC4 SUS−CON and SUS−RES, Male active CC3 SUS−RES (exploratory; not used by the manuscript).
+  Promotion (`promote_stage19_20261025.ps1`): 57 files backed up to `_migration_control/stage19_before_rerun_20261025/` and
+  promoted, each verified against its sandbox hash. Record `stage19_20261025.csv` (38 rows: 29 rewritten, 9 unchanged;
+  SHA-256 `417befe7...`), added to `VPO_STAGE19_RECORDS`.
+- The s19c candidate runs and the single-read spatial runs pinned the 2026-10-12 phase table (`094bce9b...`; keys and
+  seconds only, never Group). Those bytes are in the backup; a rebuild of s19c from the live tree now stops at its pin.
+- **Stage 01 and 08 records.** The copy-parity check had failed since the Stage 01 reruns of 2026-10-19 and 2026-10-22,
+  which wrote no producer-rerun record, and the foundation inventory check could not follow reruns at all. Against the
+  pre-rerun backup `_migration_control/stage01_before_corrected_outcome_20261019/` (equal to the activation hashes), all 15
+  changed files differ only in label fields (`Group`, `ReferenceGroup`, group counts, the list of SUS IDs without RFID data).
+  Record `stage01_20261022.csv` (both reruns: 15 rewritten, 5 unchanged, 11 added manifests, folder READMEs and QC; SHA-256
+  `7541bb67...`); `stage08_20261022b.csv` records the six `figures/supplementary/hmm_state_occupancy.*` files the 2026-10-22
+  Stage 08 rerun added (SHA-256 `634899f8...`). `Maintenance/Test-BehaviorFoundationResidualInventory.ps1` now follows
+  recorded reruns and additions, as the copy-parity check does.
+
+**Checks after the promotion.** Copy parity PASS (2,181 originals; 1,779 copies match the plan, 402 a recorded rerun; 84
+files added by recorded reruns; no unplanned file); foundation inventory PASS; Stage 14 residual inventory PASS;
+`test_protected_outputs` and the copy-parity test pass.

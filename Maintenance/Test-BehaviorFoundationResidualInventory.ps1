@@ -1,17 +1,24 @@
 #Requires -Version 7.2
 param(
   [Parameter(Mandatory = $true)] [string] $AnalysisReadyRoot,
-  [string] $RepositoryRoot = (Join-Path $PSScriptRoot '..')
+  [string] $RepositoryRoot = (Join-Path $PSScriptRoot '..'),
+  # Reviewed producer reruns (BehaviorProducerReruns.ps1).
+  [string] $RerunDir
 )
 
 # Read-only verification of the Stage 01 foundation cutover and the 32 files
 # retained only under the numbered derived-metrics root. The retained root is
 # found through its archive receipt, so the check also runs after the move.
+# A semantic copy that a reviewed Stage 01 rerun changed must match the
+# recorded rerun hash; the original must still match the plan.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'BehaviorNumberedRootLocation.ps1')
+. (Join-Path $PSScriptRoot 'BehaviorProducerReruns.ps1')
 $ready = [System.IO.Path]::GetFullPath($AnalysisReadyRoot).TrimEnd('\', '/')
 $repo = [System.IO.Path]::GetFullPath($RepositoryRoot).TrimEnd('\', '/')
+if (-not $RerunDir) { $RerunDir = Join-Path $repo 'docs\behavior_output_producer_reruns' }
+$reruns = Import-BehaviorProducerReruns $RerunDir
 $planPath = Join-Path $repo 'docs\behavior_output_activated_plans\derived_metrics_stage01_ready_plan.csv'
 $ownersPath = Join-Path $repo 'docs\behavior_output_activated_plans\derived_metrics_stage01_ready_ownership.csv'
 # Files that appeared in the numbered root after its activation. The ownership
@@ -53,7 +60,8 @@ foreach ($row in $rows) {
   $source = Resolve-BehaviorRetainedPath $ready $row.source_rel
   $target = Join-Path $ready (($row.target_root_rel + '/' + $row.target_file).Replace('/', '\'))
   $want = $row.source_sha256.ToLowerInvariant()
-  if ((FileHash $source) -cne $want -or (FileHash $target) -cne $want) {
+  $wantCopy = Resolve-BehaviorRerunHash $reruns $row.group $row.target_file $want
+  if ((FileHash $source) -cne $want -or (FileHash $target) -cne $wantCopy) {
     throw "Stage 01 original or semantic copy differs: $($row.source_rel)"
   }
   if (-not $sourceSet.Add($row.source_rel) -or -not $targetSet.Add($target)) {
@@ -61,11 +69,21 @@ foreach ($row in $rows) {
   }
 }
 $semanticRoot = Join-Path $ready 'foundations\behavior_metrics'
+# Files a recorded Stage 01 rerun added beside the plan (manifests, folder READMEs, QC).
+$added = @(Get-BehaviorRerunAddedFiles $reruns 'behavior_metrics_foundation')
+foreach ($file in $added) {
+  $target = Join-Path $semanticRoot $file.Replace('/', '\')
+  if (-not (Test-Path -LiteralPath $target -PathType Leaf) -or
+      (FileHash $target) -cne (Resolve-BehaviorRerunHash $reruns 'behavior_metrics_foundation' $file '')) {
+    throw "Stage 01 file added by a recorded rerun differs from its record: $file"
+  }
+  [void]$targetSet.Add($target)
+}
 $semanticFiles = @(Get-ChildItem -LiteralPath $semanticRoot -File -Recurse |
                    Where-Object { $_.Name -ine 'Thumbs.db' })
 if ($semanticFiles.Count -ne $targetSet.Count -or
     @($semanticFiles | Where-Object { -not $targetSet.Contains($_.FullName) }).Count) {
-  throw 'Stage 01 semantic inventory differs from its 20-file plan'
+  throw 'Stage 01 semantic inventory differs from its 20-file plan and recorded additions'
 }
 $oldRoot = Resolve-BehaviorNumberedRoot $ready '03_derived_metrics'
 $oldFiles = @(Get-ChildItem -LiteralPath $oldRoot -File -Recurse |
@@ -97,6 +115,7 @@ if ($retained.Count -ne 32 -or $identity.Count -ne 8 -or
     $spatial.Count -ne 14 -or $metadata.Count -ne 10) {
   throw 'Stage 01 retained-only ownership split changed'
 }
-Write-Output 'PASS: 20 Stage 01 originals and semantic copies match the plan and receipt'
+Write-Output ("PASS: 20 Stage 01 originals match the plan and receipt; semantic copies match the plan or their recorded reruns; " +
+              "$($added.Count) recorded addition(s)")
 Write-Output 'PASS: 52 numbered files; 32 retained-only (8 identity, 14 spatial, 10 metadata)'
 Write-Output "PASS: $($additions.Count) reviewed post-activation addition(s), retained only: $oldRoot"

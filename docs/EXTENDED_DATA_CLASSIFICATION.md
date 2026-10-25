@@ -33,8 +33,8 @@ None from this repository. Figure 1 is rendered in Exp9_manuscript from the froz
 
 | output | producer | content | binding caveat |
 |---|---|---|---|
-| `pipeline/20_first_night_gamm/10min/tables/first_active_*` | 20 | within-night 10-min profile of the first active phase after CC1, by sex and group | display trajectories only; all six group contrasts are null (min q 0.730) and have no cage term (CON is 3 intact cages per sex); quote no GAMM p-value |
-| `pipeline/22_repeated_cagechange_acute_gamm/10min/tables/allcc_active_*` | 22 | within-night profile of the active phase after each of CC1-CC4; where in the night the CC1-to-CC4 change happens | display only; the CC4−CC1 p-values ignore cohort variation and CON shares the change, so it is not adaptation (Stage 32 registry section 9); the phenotype-dependent change is null (q 0.877-0.892) |
+| `pipeline/20_first_night_gamm/10min/tables/first_active_*` | 20 | within-night 10-min profile of the first active phase after CC1, by sex and group | display trajectories only; all six group contrasts are null (min q 0.664; ov3 labels, rerun 2026-10-25) and have no cage term (CON is 3 intact cages per sex); quote no GAMM p-value |
+| `pipeline/22_repeated_cagechange_acute_gamm/10min/tables/allcc_active_*` | 22 | within-night profile of the active phase after each of CC1-CC4; where in the night the CC1-to-CC4 change happens | display only; the CC4−CC1 p-values ignore cohort variation and CON shares the change, so it is not adaptation (Stage 32 registry section 9); the phenotype-dependent change is null (q 0.743; ov3 labels, rerun 2026-10-25) |
 
 Export them, if wanted, through a new figure-support bundle version written by Stage 16c, with CON shown as reference
 only.

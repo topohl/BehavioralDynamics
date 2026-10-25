@@ -82,7 +82,7 @@ the files that have a self-manifest or record, and `tables/unchecked_files.csv` 
 | frozen_pins | the registered runs' pin lists and `docs/frozen_output_pins/` (118 files) |
 | stage29_v101_release | its `audit/output_manifest.csv` |
 | registered_runs | `audit/output_manifest.csv` of Stage 29 v1.0.0, 29b, 29c, 30, 32 v1.1 and the Stage 33 post hoc runs |
-| stage19_record | `stage19_20261012.csv` overlaid by `stage19_20261012b.csv` (38 live files, the overlay's prior hashes, the 19 publication copies pinned by name in `VPO_STAGE19_COPY_FILES`: a missing copy fails) |
+| stage19_record | `stage19_20261012.csv` overlaid by `stage19_20261012b.csv` and `stage19_20261025.csv` (38 live files, the overlay's prior hashes, the 19 publication copies pinned by name in `VPO_STAGE19_COPY_FILES`: a missing copy fails) |
 | stage31_runs | each of the seven Stage 31–31d folders' `manifest.csv` or `audit/output_manifest.csv`; no other folder |
 | stage31_censored | `audit/output_manifest.csv` of the censored run(s) in `RANM/cc4_grid_exposure_censored` |
 | ranm_runs | every RANM run's `manifest/output_files_sha256.csv`, with no unlisted file; every run of `VPO_RANM_RUNS` must exist (later runs: through `--baseline`) |
