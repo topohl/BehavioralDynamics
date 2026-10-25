@@ -145,4 +145,4 @@ Reporting-statistics round (2026-10-22 to 2026-10-25): end check `vpo_t1_2026102
 - fsb_v7 on S: and its manuscript copy;
 - the proteomic statistics import;
 - the manifests and registry rows these update.
-Record: `docs/behavior_output_producer_reruns/reporting_statistics_20261025_protection_reconciliation.csv` and `.json`.
+Record: `docs/behavior_output_producer_reruns/reporting_statistics_20261025_protection_reconciliation.csv` and `.json`. Closing check `vpo_t1_20261025_1902_4c66cd8` against the 18:59 snapshot, after the records were committed: PASS (3,810 checks, 129 frozen pins); the next round's reference.
