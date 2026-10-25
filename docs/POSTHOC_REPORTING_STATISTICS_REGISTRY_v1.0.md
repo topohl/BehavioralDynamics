@@ -1,6 +1,6 @@
 # Post hoc registry v1.0: reporting statistics of the Stage 09 associations, on outcome version ov3
 
-**Status.** FROZEN 2026-10-25T00:00:00+0100 (date of the freeze commit), before any computation: committed alone in MMMSociability, hashed, and copied read-only to S: at analysis_ready/canonical/posthoc_reporting_statistics_registry/v1.0/. The runner refuses to compute unless the frozen sha256 matches.
+**Status.** FROZEN 2026-10-25T12:19:30+0100, before any computation: committed alone in MMMSociability, hashed, and copied read-only to S: at analysis_ready/canonical/posthoc_reporting_statistics_registry/v1.0/. The runner refuses to compute unless the frozen sha256 matches.
 
 **Why.** The manuscript's statistics table must give the test statistic, its degrees of freedom and n for every reported test, and an interval for every effect size (user request of 2026-10-25: the missing values are to be newly exported). For Stage 09 the stored tables lack the t statistic and df of the Spearman associations and of the feature x sex terms, and the per-sex Spearman correlations (Figure 1d, Extended Data 4d) carry no interval. Tier: POST HOC descriptive reporting. Nothing here is a new test: every P value is one Stage 09 or Stage 29 already stored, and each t is the statistic behind that stored P.
 
