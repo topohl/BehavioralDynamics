@@ -137,3 +137,12 @@ outputs, the CombZ tables and their ov2 archive, config v1.0.3, and the new runs
 `docs/behavior_output_producer_reruns/organ_exclusions_20261022_protection_reconciliation.csv` and `.json`. Stage 14's 374
 files have their own hash record (`stage14_20261022.csv`). Closing check `vpo_t1_20261022_1428_ee2a75c` against the 14:18
 snapshot, after the records and the output index were refreshed: PASS (3,641 checks, 123 frozen pins); the next round's reference.
+
+Reporting-statistics round (2026-10-22 to 2026-10-25): end check `vpo_t1_20261025_1859_522f497` against `vpo_t1_20261022_1428_ee2a75c`. 11 of 13 content checks PASS (545 registered-run files, 286 canonical-bundle files and 358 manuscript-import files intact). frozen_pins reported 129 pins against the expected 123: the six new pins are inputs of the Stage 29d run, and the expectation is now 129. baseline_diff reports 199 paths, all authorised:
+- the Exp9_manuscript import of the ov3 bundles (aa5b2a2, after the 14:28 check);
+- the SISanalyzer bundles ctp_v7, ctp_v8, ctp_v9 and ctp_v11;
+- the new Stage 29d run v1.0_6c87c58 and its registry copy;
+- fsb_v7 on S: and its manuscript copy;
+- the proteomic statistics import;
+- the manifests and registry rows these update.
+Record: `docs/behavior_output_producer_reruns/reporting_statistics_20261025_protection_reconciliation.csv` and `.json`.

@@ -1,0 +1,19 @@
+{
+  "vpo_run": "vpo_t1_20261025_1859_522f497",
+  "baseline": "vpo_t1_20261022_1428_ee2a75c",
+  "baseline_diff_rows": 223,
+  "failed_paths": 199,
+  "out_of_scope": 0,
+  "by_scope": {
+    "fsb_v7_20261025_daafa7a (16c REAL at daafa7a; BUNDLE_REGISTRY row and gate log)": 27,
+    "Stage 29d registry v1.0 read-only copy (frozen 6e0bd10)": 2,
+    "Stage 29d run v1.0_6c87c58 (registry POSTHOC_REPORTING_STATISTICS v1.0; user request 2026-10-25)": 7,
+    "Exp9_manuscript manifests, publication registry and candidate receipt updated by these imports and promotions (2026-10-22..25)": 7,
+    "Exp9_manuscript import of the ov3 bundles (aa5b2a2, 2026-10-22, after the 14:28 closing check)": 67,
+    "Exp9_manuscript import of fsb_v7 (249b333, 2026-10-25)": 25,
+    "Exp9_manuscript SISanalyzer bundle imports 2026-10-25 (ctp_v7 e4544a0, ctp_v8 4ef6e1a, ctp_v9 6eec490, ctp_v11 7d55073)": 58,
+    "Exp9_manuscript proteomic statistics import from the original-centring archive (4078b1b, 2026-10-25)": 6
+  },
+  "frozen_pins": "129 (was 123): the six new pins are inputs of the Stage 29d run, all ok; VPO_EXPECTED_FROZEN_PINS raised to 129",
+  "note": "Every failed baseline_diff path is a change authorised 2026-10-22..25 (ov3 manuscript imports, the reporting-statistics exports, Stage 29d and fsb_v7); the raw audit stays FAIL; the closing check runs against this run."
+}
