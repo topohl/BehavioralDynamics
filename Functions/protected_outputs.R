@@ -54,6 +54,7 @@ MMM_PROTECTED_PROJECT_LOCATIONS <- c(
   "analysis_ready/pipeline/29_canonical_behavior_releases" = "Stage 29 releases v1.0.0 and v1.0.1 (registered)",
   "analysis_ready/pipeline/29b_posthoc_con_contrasts" = "Stage 29b run (registered)",
   "analysis_ready/pipeline/29c_posthoc_movement_combz_fit" = "Stage 29c run (registered)",
+  "analysis_ready/pipeline/29d_posthoc_reporting_statistics" = "Stage 29d run (registered)",
   "analysis_ready/pipeline/30_exploratory_screen" = "Stage 30 run (registered)",
   "analysis_ready/pipeline/32_behavior_exposure_adaptation" = "Stage 32 run v1.1 and the .tmp_v1.0 evidence (registered)",
   "analysis_ready/pipeline/09_early_prediction" = "Stage 09 outputs (frozen-guard pins)",
