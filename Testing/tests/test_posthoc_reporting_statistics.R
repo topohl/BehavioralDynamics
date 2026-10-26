@@ -1,11 +1,11 @@
-# Contract test for the post hoc reporting-statistics helpers (Functions/posthoc_reporting_statistics.R; registry v1.0).
+# Contract test for the post hoc reporting-statistics helpers (Functions/posthoc_reporting_statistics.R; registry v1.1).
 #
 # Synthetic data in memory / tempdir() only: nothing here reads project data, the S: registry, a bundle or any S: path,
 # and no Analysis/ runner is sourced or executed (the runner is only read as text / parsed).
 # Checks:
 #   1. static: the runner parses its one mode (--real) before any read and requires the commit7 opt-in; the helper holds no
 #      S: path; the copied Stage 09 functions have the bodies of Analysis/09_early_prediction_model_ladder.R;
-#   2. run name v1.0_<commit7>;
+#   2. run name v1.1_<commit7>;
 #   3. t / df reproduce cor.test and lm P exactly on synthetic data; the output gates pass, and fail when a stored P is changed;
 #   4. writer: manifest, read-only files, refusal of a second run.
 # Plain Rscript, fail()/check()/ok(), no testthat. Run from the repo root:  Rscript Testing/tests/test_posthoc_reporting_statistics.R
@@ -42,7 +42,7 @@ check(identical(b09, body_txt(prs_bootstrap_correlation_ci)), "prs_bootstrap_cor
 ok("the Stage 09 functions are copied unchanged")
 
 # ---------------------------------------------------------------- 2. run name
-check(identical(prs_run_name(strrep("a", 40)), "v1.0_aaaaaaa"), "run name v1.0_<commit7>")
+check(identical(prs_run_name(strrep("a", 40)), "v1.1_aaaaaaa"), "run name v1.1_<commit7>")
 check(inherits(try(prs_parse_mode(character()), silent = TRUE), "try-error"), "no mode other than --real")
 ok("run name and mode")
 
@@ -77,10 +77,11 @@ ok("statistics and gates")
 
 # ---------------------------------------------------------------- 4. writer
 aud <- list(gates = G, inputs = data.table(input = "x", bytes = 1, sha256 = "y", role = "z"), run = data.table(mode = "TEST"))
-W <- prs_write_run(TMP, "v1.0_aaaaaaa", list(test_statistics = R$test_statistics, spearman_by_sex_ci = R$spearman_by_sex_ci), aud, "readme")
+dir.create(file.path(TMP, "v1.0_6c87c58"), recursive = TRUE)  # the v1.0 run does not block v1.1
+W <- prs_write_run(TMP, "v1.1_aaaaaaa", list(test_statistics = R$test_statistics, spearman_by_sex_ci = R$spearman_by_sex_ci), aud, "readme")
 check(all(W$post_gates$passed), "post-write verification passes")
 check(all(file.access(list.files(W$dir, recursive = TRUE, full.names = TRUE), 2L) != 0L), "files are read-only")
-check(inherits(try(prs_write_run(TMP, "v1.0_bbbbbbb", list(test_statistics = R$test_statistics, spearman_by_sex_ci = R$spearman_by_sex_ci), aud, "readme"), silent = TRUE), "try-error"),
+check(inherits(try(prs_write_run(TMP, "v1.1_bbbbbbb", list(test_statistics = R$test_statistics, spearman_by_sex_ci = R$spearman_by_sex_ci), aud, "readme"), silent = TRUE), "try-error"),
       "a second run is refused")
 ok("writer")
 wipe(TMP)
