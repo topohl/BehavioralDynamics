@@ -66,7 +66,7 @@ MMM_BEHAVIOR_CONFIG <- list(
   meta = list(
     config_id = "E9_SIS_RFID_BEHAVIOR_CANONICAL",
     config_version = "1.0.4",
-    frozen_on = "PHASE-B",  # the freeze date (Phase B step 3)
+    frozen_on = "2026-10-26",
     frozen_before_res_sus_outcome_models = FALSE,
     alpha = 0.05, sidedness = "two-sided for every t and z test; F and chi-square tests are omnibus",
     ci_level = 0.95,
