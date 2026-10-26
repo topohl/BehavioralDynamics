@@ -1565,3 +1565,26 @@ cohort the only net change is OR419 (Female, B3) RES to SUS. Code at `8c6204c`; 
 **Checks after the promotion.** Copy parity PASS (2,181 originals; 1,779 copies match the plan, 402 a recorded rerun; 84
 files added by recorded reruns; no unplanned file); foundation inventory PASS; Stage 14 residual inventory PASS;
 `test_protected_outputs` and the copy-parity test pass.
+
+## 2026-10-26 outcome version ov4: novel object scored with fixed objects (erratum E15)
+
+By user decision (2026-10-26) every novel-object video is scored with both objects held at fixed positions (SLEAPanalyzer
+46ed689; SISanalyzer workbook corrections 23-25, workbook `74136467...`): every NOR component and CombZ move slightly and the
+CON thresholds move; no animal changes group (CON 24 / RES 55 / SUS 38; RFID cohort 24 / 52 / 35). Every registered analysis
+was rerun on this outcome under configuration v1.0.4, with no analytic change (the CONTROL rehearsal reproduced all 23 v103
+tables byte for byte with the v1.0.4 code).
+- CombZ producer version 2 live on the new workbook: table `25672ebd...`; the ov3 tables are archived with a receipt under
+  `analysis_ready/history/retired/later_outcome_combz_v3_ac6d6693/`.
+- Stages 01 and 08 not rerun (lists unchanged). Stage 09 (both resolutions); the 29d v1.0 pin list left the guard first (its
+  backup path exceeded the Windows limit); the whole ov3 Stage 09 output is kept in `_migration_control/stage09_before_fixed_objects_20261026/`.
+- Stage 29 release `v104_dv2_6d81c73` and bundle `ebb_v104_20261026_4b651ac`; post hoc 29b and 29c `v1.3_68a2879` (29b equal
+  to v1.2, no label change), 29d `v1.1_68a2879`; Stage 30 `v1.3_0baf369` (OK=48; no q crosses 0.05 or 0.10; one exploratory
+  class changes, SCREEN-L-OCC-INT B -> C) and `s30b_v13_20261026_dab983e`.
+- Stage 32 `v1.4_e951980` under addendum A4 (frozen at b942487): H01-H13 fitted, none rejected (smallest adjusted P 0.128);
+  the auxiliary fit `C_CZ_PHASExCC|shared_zone_use` FAILED, as in v1.3.
+- Stage 33 `v1.0_ABCDE_f7bffd0` under addendum 3 (frozen at 24eb6b5): 108 of 108 hard gates; GB-14b, GA-11 and GA-15 recorded
+  as not held, as in 3bafe26; the same file set.
+- Stage 14 sandbox at f7bffd0 (independent validation 32/32; 2,655 fixed feature columns identical, no group change; the domain
+  heatmap values and HMM tables unchanged), promoted with backup `_migration_control/stage14_before_rerun_20261026` (record
+  `stage14_20261026.csv`); then `fsb_v8_20261026_f78472f` (174/174 gates).
+Earlier runs and bundles stay. Protection: `docs/PROTECTED_OUTPUTS.md`.

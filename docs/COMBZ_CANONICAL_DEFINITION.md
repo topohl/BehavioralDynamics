@@ -263,9 +263,9 @@ objects at their median position (release 2026-10-26 fixed-objects), and SISanal
 (female), and no group changes (38 SUS; lists byte-identical). Components present
 are unchanged. The producer (version 2) is unchanged; its pin moved to `74136467…`
 (outcome version ov4, configuration v1.0.4).
-The animal-level table is SHA-256 `ac6d6693…` (2026-10-22); the version 2 tables
-(`5acb9a25…`) are archived with a receipt under
-`analysis_ready/history/retired/later_outcome_combz_v2_5acb9a25/`.
+The animal-level table is SHA-256 `25672ebd…` (2026-10-26); the ov3 tables (`ac6d6693…`)
+are archived with a receipt under `analysis_ready/history/retired/later_outcome_combz_v3_ac6d6693/`,
+the version 2 tables (`5acb9a25…`) under `analysis_ready/history/retired/later_outcome_combz_v2_5acb9a25/`.
 
 ---
 

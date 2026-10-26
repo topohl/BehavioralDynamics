@@ -8,7 +8,7 @@ This folder is organized as a staged, reviewer-safe pipeline. The scripts remain
 
 | Layer | Scripts | How they run |
 |---|---|---|
-| Frozen lineage | 29 (release v103_dv2_78a6c60), 29b, 29c, 30, 32, the bundle writers 16b, 16c and 30b, the CombZ producer, the configuration freezer | once each, into new run or bundle folders, behind identity gates; their code sets are checked by `Testing/tests/test_frozen_code_identity.R` |
+| Frozen lineage | 29 (release v104_dv2_6d81c73), 29b, 29c, 30, 32, the bundle writers 16b, 16c and 30b, the CombZ producer, the configuration freezer | once each, into new run or bundle folders, behind identity gates; their code sets are checked by `Testing/tests/test_frozen_code_identity.R` |
 | Inputs the frozen runs pinned | 01, 09, 28 | they rewrite pinned files in place, so the frozen-input guard refuses them on the live root |
 | Systems dashboard and heatmaps | 14, with inputs 04-09, 11-13 and supporting 13/14 | guarded sandbox, then promotion with a producer-rerun record |
 | CC4 candidates | 31, 31b, 31c, 31d | manually, into new run-id folders |
@@ -97,7 +97,7 @@ The fixed a priori behavior-only models are the mean-only intercept baseline, `M
 
 `03_primary_raw_movement_phase_stats.R` is the active secondary phenotype/group-characterization script for broad raw movement. Its displayed CON/RES/SUS pairwise comparisons are Holm-adjusted within each prespecified three-contrast panel. With `export_global_family_corrections = FALSE`, no wider global family-wise correction is exported or claimed. The wider Stage 03 scan is secondary/descriptive and does not replace the Stage 09 prospective analysis. The older `18_raw_movement_publication_trajectory.R` and `18b_raw_movement_broad_phase_stats.R` are archived.
 
-The manuscript renders from the frozen Stage 29 bundle of outcome version ov3 (`canonical/behavior_bundle/ebb_v103_20261022_26de745/`; `docs/STAGE29_RELEASE_v1.0.3_ov3.md`) and the other imported bundles, written once by 16b, 16c and 30b. The former Stage 16 assembly layer and its 2026-09-22 package (`Behavioral_Source_Data.xlsx` and CSV companions) were retired on 2026-10-05. Stage 10/14 predictive claims, HMM/state, manifold, nonlinear, systems-composite, and behavior-proteomics outputs remain exploratory and are not promoted to the primary registry.
+The manuscript renders from the frozen Stage 29 bundle of outcome version ov4 (`canonical/behavior_bundle/ebb_v104_20261026_4b651ac/`; `docs/STAGE29_RELEASE_v1.0.4_ov4.md`) and the other imported bundles, written once by 16b, 16c and 30b. The former Stage 16 assembly layer and its 2026-09-22 package (`Behavioral_Source_Data.xlsx` and CSV companions) were retired on 2026-10-05. Stage 10/14 predictive claims, HMM/state, manifold, nonlinear, systems-composite, and behavior-proteomics outputs remain exploratory and are not promoted to the primary registry.
 
 ## Stage 08 HMM and Stage 14 state-architecture contract
 
