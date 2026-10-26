@@ -1,0 +1,14 @@
+{
+  "vpo_run": "vpo_t1_20261026_1747_d53a7d9",
+  "baseline": "vpo_t1_20261026_0859_75bb73a",
+  "baseline_diff_rows": 54,
+  "failed_paths": 30,
+  "out_of_scope": 0,
+  "by_scope": {
+    "Exp9_manuscript manifests and publication registry updated by the ctp_v13 import and the ED1-3 promotion (008e96a, dfa3f43)": 2,
+    "Exp9_manuscript proteomic inputs and statistics from the regenerated primary analysis (fb5e68f, dc90ef6; another session, committed 2026-10-26 12:18-12:22 after the closing check vpo_t1_20261026_0859_75bb73a)": 13,
+    "Exp9_manuscript import of ctp_v13 (008e96a, 2026-10-26: the 24 habituation-trial measures; every earlier value unchanged)": 15
+  },
+  "frozen_pins": "129, unchanged",
+  "note": "Every failed baseline_diff path is an Exp9_manuscript file: the ctp_v13 import with the habituation trials and the ED1-3 promotion (user request 2026-10-26), and the proteomic inputs and statistics another session committed after the morning closing check; the raw audit stays FAIL; the closing check runs against this run."
+}
