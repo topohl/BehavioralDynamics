@@ -781,7 +781,7 @@ dhm_resolution <- function(variant, component) {
 # input is hash-gated and the A1 / L1 values are gated against the frozen
 # registered tables (1e-9). Returns list(blocks, gates, inputs); stops if any
 # gate fails.
-# The bundle and the Stage 29 release of config v1.0.4 (outcome version ov4; PHASE-B until they exist). The 2026-10-22 promotion
+# The bundle and the Stage 29 release of config v1.0.4 (outcome version ov4; promotion of 2026-10-26). The 2026-10-22 promotion
 # used ebb_v103_20261022_26de745 (manifest c82a3957...), release v103_dv2_78a6c60 (canonical_window_metrics 232446be...), sus list
 # 83e097e9..., CombZ ac6d6693...; the 2026-10-19 promotion
 # used ebb_v102_20261019_677ed97 (manifest 41b8ce81...), release v102_dv2_a46be6a (canonical_window_metrics 0e8b4498...), sus list

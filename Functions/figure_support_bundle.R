@@ -64,14 +64,14 @@ FSB_POSTHOC_DISPLAY_COLS <- c("measure_label", "unit", "estimand_label", "displa
 # v3: the Stage 14 display tables of the ov4 run (v7: the ov3 run promoted 2026-10-22; the promotion record lists every file with this SHA-256;
 # Stage 14 is not re-run for the bundle) and the Stage 08 10-minute dwell-time table Stage 14 reads
 FSB_STAGE14 <- list(
-  root_rel = "analyses/systems_dashboard/5min", record = "docs/behavior_output_producer_reruns/stage14_PHASE-B.csv",  # v7: stage14_20261022.csv; v5: stage14_20261019.csv
+  root_rel = "analyses/systems_dashboard/5min", record = "docs/behavior_output_producer_reruns/stage14_20261026.csv",  # v7: stage14_20261022.csv; v5: stage14_20261019.csv
   files = c(domain_heatmap = "stats_tables/systems_sis_domain_heatmap_source_data.csv",
             transition_means = "tables/systems_hmm_transition_probability_summary.csv",
             transition_differences = "tables/systems_hmm_transition_probability_differences.csv",
             resolution_sensitivity = "stats_tables/systems_sis_hmm_resolution_sensitivity.csv",
             state_display_labels = "tables/systems_hmm_state_display_labels.csv"),
-  sha256 = c(domain_heatmap = "PHASE-B", transition_means = "PHASE-B", transition_differences = "PHASE-B",
-             resolution_sensitivity = "PHASE-B", state_display_labels = "PHASE-B"))  # v7: c4b7a21c / 5c1905ca / 1aefcb57 / f70997ca / 60ec75e6
+  sha256 = c(domain_heatmap = "b7ace3a8dbc38eade412b4d90a3b3dc0734e5a08e6dd0e4ebcf39d99d0ca5174", transition_means = "5c1905ca21f148b7913a5f170cd78f2d2513323c028f5c55dd57894450b28bfb", transition_differences = "1aefcb576f0e906eed6f139c1f38f7c220ce23837bfe4908eb9fd43b384ddcd5",
+             resolution_sensitivity = "f70997cac9b597fada1b13450623f3b8531d6d5af309003b84357c8eeb83f9db", state_display_labels = "60ec75e62b4b407fef8c3ef8750cd816b821d231df473c3f5cb72e18b1132c29"))  # v7: c4b7a21c / 5c1905ca / 1aefcb57 / f70997ca / 60ec75e6
 FSB_HMM_DWELL <- list(root_rel = "analyses/hmm_states/10min", file = "tables/hmm_state_dwell_times.csv",
                       sha256 = "025968c24c7d9aa4e5767bd148ebe617a3ebda52a7b99944ac3ada7b03bfc935", bin_size_sec = 600, n_records = 3346L)  # ov3 rerun 2026-10-22 (Stage 08 reads the lists only: unchanged under ov4); v5: 6860bff8...; v4: be4ba0cf...
 FSB_HMM_RESOLUTION <- "10min_based"           # the HMM resolution of the Stage 14 HMM figures (hmm_primary_bin_level)
