@@ -38,15 +38,16 @@ S30SC_REGISTRY_SHA256 <- "PHASE-B"
 S30SC_REGISTRY_MD_SHA256 <- "PHASE-B"
 S30SC_V2_MANIFEST_SHA256 <- "bb33a111980913f4ddf97c40872ccdd96dd73accdbdc5c5867954b51aad2c571"
 S30SC_V2_N_FILES <- 24L
-S30SC_REF_TABLE_SHA256 <- "PHASE-B"  # the config v1.0.4 release canonical_window_metrics.csv
+S30SC_REF_TABLE_SHA256 <- "f1dd449f652715a0f357dc14591e90b6e3b0ed685b76df38c583f768d120d33c"  # the config v1.0.4 release canonical_window_metrics.csv (v104_dv2_6d81c73; differs from v103 in CombZ only)
 S30SC_X401_SHA256 <- "a533b239852fbe46c8a4ff776754984f4fe1f29c0c4277082487c1546f7acf8a"
 S30SC_COOKIE_MANIFEST_SHA256 <- "0abe20ee9bcf34b422c81202bf58409d133e26834d3d395d8aa608c3b2c19666"
 S30SC_COOKIE_FILE_SHA256 <- c(cookie_response.csv = "329e2455a243a8e393f60bfe600f2f8a267fb03714571432890f7beb488e16d8",
                               animals.csv = "ce66d07475cee8ea384ebbd7b6708c24a83e0aaba04a6a5fa6467914c9fb0163",
                               cookie_windows.csv = "e7e7e27edc6288405b84001aaff524355fd2ae1d5777be34105d656e0c289e1d")
 # Stage 29 config v1.0.4 release tables read for the carry-over rows (release folder v104_dv2_<commit7>/tables)
-S30SC_S29_TABLE_SHA256 <- c(canonical_window_metrics.csv = "PHASE-B", estimates.csv = "PHASE-B", continuous_estimates.csv = "PHASE-B",
-                            exposure_estimates.csv = "PHASE-B", multiplicity.csv = "PHASE-B")
+S30SC_S29_TABLE_SHA256 <- c(canonical_window_metrics.csv = "f1dd449f652715a0f357dc14591e90b6e3b0ed685b76df38c583f768d120d33c", estimates.csv = "1e6083a53af7154798803d41aae15eb9df810f97250eee085773a7d537b307ef",
+                            continuous_estimates.csv = "f12f31c0b33b304ce05261e15b1ed90520c6d75428fd0a480286f9139b967f64",
+                            exposure_estimates.csv = "a34a064b290e8d8be0b102533f342f96c70be9d5fbdbc0011b7d70811661c7e2", multiplicity.csv = "850d2000c251fb31c947a14aff2bb9e4a9828f1aaa94b0114ab0a5eb3c94a130")
 # frozen code identities (FREEZE_RECORD.csv; the config is gated on its analytic constants, not on its file hash)
 S30SC_CODE_SHA256 <- c("Functions/stage30_movement.R" = "9a368491ff373194a22e6baacd4874bfa260c4e1296e81d9be5863ed6bfde659",
                        "Functions/rfid_canonical_inference.R" = "886d8bc06807b5958482a31449d0b8e5886db106cc7d02f63863d535dc78b92c",

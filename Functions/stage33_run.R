@@ -97,14 +97,15 @@ S33_CODE_PINS <- list(
 # addendum 3 freeze.
 # The timeline workbook is the live file since the batch 6 SIS-start correction of 2026-10-12 (fsb pins the same bytes).
 S33_A1_INPUTS <- list(
-  bundle_id = "ebb_v104_PHASE-B", s32_run = "v1.4_PHASE-B", s29_run = "v104_dv2_PHASE-B",
+  bundle_id = "ebb_v104_PHASE-B", s32_run = "v1.4_PHASE-B", s29_run = "v104_dv2_6d81c73",
   sha256 = c(bundle_manifest = "PHASE-B", bundle_a1 = "PHASE-B", bundle_b1 = "PHASE-B", bundle_a2 = "PHASE-B", bundle_a4 = "PHASE-B",
              bundle_g = "PHASE-B", bundle_h = "PHASE-B",
              combz_table = "25672ebd419419bc3842d2a7ca04301a1bed2494fb8c7994ad34b729da42f848",
              combz_components = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49",
              combz_thresholds = "d8bef23b5071295e2a436d626d55e7ab756299cf4407b0305001991a1ef80fd9",
              s32_window_metrics = "PHASE-B", s32_coverage = "PHASE-B", s32_diagnostics = "PHASE-B", s32_estimates = "PHASE-B",
-             s32_multiplicity = "PHASE-B", s32_output_manifest = "PHASE-B", s29_continuous_estimates = "PHASE-B", s29_output_manifest = "PHASE-B",
+             s32_multiplicity = "PHASE-B", s32_output_manifest = "PHASE-B", s29_continuous_estimates = "f12f31c0b33b304ce05261e15b1ed90520c6d75428fd0a480286f9139b967f64",
+             s29_output_manifest = "6aafd067c98282f411feb8ef23e78eaf0ce2ebeb3e1c99209acf3d5acd491607",
              sus_list = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
              workbook = "74136467d54b108dd180532c0bd05feeddbb9c6187139e82e16eafc484f44e73",
              timeline = "098f22db860253712e58423c20987c15a5e136ddb37d69bfb9bd03b3da8ec582"))
