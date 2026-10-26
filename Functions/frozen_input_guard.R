@@ -9,7 +9,10 @@
 # earlier runs (v101, v102, 29b/29c/30 v1.0 and v1.1, Stage 32 v1.1 and v1.2) stay in their run folders but no longer
 # guard the inputs. Outcome version ov4 (2026-10-26): the 29d v1.0 list left first, before the Stage 09 rerun it pins
 # (its long-named Stage 09 table made the guard backup path exceed the Windows limit; the whole Stage 09 output was
-# backed up instead to analysis_ready/_migration_control/stage09_before_fixed_objects_20261026/ with a receipt).
+# backed up instead to analysis_ready/_migration_control/stage09_before_fixed_objects_20261026/ with a receipt); the
+# Stage 29 v103, Stage 30 v1.2 and Stage 32 v1.3 lists left after the CombZ producer and Stage 09 were rerun (they pin
+# the ov3 CombZ table and Stage 09 ladder input); 29b / 29c v1.2 leave when ebb_v104 rewrites the bundle registry; each
+# ov4 run is added after it runs.
 # Output pin lists in the repository (paths relative to the repository root) pin outputs that no run recorded:
 #   Stage 08 HMM outputs     docs/frozen_output_pins/stage08_hmm_states_20261022.csv (the 72 live files of
 #                            analysis_ready/analyses/hmm_states/{10min,5min}, rerun 2026-10-22; historical pins and backups retained)
@@ -33,15 +36,12 @@
 # The CombZ producer (Analysis/build_later_outcome_combz.R) is pinned by its git blob and therefore cannot call it.
 # ================================================================
 
-# Current mutable inputs are bound to the release of the bound outcome version (ov3 since 2026-10-22).
+# Current mutable inputs are bound to the release of the bound outcome version (ov4 since 2026-10-26; ov3 from 2026-10-22).
 # Earlier registered runs and their input lists are retained; replacement
 # receipts preserve the former producer outputs under _migration_control.
 MMM_FROZEN_PIN_LISTS <- c(
-  stage29_v103 = "analysis_ready/pipeline/29_canonical_behavior_releases/v103_dv2_78a6c60/audit/run_inputs.csv",
   stage29b_v12 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.2_bd6d205/audit/input_hashes.csv",
-  stage29c_v12 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.2_bd6d205/audit/input_hashes.csv",
-  stage30_v12 = "analysis_ready/pipeline/30_exploratory_screen/v1.2_30c7000/audit/input_hashes.csv",
-  stage32_v13 = "analysis_ready/pipeline/32_behavior_exposure_adaptation/v1.3_aff7c47/audit/input_hashes.csv")
+  stage29c_v12 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.2_bd6d205/audit/input_hashes.csv")
 # Same format (input = absolute path on the recorded root, sha256), read from the repository: always present, so the
 # protection cannot be lost with a file on the data drive. Like every pin list, they apply only on the recorded root.
 MMM_REPO_PIN_LISTS <- c(
