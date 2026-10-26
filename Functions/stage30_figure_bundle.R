@@ -27,16 +27,16 @@ S30FB_STATUS_DRY <- "DRY_RUN_NOT_FOR_USE"
 # (commit 8f47527d3815..., registry 236f9868..., output manifest 2bfb4ca4..., 27 files, OK=48), ebb_v102_20261019_677ed97
 # (41b8ce81...), sus 65821453, combz 5acb9a25. s30b_v12 pinned: Stage 30 v1.2_30c7000 (commit 30c7000f3e03..., registry
 # 2e119a8e..., output manifest 85283735..., 27 files, OK=48), ebb_v103_20261022_26de745 (c82a3957...), sus 83e097e9, combz ac6d6693.
-# PHASE-B values: from the Stage 30 v1.3 run.
+# s30b_v13: the Stage 30 v1.3 run (registry v1.3 on ov4).
 S30FB_STAGE30 <- list(
-  run_name = "PHASE-B",  # v1.3_<commit7>
-  run_commit = "PHASE-B",
+  run_name = "v1.3_0baf369",
+  run_commit = "0baf369848b2cacdffe3532c5ab7820734aaaa33",
   run_mode = "REAL_EXPLORATORY_POST_HOC_CONTEXT",
-  registry_sha256 = "PHASE-B",
+  registry_sha256 = "365de4e94a6908afd457f209bb1aba265b6f7972ee2cccb84358e1bbb32484ac",
   registry_version = "1.3",
-  output_manifest_sha256 = "PHASE-B",
+  output_manifest_sha256 = "aa6dbe391ae257859763b56cd9d061e1518cd10db7cccbcbf74b0731c874fc35",
   output_manifest_n = 27L,
-  status_counts = "OK=48")  # check after the v1.3 run
+  status_counts = "OK=48")
 S30FB_STAGE29 <- list(
   bundle_id = "ebb_v104_20261026_4b651ac",
   manifest_sha256 = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42")
