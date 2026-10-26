@@ -1232,7 +1232,9 @@ mmm_combz_source_workbook <- function(root = mmm_project_root()) {
 # organ exclusions (ov3; SISanalyzer workbook_corrections 18-20). Moved
 # 2026-10-26 from 7471c57d to the workbook with the habituation measures
 # (SISanalyzer workbook_corrections 21-22: new columns only; combz_canonical identical).
-MMM_COMBZ_WORKBOOK_SHA256 <- "2d59c8e3d06ed02db0bccd26af0ac8b34d17887501fdfd8ad9d223f02153717a"
+# Moved 2026-10-26 to the workbook with the novel-object videos scored with fixed
+# objects (outcome version ov4; SISanalyzer workbook_corrections 23-25).
+MMM_COMBZ_WORKBOOK_SHA256 <- "74136467d54b108dd180532c0bd05feeddbb9c6187139e82e16eafc484f44e73"
 mmm_combz_workbook <- function(root = mmm_project_root()) {
   wb <- mmm_path_get("behavior.combz_upstream_workbook", "workbook", root = root)
   sha <- mmm_file_sha256(wb)

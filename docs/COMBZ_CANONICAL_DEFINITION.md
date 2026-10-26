@@ -250,6 +250,19 @@ groups and the lists are identical, so outcome version ov3 and configuration v1.
 stand. The pin `MMM_COMBZ_WORKBOOK_SHA256` moved to `2d59c8e3…`; ov3's record keeps
 `7471c57d…` (kept as `E9_Behavior_Data_before_habituation_measures_20261026.xlsx`),
 and so does the Stage 33 addendum 2 input gate, which reads only unchanged sheets.
+
+### 4f. Version 2 on the workbook of 2026-10-26 (novel object with fixed objects)
+
+The tracked object keypoints of the novel-object videos could jump onto the other
+object while the mouse was at it (G0N2/OR420 in 78% of the frames, Y8G0/OR419 10%),
+so contact was missed exactly when it happened. SLEAPanalyzer 46ed689 holds both
+objects at their median position (release 2026-10-26 fixed-objects), and SISanalyzer
+`workbook_corrections` 23-25 carry the rescored D2 of every animal into sheet
+`combz_canonical`: every NOR component and CombZ move slightly (median 0.0066, max
+0.263 for OR419), the thresholds move to −0.430645863 (male) and −0.324382285
+(female), and no group changes (38 SUS; lists byte-identical). Components present
+are unchanged. The producer (version 2) is unchanged; its pin moved to `74136467…`
+(outcome version ov4, configuration v1.0.4).
 The animal-level table is SHA-256 `ac6d6693…` (2026-10-22); the version 2 tables
 (`5acb9a25…`) are archived with a receipt under
 `analysis_ready/history/retired/later_outcome_combz_v2_5acb9a25/`.
