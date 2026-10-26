@@ -97,9 +97,14 @@ S33_CODE_PINS <- list(
 # addendum 3 freeze.
 # The timeline workbook is the live file since the batch 6 SIS-start correction of 2026-10-12 (fsb pins the same bytes).
 S33_A1_INPUTS <- list(
-  bundle_id = "ebb_v104_PHASE-B", s32_run = "v1.4_PHASE-B", s29_run = "v104_dv2_6d81c73",
-  sha256 = c(bundle_manifest = "PHASE-B", bundle_a1 = "PHASE-B", bundle_b1 = "PHASE-B", bundle_a2 = "PHASE-B", bundle_a4 = "PHASE-B",
-             bundle_g = "PHASE-B", bundle_h = "PHASE-B",
+  bundle_id = "ebb_v104_20261026_4b651ac", s32_run = "v1.4_PHASE-B", s29_run = "v104_dv2_6d81c73",
+  sha256 = c(bundle_manifest = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42",
+             bundle_a1 = "767bcd7db62a26a1b9153fb0adb02098d031ca923d50bcc85792cd5290d5cef4",
+             bundle_b1 = "b2fc9e5e975ee25c1f8dad590e4a13a809cea42d4a77e2ef003b7472097e2685",
+             bundle_a2 = "e4c0fbcb0e2ae2766df3f0064e1240c80a218bf74dfac56890c7327ef8b85cb7",
+             bundle_a4 = "e36f27f5ba1c24a4d61e5ab1653641a2e0d4f9d4fb9956747b5ee35073a62262",
+             bundle_g = "443e7db846c202b0761ceb8dd2513b7cb4f742d02ffa5c1c1cd2bb47cf15651e",
+             bundle_h = "77aef37775cc8ad90da0f580600e1090fd607143b489e5bb6b6d29224dfa4112",
              combz_table = "25672ebd419419bc3842d2a7ca04301a1bed2494fb8c7994ad34b729da42f848",
              combz_components = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49",
              combz_thresholds = "d8bef23b5071295e2a436d626d55e7ab756299cf4407b0305001991a1ef80fd9",

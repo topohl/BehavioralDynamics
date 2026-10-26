@@ -11,7 +11,7 @@
 # (its long-named Stage 09 table made the guard backup path exceed the Windows limit; the whole Stage 09 output was
 # backed up instead to analysis_ready/_migration_control/stage09_before_fixed_objects_20261026/ with a receipt); the
 # Stage 29 v103, Stage 30 v1.2 and Stage 32 v1.3 lists left after the CombZ producer and Stage 09 were rerun (they pin
-# the ov3 CombZ table and Stage 09 ladder input); 29b / 29c v1.2 leave when ebb_v104 rewrites the bundle registry; each
+# the ov3 CombZ table and Stage 09 ladder input); 29b / 29c v1.2 left when ebb_v104 rewrote the bundle registry; each
 # ov4 run is added after it runs.
 # Output pin lists in the repository (paths relative to the repository root) pin outputs that no run recorded:
 #   Stage 08 HMM outputs     docs/frozen_output_pins/stage08_hmm_states_20261022.csv (the 72 live files of
@@ -40,8 +40,6 @@
 # Earlier registered runs and their input lists are retained; replacement
 # receipts preserve the former producer outputs under _migration_control.
 MMM_FROZEN_PIN_LISTS <- c(
-  stage29b_v12 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.2_bd6d205/audit/input_hashes.csv",
-  stage29c_v12 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.2_bd6d205/audit/input_hashes.csv",
   stage29_v104 = "analysis_ready/pipeline/29_canonical_behavior_releases/v104_dv2_6d81c73/audit/run_inputs.csv")
 # Same format (input = absolute path on the recorded root, sha256), read from the repository: always present, so the
 # protection cannot be lost with a file on the data drive. Like every pin list, they apply only on the recorded root.
