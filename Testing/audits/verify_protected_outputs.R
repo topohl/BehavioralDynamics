@@ -74,7 +74,7 @@ VPO_CHECKS <- c(
 # Row statuses that pass; every other status fails its check.
 VPO_OK <- c("ok", "partial_run", "baseline_only", "recorded", "prefix_ok", "expected_addition", "expected_removal", "identical_bytes",
             "first_run")
-VPO_EXPECTED_FROZEN_PINS <- 129L   # 2026-10-25: +6 inputs of the Stage 29d run (v1.0_6c87c58)
+VPO_EXPECTED_FROZEN_PINS <- 131L   # 2026-10-26: the ov4 pin lists (Stage 29 v104, 29b/29c v1.3, 29d v1.1, 30 v1.3, 32 v1.4); 2026-10-25: 129 (+6 inputs of 29d v1.0_6c87c58)
 VPO_STAGE29_V101 <- "analysis_ready/pipeline/29_canonical_behavior_releases/v101_dv2_b2ce507"
 # Present in a Stage 29 release folder without being in its output manifest: the audit files, and the archive note and
 # receipt added when v1.0.0 was superseded (2026-09-29). They are covered by the baseline snapshot.
@@ -100,7 +100,16 @@ VPO_REGISTERED_RUNS <- c(
                          "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.2_bd6d205",
                          "analysis_ready/pipeline/30_exploratory_screen/v1.2_30c7000",
                          "analysis_ready/pipeline/32_behavior_exposure_adaptation/v1.3_aff7c47",
-                         "analysis_ready/analyses/posthoc_cohort_followups/v1.0_ABCDE_3bafe26")
+                         "analysis_ready/analyses/posthoc_cohort_followups/v1.0_ABCDE_3bafe26",
+                         "analysis_ready/pipeline/29d_posthoc_reporting_statistics/v1.0_6c87c58",   # 2026-10-25, registered when its pin list left the guard
+                         # outcome version ov4 (2026-10-26)
+                         "analysis_ready/pipeline/29_canonical_behavior_releases/v104_dv2_6d81c73",
+                         "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.3_68a2879",
+                         "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.3_68a2879",
+                         "analysis_ready/pipeline/29d_posthoc_reporting_statistics/v1.1_68a2879",
+                         "analysis_ready/pipeline/30_exploratory_screen/v1.3_0baf369",
+                         "analysis_ready/pipeline/32_behavior_exposure_adaptation/v1.4_e951980",
+                         "analysis_ready/analyses/posthoc_cohort_followups/v1.0_ABCDE_f7bffd0")
 VPO_STAGE19_RECORDS <- c("docs/behavior_output_producer_reruns/stage19_20261012.csv",
                          "docs/behavior_output_producer_reruns/stage19_20261012b.csv",
                          "docs/behavior_output_producer_reruns/stage19_20261025.csv")   # rerun on outcome version ov3
