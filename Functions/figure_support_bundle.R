@@ -49,10 +49,10 @@ FSB_STAGE29 <- list(bundle_id = "ebb_v104_20261026_4b651ac",
                     manifest_sha256 = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42")  # v7: ebb_v103_20261022_26de745, c82a3957...; v5: ebb_v102_20261019_677ed97, 41b8ce81...
 # v2: the post hoc run 29b (Analysis/29b_posthoc_con_contrasts.R, registry POSTHOC_CON_CONTRASTS; v5: v1.1_5482c43; v6 / v7: v1.2_bd6d205,
 # manifest 64a021ab...; v8: v1.3), REAL, run once
-FSB_POSTHOC <- list(stage_dir = "29b_posthoc_con_contrasts", run_name = "PHASE-B",
-                    run_commit = "PHASE-B",
-                    output_manifest_sha256 = "PHASE-B", output_manifest_n = 7L,
-                    registry_version = "1.3", registry_sha256 = "PHASE-B",
+FSB_POSTHOC <- list(stage_dir = "29b_posthoc_con_contrasts", run_name = "v1.3_68a2879",
+                    run_commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5",
+                    output_manifest_sha256 = "775c0dc44650368f2cb05e3d798c991405619291cdd37c3f8e2cd536d90bfca8", output_manifest_n = 7L,
+                    registry_version = "1.3", registry_sha256 = "c594d4e84b3fc81d3a3f3c5aaab932191949a1c1b162c7e62bf871f8f7e26c0d",
                     status_counts = "primary_separate_cage_variances OK=4; sensitivity_common_cage_variance OK=4",
                     tier = "POST HOC exploratory")
 # bundle table -> post hoc run file (copied verbatim) and its expected row count
@@ -99,20 +99,20 @@ FSB_STAGE09_COVERAGE <- list(root_rel = "pipeline/09_early_prediction/10min", fi
                              sha256 = "5e1adcbe56b9183ac81cc7d292ab805a697d206ddf3b8e4990ac2180d0c85cb2", n_rows = 1L, expected_slots = 72L)  # group-blind: unchanged by the ov3 and ov4 Stage 09 reruns (confirmed 2026-10-22 and 2026-10-26)
 # v4: the post hoc run 29c (Analysis/29c_posthoc_movement_combz_fit.R, registry POSTHOC_MOVEMENT_COMBZ_FIT; v5: v1.1_5482c43; v6 / v7:
 # v1.2_bd6d205, manifest d53d9ebf...; v8: v1.3), REAL, run once
-FSB_POSTHOC29C <- list(stage_dir = "29c_posthoc_movement_combz_fit", run_name = "PHASE-B",
-                       run_commit = "PHASE-B",
-                       output_manifest_sha256 = "PHASE-B", output_manifest_n = 7L,
-                       registry_version = "1.3", registry_sha256 = "PHASE-B",
+FSB_POSTHOC29C <- list(stage_dir = "29c_posthoc_movement_combz_fit", run_name = "v1.3_68a2879",
+                       run_commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5",
+                       output_manifest_sha256 = "be10fdb76edfba10662a54fc68470ff47a113d9c2676f4e1451f81366afb8238", output_manifest_n = 7L,
+                       registry_version = "1.3", registry_sha256 = "eb452dfff7dbe8688b2e821b05baa5bbe8af51c22e9c806ac3778ac5679bae46",
                        status_counts = "Female OK; Male OK", tier = "POST HOC descriptive display")
 FSB_POSTHOC29C_TABLES <- c(E2_movement_combz_fit_lines = "tables/fit_lines.csv", E2b_movement_combz_fit_coefficients = "tables/coefficients.csv",
                            E2c_movement_combz_fit_diagnostics = "tables/diagnostics.csv")
 FSB_POSTHOC29C_ROWS <- c(E2_movement_combz_fit_lines = 202L, E2b_movement_combz_fit_coefficients = 4L, E2c_movement_combz_fit_diagnostics = 2L)
 # v7: the post hoc run 29d (Analysis/29d_posthoc_reporting_statistics.R, registry POSTHOC_REPORTING_STATISTICS; v7: v1.0_6c87c58,
 # manifest 26761834...; v8: v1.1), REAL, run once; its run manifest records no fit status (nothing is fitted), so no status count is pinned
-FSB_POSTHOC29D <- list(stage_dir = "29d_posthoc_reporting_statistics", run_name = "PHASE-B",
-                       run_commit = "PHASE-B",
-                       output_manifest_sha256 = "PHASE-B", output_manifest_n = 6L,
-                       registry_version = "1.1", registry_sha256 = "PHASE-B",
+FSB_POSTHOC29D <- list(stage_dir = "29d_posthoc_reporting_statistics", run_name = "v1.1_68a2879",
+                       run_commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5",
+                       output_manifest_sha256 = "927a5c0b94a745176d94520c1a6cc558ef78cf4794a33bc47e2458c21441b73c", output_manifest_n = 6L,
+                       registry_version = "1.1", registry_sha256 = "3fd1a4cf3aff7ad6f525527ab41077f927b27f680cbcae44be093028bcbd725b",
                        tier = "POST HOC descriptive reporting")
 FSB_POSTHOC29D_TABLES <- c(E4_stage09_test_statistics = "tables/test_statistics.csv", E4b_spearman_by_sex_ci = "tables/spearman_by_sex_ci.csv")
 FSB_POSTHOC29D_ROWS <- c(E4_stage09_test_statistics = 15L, E4b_spearman_by_sex_ci = 6L)
