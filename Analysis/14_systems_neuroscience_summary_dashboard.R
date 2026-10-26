@@ -795,12 +795,12 @@ paths <- tibble(
 # and the frozen bundles whose values are gated or consumed (the pinned ebb, the
 # Stage 29 release table, the Stage 30 run features, the Stage 30 figure
 # bundle s30b). Every frozen input is hash-pinned where it is read.
-# s30b_v13 = the Stage 30 v1.3 screen on outcome version ov4 (PHASE-B until it exists); the 2026-10-22 promotion used
+# s30b_v13 = the Stage 30 v1.3 screen on outcome version ov4; the 2026-10-22 promotion used
 # s30b_v12_20261022_660e2f6 (9b1039c8..., run v1.2_30c7000), the 2026-10-19 promotion s30b_v11_20261019_5482c43 (905e4c38...,
 # run v1.1_8f47527), the 2026-10-06c promotion s30b_v10_20260929_5394f2f (8930d8bf...)
-dhm_s30b_bundle_id <- "s30b_v13_PHASE-B"
-dhm_s30b_manifest_sha256 <- "PHASE-B"
-dhm_s30_run <- "PHASE-B"  # the Stage 30 v1.3 run
+dhm_s30b_bundle_id <- "s30b_v13_20261026_dab983e"
+dhm_s30b_manifest_sha256 <- "4f132adb14942d509f23b1d1a5fac2a36ef1174f91adde1979c05f943c80fd38"
+dhm_s30_run <- "v1.3_0baf369"  # the Stage 30 v1.3 run
 dhm_s30b_dir <- file.path(project_root, "analysis_ready", "canonical", "stage30_figure_bundle", dhm_s30b_bundle_id)
 dhm_input_paths <- dhm_canonical_paths(project_root)
 paths <- bind_rows(paths, tibble(
