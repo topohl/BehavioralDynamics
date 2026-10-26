@@ -19,32 +19,34 @@
 
 # ---------------------------------------------------------------- frozen identities (DESIGN 2026-09-29 section 2)
 S30FB_SCHEMA_VERSION <- "1"
-S30FB_BUNDLE_PREFIX <- "s30b_v12"   # s30b_v10 = Stage 30 v1.0_be71e2f on ebb_v101 (ov1); s30b_v11 = v1.1_8f47527 on ebb_v102 (ov2)
+S30FB_BUNDLE_PREFIX <- "s30b_v13"   # s30b_v10 = Stage 30 v1.0_be71e2f on ebb_v101 (ov1); s30b_v11 = v1.1_8f47527 on ebb_v102 (ov2); s30b_v12 = v1.2_30c7000 on ebb_v103 (ov3)
 S30FB_STATUS_REAL <- "FROZEN"
 S30FB_STATUS_DRY <- "DRY_RUN_NOT_FOR_USE"
 # s30b_v10 pinned: Stage 30 v1.0_be71e2f (commit be71e2f07bfe..., registry 5c252bf6..., output manifest 77f271ad..., 27 files,
 # OK=48), ebb_v101_20260929_b2ce507 (ec59aa33...), sus dea3804b, combz 1f6a2a69. s30b_v11 pinned: Stage 30 v1.1_8f47527
 # (commit 8f47527d3815..., registry 236f9868..., output manifest 2bfb4ca4..., 27 files, OK=48), ebb_v102_20261019_677ed97
-# (41b8ce81...), sus 65821453, combz 5acb9a25. PHASE-B values: from the Stage 30 v1.2 run.
+# (41b8ce81...), sus 65821453, combz 5acb9a25. s30b_v12 pinned: Stage 30 v1.2_30c7000 (commit 30c7000f3e03..., registry
+# 2e119a8e..., output manifest 85283735..., 27 files, OK=48), ebb_v103_20261022_26de745 (c82a3957...), sus 83e097e9, combz ac6d6693.
+# PHASE-B values: from the Stage 30 v1.3 run.
 S30FB_STAGE30 <- list(
-  run_name = "v1.2_30c7000",
-  run_commit = "30c7000f3e03e293369ea8c02d5dbf2a5b8e8284",
+  run_name = "PHASE-B",  # v1.3_<commit7>
+  run_commit = "PHASE-B",
   run_mode = "REAL_EXPLORATORY_POST_HOC_CONTEXT",
-  registry_sha256 = "2e119a8e07748085fae19525f8dd12fb01d4d812b89507725e7183b8339f57c1",
-  registry_version = "1.2",
-  output_manifest_sha256 = "85283735f9dc44e091dcbb365f7db7e13cd8cf93c88edcaa2083b4ff4e61e176",
+  registry_sha256 = "PHASE-B",
+  registry_version = "1.3",
+  output_manifest_sha256 = "PHASE-B",
   output_manifest_n = 27L,
-  status_counts = "OK=48")
+  status_counts = "OK=48")  # check after the v1.3 run
 S30FB_STAGE29 <- list(
-  bundle_id = "ebb_v103_20261022_26de745",
-  manifest_sha256 = "c82a3957aac328c170f38f86994b8f65a77eda3aa6c5316ce6bf9b2ec915a71a")
+  bundle_id = "ebb_v104_PHASE-B",
+  manifest_sha256 = "PHASE-B")
 # role in Stage 30 audit/input_hashes.csv -> pinned SHA-256 (the recorded and the on-disk hash must both equal it)
 S30FB_INPUT_SHA256 <- c(
   "freeze_record:sus_list" = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
   "freeze_record:con_list" = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
-  "freeze_record:combz_table" = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",
+  "freeze_record:combz_table" = "25672ebd419419bc3842d2a7ca04301a1bed2494fb8c7994ad34b729da42f848",
   "inactivity_reference" = "a533b239852fbe46c8a4ff776754984f4fe1f29c0c4277082487c1546f7acf8a",
-  "registry" = "2e119a8e07748085fae19525f8dd12fb01d4d812b89507725e7183b8339f57c1")
+  "registry" = "PHASE-B")
 S30FB_W104 <- list(file = "w1_04_gate_values.csv", sha_list = "w1_99_output_sha256.txt",
                    sha256 = "ae80b7e12beb2c4e6beb1570f8f45bd047937f88fcb1b8a207fe023b4efa46ef")
 
