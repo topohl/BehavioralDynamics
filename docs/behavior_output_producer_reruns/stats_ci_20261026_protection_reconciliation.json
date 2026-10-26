@@ -1,0 +1,14 @@
+{
+  "vpo_run": "vpo_t1_20261026_0859_27b6182",
+  "baseline": "vpo_t1_20261025_2029_2560f21",
+  "baseline_diff_rows": 47,
+  "failed_paths": 23,
+  "out_of_scope": 0,
+  "by_scope": {
+    "Exp9_manuscript manifests and publication registry updated by the ctp_v12 import and the ED1-3 promotion (2631c11, 322c10b)": 2,
+    "Exp9_manuscript import of ctp_v12 (2631c11, 2026-10-26: 95% intervals of the heterogeneity ratios and tail percentages)": 15,
+    "Exp9_manuscript proteomic statistics re-imported with limma df.total and 95% CI (2631c11)": 6
+  },
+  "frozen_pins": "129, unchanged",
+  "note": "Every failed baseline_diff path is from the stats.xlsx CI fix of 2026-10-26 (user request): the ctp_v12 import, the proteomic statistics re-import and the provenance they update; the raw audit stays FAIL; the closing check runs against this run."
+}
