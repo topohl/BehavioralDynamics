@@ -270,3 +270,11 @@ E13 left every organ with a dissection note unscored. The recorded weights show 
 CombZ changes for 57 females and OQ764; the female threshold moves from -0.333634857 to -0.321735613. The cohort has 38 SUS instead of 39; OR434 (an RFID animal) moves from SUS to RES and is the only group change. The producer is unchanged (version 2; `docs/COMBZ_CANONICAL_DEFINITION.md` section 4d).
 
 An outcome version is immutable, so config v1.0.3 adds `ov3_organ_exclusions` (release; CombZ table `ac6d6693...`, list `83e097e9...`, workbook `7471c57d...`) and marks `ov2_corrected_workbook` superseded, with its table archived. No numeric or logical leaf changes. Release record: `docs/STAGE29_RELEASE_v1.0.3_ov3.md`.
+
+## E15. Novel object scored with fixed objects; outcome version ov4 and config v1.0.4 (2026-10-26)
+
+The tracked object keypoints of the novel-object videos could jump onto the other object while the mouse was at it (G0N2/OR420 in 78% of the frames, Y8G0/OR419 10%, W6Q1, M4P5, L9X0 less), so contact was missed exactly when it happened. Every novel-object video (test and habituation) is rescored with both objects held at their median position over the frames in which they are more than 10 cm apart (SLEAPanalyzer 46ed689, release `2026-10-26_exp9_all-batches_canonical-fixed-objects`); agreement with the manual scoring of batch 1 improves (D2 concordance 0.842 to 0.869). SISanalyzer `workbook_corrections` 23-25 carry the rescored D2 of every animal into the workbook (`74136467...`).
+
+The NOR component and CombZ of almost every animal change (median 0.0066, max 0.263, OR419); the thresholds move to -0.430645863 (male) and -0.324382285 (female). No RES/SUS label changes (38 SUS; lists byte-identical); the components present are unchanged. The producer is unchanged (version 2; `docs/COMBZ_CANONICAL_DEFINITION.md` section 4f).
+
+An outcome version is immutable, so config v1.0.4 adds `ov4_fixed_objects` (release; CombZ table `25672ebd...`, list `83e097e9...`, workbook `74136467...`) and marks `ov3_organ_exclusions` superseded, with its table archived. No numeric or logical leaf changes. Release record: `docs/STAGE29_RELEASE_v1.0.4_ov4.md`.
