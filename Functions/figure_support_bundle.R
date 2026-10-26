@@ -88,15 +88,15 @@ FSB_D1_DISPLAY_COLS <- c("window_label", "row_label", "row_description", "displa
 # v4: Stage 09's sex-stratified correlations (10-minute resolution, the Stage 09 output root the inventory declares;
 # the Movement_mean rows are identical at 5 minutes). Copied verbatim; the file's SHA-256 is pinned.
 FSB_STAGE09 <- list(root_rel = "pipeline/09_early_prediction/10min", file = "tables/primary_movement_entropyacf1_correlations_by_sex.csv",
-                    sha256 = "PHASE-B", n_rows = 6L,  # ov3 2026-10-22: aa71c520...; v5: a3db010d...; v4: aeec1749...
+                    sha256 = "8ff5063d00d63e7f889ea94673a289d0857ef61ca4dc9ab19788b7ebe3e132ff", n_rows = 6L,  # ov4 2026-10-26; ov3: aa71c520...; v5: a3db010d...; v4: aeec1749...
                     features = c("Movement_mean", "Movement_rmssd", "Entropy_acf1"), feature = "Movement_mean",
                     # the same run's per-animal input (pinned by the Stage 29 release run_inputs), read for an identity gate only
                     input_file = "tables/model_ladder_input.csv",
-                    input_sha256 = "PHASE-B")  # ov3 2026-10-22: 2735a940...; v5: 8870b353...; v4: da78f80e...
+                    input_sha256 = "e064eb70d9eeae407e0d09ddf0c8c7a2b6ede8fbbc465089e6b8434343c2c4e8")  # ov4 2026-10-26; ov3: 2735a940...; v5: 8870b353...; v4: da78f80e...
 # v5: Stage 09's early-window coverage summary (the 10-minute slots of the first dark phase after CC1; group-blind), copied
 # verbatim for Extended Data 5a; the bridge copy the manuscript drew before predates the first-night seeding fix of 2026-09-22.
 FSB_STAGE09_COVERAGE <- list(root_rel = "pipeline/09_early_prediction/10min", file = "tables/early_window_contract_summary.csv",
-                             sha256 = "5e1adcbe56b9183ac81cc7d292ab805a697d206ddf3b8e4990ac2180d0c85cb2", n_rows = 1L, expected_slots = 72L)  # group-blind: unchanged by the ov3 Stage 09 rerun (confirmed 2026-10-22); expected unchanged by the ov4 rerun, confirm then
+                             sha256 = "5e1adcbe56b9183ac81cc7d292ab805a697d206ddf3b8e4990ac2180d0c85cb2", n_rows = 1L, expected_slots = 72L)  # group-blind: unchanged by the ov3 and ov4 Stage 09 reruns (confirmed 2026-10-22 and 2026-10-26)
 # v4: the post hoc run 29c (Analysis/29c_posthoc_movement_combz_fit.R, registry POSTHOC_MOVEMENT_COMBZ_FIT; v5: v1.1_5482c43; v6 / v7:
 # v1.2_bd6d205, manifest d53d9ebf...; v8: v1.3), REAL, run once
 FSB_POSTHOC29C <- list(stage_dir = "29c_posthoc_movement_combz_fit", run_name = "PHASE-B",

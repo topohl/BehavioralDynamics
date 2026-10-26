@@ -29,9 +29,9 @@ PRS_STAGE29 <- list(bundle_id = "ebb_v104_PHASE-B",
                     files = c(C2 = "C2_estimates.csv", E = "E_multiplicity.csv", R = "R_robustness.csv"))
 PRS_STAGE09 <- list(root_rel = "pipeline/09_early_prediction/10min",
                     input_file = "tables/model_ladder_input.csv",
-                    input_sha256 = "PHASE-B",
+                    input_sha256 = "e064eb70d9eeae407e0d09ddf0c8c7a2b6ede8fbbc465089e6b8434343c2c4e8",
                     by_sex_file = "tables/primary_movement_entropyacf1_correlations_by_sex.csv",
-                    by_sex_sha256 = "PHASE-B")
+                    by_sex_sha256 = "8ff5063d00d63e7f889ea94673a289d0857ef61ca4dc9ab19788b7ebe3e132ff")
 PRS_STAGE_DIR <- "29d_posthoc_reporting_statistics"
 PRS_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.1_"
 PRS_OPTIN_ENV <- "MMM_POSTHOC29D_REAL_RUN"
