@@ -64,11 +64,13 @@ S33_UNITS <- list(rate = "position changes/hour", ru = "per 6 position changes/h
                   per_sd_occ = "per frozen SD (0.0607 shared occupancy)")
 S33_LEVELS <- c("cohort", "cage_within_cohort", "source_cage_within_cohort", "animal_within_cohort", "within_animal",
                 "descriptive_record")
-# ---------------------------------------------------------------- the bound outcome version (plan v1.0, addenda 1 and 2)
+# ---------------------------------------------------------------- the bound outcome version (plan v1.0, addenda 1 to 3)
 # The expected values that restate the outcome. ov1_original: plan v1.0 as run (v1.0_ABCDE_6b50c1f; canonical CombZ
 # 1f6a2a69, sus list dea3804b). ov2_corrected_workbook: addendum 1 (docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_1.md,
 # erratum E13): the corrected workbook. ov3_organ_exclusions: addendum 2 (docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_2.md,
-# erratum E14): only whole missing glands excluded. Every gate that restates the outcome reads S33_OUTCOME when it runs. Defaults:
+# erratum E14): only whole missing glands excluded. ov4_fixed_objects: addendum 3 (docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_3.md,
+# erratum E15): the novel object scored with fixed objects; NOR and CombZ values move, every count and missingness is that of
+# ov3. Every gate that restates the outcome reads S33_OUTCOME when it runs. Defaults:
 # a CON reference has SD 1 (tolerance 1e-9) on 12 animals per sex and component; a component map is exact (residual 1e-9).
 # IDs as in the canonical table (canonical_animal_id). The synthetic tests bind ov1, whose structure their fixtures follow.
 S33_OUTCOME_SPECS <- list(
@@ -100,7 +102,8 @@ S33_OUTCOME_SPECS <- list(
     con_reference = list(sd = numeric(), sd_tol = numeric(), n = c(Male.adrenal_weight = 11L)),
     dcort_map = list(slope = c(Male = -0.0149566, Female = -0.0293084), resid_tol = numeric()),
     recorded_gates = c("GA-11", "GA-15")))
-S33_OUTCOME_VERSION <- "ov3_organ_exclusions"   # addendum 2 (addendum 1: ov2_corrected_workbook)
+S33_OUTCOME_SPECS$ov4_fixed_objects <- utils::modifyList(S33_OUTCOME_SPECS$ov3_organ_exclusions, list(version = "ov4_fixed_objects"))
+S33_OUTCOME_VERSION <- "ov4_fixed_objects"   # addendum 3 (addendum 2: ov3_organ_exclusions; addendum 1: ov2_corrected_workbook)
 S33_OUTCOME <- S33_OUTCOME_SPECS[[S33_OUTCOME_VERSION]]
 #' The outcome value of one sex x component cell (key "<Sex>.<component>"), else the default.
 s33_outcome_cell <- function(x, key, default) if (key %in% names(x)) x[[key]] else default
