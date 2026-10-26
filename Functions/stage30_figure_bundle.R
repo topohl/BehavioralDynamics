@@ -46,7 +46,7 @@ S30FB_INPUT_SHA256 <- c(
   "freeze_record:con_list" = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
   "freeze_record:combz_table" = "25672ebd419419bc3842d2a7ca04301a1bed2494fb8c7994ad34b729da42f848",
   "inactivity_reference" = "a533b239852fbe46c8a4ff776754984f4fe1f29c0c4277082487c1546f7acf8a",
-  "registry" = "PHASE-B")
+  "registry" = "365de4e94a6908afd457f209bb1aba265b6f7972ee2cccb84358e1bbb32484ac")
 S30FB_W104 <- list(file = "w1_04_gate_values.csv", sha_list = "w1_99_output_sha256.txt",
                    sha256 = "ae80b7e12beb2c4e6beb1570f8f45bd047937f88fcb1b8a207fe023b4efa46ef")
 

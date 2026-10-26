@@ -32,10 +32,10 @@
 # reference table 0e8b4498d852..., release tables 4bd4686a / 1449106f / 49ba39d0 / cf367324 (v102_dv2_a46be6a).
 # v1.2: registry 2e119a8e07748085fae19525f8dd12fb01d4d812b89507725e7183b8339f57c1, companion 9a686235909a..., reference
 # table 232446be282a..., release tables 1e6083a5 / dbdd6486 / a34a064b / 850d2000 (v103_dv2_78a6c60).
-# The PHASE-B values come from the v1.3 freeze and the config v1.0.4 release; until then every gate fails.
+# v1.3: frozen 2026-10-26 (registry commit 130f462) on release v104_dv2_6d81c73 / ebb_v104_20261026_4b651ac.
 S30SC_REGISTRY_VERSION <- "1.3"
-S30SC_REGISTRY_SHA256 <- "PHASE-B"
-S30SC_REGISTRY_MD_SHA256 <- "PHASE-B"
+S30SC_REGISTRY_SHA256 <- "365de4e94a6908afd457f209bb1aba265b6f7972ee2cccb84358e1bbb32484ac"
+S30SC_REGISTRY_MD_SHA256 <- "78f0dec78ed7d1c59898e29a418dff5ced1e9f60c9739af1fd0f747983d853b0"
 S30SC_V2_MANIFEST_SHA256 <- "bb33a111980913f4ddf97c40872ccdd96dd73accdbdc5c5867954b51aad2c571"
 S30SC_V2_N_FILES <- 24L
 S30SC_REF_TABLE_SHA256 <- "f1dd449f652715a0f357dc14591e90b6e3b0ed685b76df38c583f768d120d33c"  # the config v1.0.4 release canonical_window_metrics.csv (v104_dv2_6d81c73; differs from v103 in CombZ only)
