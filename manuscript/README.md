@@ -33,13 +33,14 @@ Under `analysis_ready/canonical/` on the project root:
 
 Each ran once, behind identity gates, into its own run folder:
 
-- Stage 29 v102 (`docs/STAGE29_RELEASE_v1.0.2_ov2.md`; corrected outcome of 2026-10-19), with Stage 09 as its prospective prediction input: the
+- Stage 29 v104 (`docs/STAGE29_RELEASE_v1.0.4_ov4.md`; outcome version ov4 of 2026-10-26), with Stage 09 as its prospective prediction input: the
   fixed a priori features `Movement_mean`, `Movement_rmssd` and `Entropy_acf1` in the first active 12 h after the first
   cage change; `Group` is endpoint-derived and excluded from every prediction model.
-- Stage 29b, post hoc CON contrasts, and 29c, the Figure 1d display line (registries v1.1:
-  `docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.1.md`, `docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.1.md`).
-- Stage 30, the exploratory screen (`docs/stage30/STAGE30_REGISTRY_v1.1.md`).
-- Stage 32, exposure and adaptation (`docs/STAGE32_REGISTRY_v1.0.md` and addenda A1 and A2).
+- Stage 29b, post hoc CON contrasts, and 29c, the Figure 1d display line (registries v1.3:
+  `docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.3.md`, `docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.3.md`), and 29d, the reporting
+  statistics of Stage 09 (`docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.1.md`).
+- Stage 30, the exploratory screen (`docs/stage30/STAGE30_REGISTRY_v1.3.md`).
+- Stage 32, exposure and adaptation (`docs/STAGE32_REGISTRY_v1.0.md` and addenda A1 to A4).
 
 Each earlier version (v1.0.1 release, registries v1.0, Stage 32 v1.1) stays as provenance.
 
