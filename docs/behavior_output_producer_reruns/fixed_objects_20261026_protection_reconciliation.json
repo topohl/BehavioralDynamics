@@ -1,0 +1,24 @@
+{
+  "vpo_run": "vpo_t1_20261026_2156_ae1bdaf",
+  "baseline": "vpo_t1_20261026_2020_0e82816",
+  "baseline_diff_rows": 574,
+  "failed_paths": 546,
+  "out_of_scope": 0,
+  "by_scope": {
+    "config v1.0.4 R file (B3, frozen 2d0c525)": 1,
+    "Stage 33 rerun (B14)": 77,
+    "ebb_v104 (B10)": 25,
+    "config v1.0.4 frozen copy + config registry row (B3)": 7,
+    "fsb_v8 (B16)": 27,
+    "canonical CombZ tables (producer live on ov4, B2)": 7,
+    "29b / 29c registries v1.3 + runs, 29d registry v1.1 + run (B11)": 29,
+    "s30b_v13 (B12)": 22,
+    "Stage 30 registry v1.3 + run (B12)": 32,
+    "Stage 32 addendum A4 copy + run v1.4 (B13)": 30,
+    "Stage 09 early prediction (B7)": 170,
+    "Stage 29 v104 release (B9)": 28,
+    "Exp9_manuscript: ebb_v104 / fsb_v8 / s30b_v13 imports, Figure 1 + ED4 promotion, s30 receipt, pointers (6dceb33..b58ed6e)": 75,
+    "Exp9_manuscript: ctp_v14 import and ED1-3 promotion (eddfe3a, adc2cce)": 16
+  },
+  "note": "Every failed baseline_diff path is a change of the authorized ov4 rerun (novel object scored with fixed objects, 2026-10-26); the raw audit stays FAIL; the next round starts from the closing run."
+}
