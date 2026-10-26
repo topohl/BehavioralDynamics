@@ -106,10 +106,10 @@ S33A_REFERENCE_OV2 <- data.table::copy(S33A_REFERENCE)[, value := c(-0.6394, -9.
 # estimates), read the same way (the same reading reproduces the ov2 values); H01 does not depend on the outcome.
 S33A_REFERENCE_OV3 <- data.table::copy(S33A_REFERENCE)[, value := c(-0.6394, -9.0234, 7.7446, 4.0, -0.1066, -1.5039, 1.2908, -1.5012, -3.5394, 0.5370,
                                                                      -0.0120, -0.0381, 0.0141, -0.0722, -0.302, -0.549, -0.054, 9.4)]
-# Addendum 3: the same rows of the ov4 runs (Stage 32 v1.4, Stage 29 v104), read the same way; H01 does not depend on the
-# outcome (the ov2 / ov3 values), the other rows are NA (fail closed) until they are read at the addendum 3 freeze.
-S33A_REFERENCE_OV4 <- data.table::copy(S33A_REFERENCE)[, value := c(-0.6394, -9.0234, 7.7446, 4.0, -0.1066, -1.5039, 1.2908, NA, NA, NA,
-                                                                     NA, NA, NA, NA, NA, NA, NA, NA)]
+# Addendum 3: the same rows of the ov4 runs (Stage 32 v1.4_e951980 estimates, Stage 29 v104_dv2_6d81c73 continuous
+# estimates), read the same way (the same reading reproduces the ov3 values); H01 does not depend on the outcome.
+S33A_REFERENCE_OV4 <- data.table::copy(S33A_REFERENCE)[, value := c(-0.6394, -9.0234, 7.7446, 4.0, -0.1066, -1.5039, 1.2908, -1.5393, -3.5757, 0.4971,
+                                                                     -0.0130, -0.0391, 0.0132, -0.0779, -0.301, -0.551, -0.051, 9.4)]
 #' The GA-T8 reference rows of the bound outcome version.
 s33a_reference <- function(outcome = S33_OUTCOME) switch(outcome$version, ov1_original = S33A_REFERENCE, ov2_corrected_workbook = S33A_REFERENCE_OV2,
                                                          ov3_organ_exclusions = S33A_REFERENCE_OV3, ov4_fixed_objects = S33A_REFERENCE_OV4,

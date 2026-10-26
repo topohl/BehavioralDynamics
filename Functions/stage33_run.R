@@ -82,9 +82,9 @@ S33_B <- c(nonparametric = 4000L, parametric = 1999L, parametric_sensitivity = 9
 S33_CODE_PINS <- list(
   sha256 = c("Functions/stage30_movement.R" = "9a368491", "Functions/rfid_canonical_inference.R" = "886d8bc0",
              "Functions/rfid_event_stream.R" = "3fda3d40", "Functions/rfid_binfree_metrics.R" = "ffc1235d",
-             "Functions/stage30_figure_bundle.R" = "PHASE-B",  # addendum 3 item 2 (s30b_v13; addendum 2: 6bb4ce9e, s30b_v12; addendum 1: 15509cb1; plan v1.0: db396fcd)
-             "Functions/behavior_analysis_config.R" = "PHASE-B"),  # v1.0.4 (addendum 2: v1.0.3 ab322542; addendum 1: v1.0.2 491d4146...; plan v1.0: f34c7624...)
-  blob_commit = "PHASE-B",  # the Stage 32 v1.4 run commit: the frozen code as it ran (addendum 2: aff7c47; addendum 1: 7737eaa; plan v1.0: f4c7a31)
+             "Functions/stage30_figure_bundle.R" = "39ca0ed3",  # addendum 3 item 2 (s30b_v13, dab983e; addendum 2: 6bb4ce9e, s30b_v12; addendum 1: 15509cb1; plan v1.0: db396fcd)
+             "Functions/behavior_analysis_config.R" = "aef46fe5"),  # v1.0.4 (addendum 2: v1.0.3 ab322542; addendum 1: v1.0.2 491d4146...; plan v1.0: f34c7624...)
+  blob_commit = "e951980",  # the Stage 32 v1.4 run commit: the frozen code as it ran (addendum 2: aff7c47; addendum 1: 7737eaa; plan v1.0: f4c7a31)
   blob_globs = c("Functions/stage32_*.R", "Functions/stage30_*.R", "Functions/rfid_*.R", "Functions/behavior_analysis_config.R"),
   canonical_id_srcref_sha256 = "f7f22a336c219eb8483afcc3ab3ec3318888c9f3911131a0908e2209ba26b622",
   bout_criterion_s = 39.3970988275363)
@@ -93,11 +93,10 @@ S33_CODE_PINS <- list(
 # The inputs that addendum 3 re-pins to outcome version ov4 (addendum 2 values: ebb_v103_20261022_26de745, Stage 32
 # v1.3_aff7c47, Stage 29 v103_dv2_78a6c60, CombZ ac6d6693, thresholds 940157fe, workbook 7471c57d; addendum 1 values:
 # ebb_v102_20261019_677ed97, Stage 32 v1.2_7737eaa, Stage 29 v102_dv2_a46be6a, CombZ 5acb9a25, sus 65821453, workbook 30ab408c;
-# plan v1.0 values in git history, run v1.0_ABCDE_6b50c1f). The PHASE-B values are set from the config v1.0.4 runs before the
-# addendum 3 freeze.
+# plan v1.0 values in git history, run v1.0_ABCDE_6b50c1f).
 # The timeline workbook is the live file since the batch 6 SIS-start correction of 2026-10-12 (fsb pins the same bytes).
 S33_A1_INPUTS <- list(
-  bundle_id = "ebb_v104_20261026_4b651ac", s32_run = "v1.4_PHASE-B", s29_run = "v104_dv2_6d81c73",
+  bundle_id = "ebb_v104_20261026_4b651ac", s32_run = "v1.4_e951980", s29_run = "v104_dv2_6d81c73",
   sha256 = c(bundle_manifest = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42",
              bundle_a1 = "767bcd7db62a26a1b9153fb0adb02098d031ca923d50bcc85792cd5290d5cef4",
              bundle_b1 = "b2fc9e5e975ee25c1f8dad590e4a13a809cea42d4a77e2ef003b7472097e2685",
@@ -108,8 +107,13 @@ S33_A1_INPUTS <- list(
              combz_table = "25672ebd419419bc3842d2a7ca04301a1bed2494fb8c7994ad34b729da42f848",
              combz_components = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49",
              combz_thresholds = "d8bef23b5071295e2a436d626d55e7ab756299cf4407b0305001991a1ef80fd9",
-             s32_window_metrics = "PHASE-B", s32_coverage = "PHASE-B", s32_diagnostics = "PHASE-B", s32_estimates = "PHASE-B",
-             s32_multiplicity = "PHASE-B", s32_output_manifest = "PHASE-B", s29_continuous_estimates = "f12f31c0b33b304ce05261e15b1ed90520c6d75428fd0a480286f9139b967f64",
+             s32_window_metrics = "ada24e717a447106312b57458c155354a4c9297ee48dea782df05ed68ef2510f",
+             s32_coverage = "e5352ac5add6a7dc02521952e77c4ce9ed921dbc537026c592bbd363d955e493",
+             s32_diagnostics = "9906375add60ea339b77a3052ed8e49e85893c3b0f22bad1cd0f17661dc8ba5a",
+             s32_estimates = "50ed7cd6d3865963018eac07de2584c088830127be60ae21c62c3cf15ee36266",
+             s32_multiplicity = "d0432c1ba845d531bff408081348fcd18b4654ea8ddf998fda368db8b63cb646",
+             s32_output_manifest = "fdcabddfb24e0540727c6123a7628f83d5c641e18b63e2b71081e55038d0c9e3",
+             s29_continuous_estimates = "f12f31c0b33b304ce05261e15b1ed90520c6d75428fd0a480286f9139b967f64",
              s29_output_manifest = "6aafd067c98282f411feb8ef23e78eaf0ce2ebeb3e1c99209acf3d5acd491607",
              sus_list = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
              workbook = "74136467d54b108dd180532c0bd05feeddbb9c6187139e82e16eafc484f44e73",
