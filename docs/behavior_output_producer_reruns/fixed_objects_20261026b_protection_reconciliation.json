@@ -1,0 +1,11 @@
+{
+  "vpo_run": "vpo_t1_20261026_2218_551523e",
+  "baseline": "vpo_t1_20261026_2158_3d2116e",
+  "baseline_diff_rows": 26,
+  "failed_paths": 1,
+  "out_of_scope": 0,
+  "by_scope": {
+    "Exp9_manuscript 85a3b95: Figure 1 generation registry row names the re-render 8ac51fd (contract provenance fixed; SVG byte-identical)": 1
+  },
+  "note": "The only change after the ov4 closing check; the next round starts from the follow-up closing run."
+}
