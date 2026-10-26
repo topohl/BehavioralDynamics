@@ -30,7 +30,7 @@
 # definition constants and composite-rule lines are evaluated in an empty environment (Functions/figure_support_bundle.R).
 #
 # Output (REAL): analysis_ready/canonical/figure_support_bundle/<bundle_id>/ with BUNDLE_REGISTRY.csv beside it;
-#   bundle_id = <FSB_BUNDLE_PREFIX>_<YYYYMMDD>_<commit7> (fsb_v6 on outcome version ov3; fsb_v1 to fsb_v5 stay FROZEN and untouched); written once (refused if it, its staging folder, its registry row or its gate
+#   bundle_id = <FSB_BUNDLE_PREFIX>_<YYYYMMDD>_<commit7> (fsb_v8 on outcome version ov4; fsb_v1 to fsb_v7 stay FROZEN and untouched); written once (refused if it, its staging folder, its registry row or its gate
 #   log exists), files 0444; post-write gates before the registry row; complete gate log in logs/ beside the registry.
 # Modes (exactly one argument; with none the runner refuses before reading anything):
 #   --dry-run  writes <dry root>/<YYYYMMDD_HHMMSS>/<bundle_id>/ (status DRY_RUN_NOT_FOR_USE); never writes to S:.

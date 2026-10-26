@@ -781,19 +781,21 @@ dhm_resolution <- function(variant, component) {
 # input is hash-gated and the A1 / L1 values are gated against the frozen
 # registered tables (1e-9). Returns list(blocks, gates, inputs); stops if any
 # gate fails.
-# The bundle and the Stage 29 release of config v1.0.3 (outcome version ov3; PHASE-B until they exist). The 2026-10-19 promotion
+# The bundle and the Stage 29 release of config v1.0.4 (outcome version ov4; PHASE-B until they exist). The 2026-10-22 promotion
+# used ebb_v103_20261022_26de745 (manifest c82a3957...), release v103_dv2_78a6c60 (canonical_window_metrics 232446be...), sus list
+# 83e097e9..., CombZ ac6d6693...; the 2026-10-19 promotion
 # used ebb_v102_20261019_677ed97 (manifest 41b8ce81...), release v102_dv2_a46be6a (canonical_window_metrics 0e8b4498...), sus list
 # 65821453..., CombZ 5acb9a25...; the 2026-10-06c promotion used ebb_v101_20260929_b2ce507, manifest ec59aa33..., release
 # v101_dv2_b2ce507 with canonical_window_metrics fc053468..., sus list dea3804b..., CombZ 1f6a2a69....
 # The Stage 30 v1.0 features stay the source of the group-blind inactivity values (v1.1 recomputes the same features).
-MMM_DHM_EBB_ID <- "ebb_v103_20261022_26de745"
-MMM_DHM_S29_RELEASE <- "v103_dv2_78a6c60"
+MMM_DHM_EBB_ID <- "ebb_v104_PHASE-B"
+MMM_DHM_S29_RELEASE <- "v104_dv2_PHASE-B"
 MMM_DHM_INPUT_SHA256 <- c(
   sus_animals = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
   con_animals = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
-  later_outcome_combz = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",
-  ebb_manifest = "c82a3957aac328c170f38f86994b8f65a77eda3aa6c5316ce6bf9b2ec915a71a",
-  stage29_canonical_window_metrics = "232446be282a8821114a1b5175462db9c073a36608b61aadc546de78c4a4020f",
+  later_outcome_combz = "25672ebd419419bc3842d2a7ca04301a1bed2494fb8c7994ad34b729da42f848",
+  ebb_manifest = "PHASE-B",
+  stage29_canonical_window_metrics = "PHASE-B",
   stage30_features_full_precision = "5d196b218ea6e441bc346a2f3d494fa5419742199e2d367b664ec8e7e599bb83"
 )
 

@@ -37,20 +37,22 @@
 # ================================================================
 
 FSB_SCHEMA_VERSION <- "6"   # v6 adds E4 / E4b (the post hoc run 29d: reporting statistics of the Stage 09 associations); v5 adds E3 (the Stage 09 early-window coverage summary)
-FSB_BUNDLE_PREFIX <- "fsb_v7"   # v1 (fsb_v1_20260930_f06552c), v2 (fsb_v2_20260930_a23d699), v3 (fsb_v3_20261007_a2acd57), v4 (fsb_v4_20261012_f4c2ba6), v5 (fsb_v5_20261019_8212df4) and v6 (fsb_v6_20261022_26e7f43), all FROZEN, are never rewritten; v7 = v6 plus E4 / E4b
+FSB_BUNDLE_PREFIX <- "fsb_v8"   # v1 (fsb_v1_20260930_f06552c), v2 (fsb_v2_20260930_a23d699), v3 (fsb_v3_20261007_a2acd57), v4 (fsb_v4_20261012_f4c2ba6), v5 (fsb_v5_20261019_8212df4), v6 (fsb_v6_20261022_26e7f43) and v7 (fsb_v7_20261025_daafa7a), all FROZEN, are never rewritten; v7 = v6 plus E4 / E4b
 # v5 = v4 on the corrected outcome (config v1.0.2, outcome version ov2); v6 = v5 on outcome version ov3 (config v1.0.3, narrowed organ
-# exclusions), with the pins of the ov3 runs; the v5 values are in git history (8212df4)
+# exclusions); v8 = v7 on outcome version ov4 (config v1.0.4, novel object scored with fixed objects), with the pins of the ov4 runs
+# (PHASE-B until they exist); the v7 values are in git history (daafa7a), the v5 values at 8212df4
 FSB_STATUS_REAL <- "FROZEN"
 FSB_STATUS_DRY <- "DRY_RUN_NOT_FOR_USE"
 FSB_TOL <- 1e-12
 
-FSB_STAGE29 <- list(bundle_id = "ebb_v103_20261022_26de745",
-                    manifest_sha256 = "c82a3957aac328c170f38f86994b8f65a77eda3aa6c5316ce6bf9b2ec915a71a")  # v5: ebb_v102_20261019_677ed97, 41b8ce81...
-# v2: the post hoc run 29b (Analysis/29b_posthoc_con_contrasts.R, registry POSTHOC_CON_CONTRASTS; v5: v1.1_5482c43; v6: v1.2), REAL, run once
-FSB_POSTHOC <- list(stage_dir = "29b_posthoc_con_contrasts", run_name = "v1.2_bd6d205",
-                    run_commit = "bd6d205349bcf9760694dd0d530e316b72b54302",
-                    output_manifest_sha256 = "64a021abefd2f3c27e7386ef64e158472ae129ef2ae8865fbdc202a5bb510133", output_manifest_n = 7L,
-                    registry_version = "1.2", registry_sha256 = "443845e2e24bafe2027cb3da278ed89d48778fd3ca4a6dbadc1f384ca8fa52a4",
+FSB_STAGE29 <- list(bundle_id = "ebb_v104_PHASE-B",
+                    manifest_sha256 = "PHASE-B")  # v7: ebb_v103_20261022_26de745, c82a3957...; v5: ebb_v102_20261019_677ed97, 41b8ce81...
+# v2: the post hoc run 29b (Analysis/29b_posthoc_con_contrasts.R, registry POSTHOC_CON_CONTRASTS; v5: v1.1_5482c43; v6 / v7: v1.2_bd6d205,
+# manifest 64a021ab...; v8: v1.3), REAL, run once
+FSB_POSTHOC <- list(stage_dir = "29b_posthoc_con_contrasts", run_name = "PHASE-B",
+                    run_commit = "PHASE-B",
+                    output_manifest_sha256 = "PHASE-B", output_manifest_n = 7L,
+                    registry_version = "1.3", registry_sha256 = "PHASE-B",
                     status_counts = "primary_separate_cage_variances OK=4; sensitivity_common_cage_variance OK=4",
                     tier = "POST HOC exploratory")
 # bundle table -> post hoc run file (copied verbatim) and its expected row count
@@ -59,19 +61,19 @@ FSB_POSTHOC_TABLES <- c(P1_posthoc_con_contrasts = "tables/estimates.csv", P1b_p
 FSB_POSTHOC_ROWS <- c(P1_posthoc_con_contrasts = 24L, P1b_posthoc_sensitivity = 24L, P1c_posthoc_diagnostics = 8L)
 FSB_POSTHOC_ADDED <- c("source_run", "source_file", "source_sha256")
 FSB_POSTHOC_DISPLAY_COLS <- c("measure_label", "unit", "estimand_label", "display_note", "caveats", "registered_rs_note")
-# v3: the Stage 14 display tables of the ov3 run (v5: the run promoted 2026-10-19; the promotion record lists every file with this SHA-256;
+# v3: the Stage 14 display tables of the ov4 run (v7: the ov3 run promoted 2026-10-22; the promotion record lists every file with this SHA-256;
 # Stage 14 is not re-run for the bundle) and the Stage 08 10-minute dwell-time table Stage 14 reads
 FSB_STAGE14 <- list(
-  root_rel = "analyses/systems_dashboard/5min", record = "docs/behavior_output_producer_reruns/stage14_20261022.csv",  # v5: stage14_20261019.csv
+  root_rel = "analyses/systems_dashboard/5min", record = "docs/behavior_output_producer_reruns/stage14_PHASE-B.csv",  # v7: stage14_20261022.csv; v5: stage14_20261019.csv
   files = c(domain_heatmap = "stats_tables/systems_sis_domain_heatmap_source_data.csv",
             transition_means = "tables/systems_hmm_transition_probability_summary.csv",
             transition_differences = "tables/systems_hmm_transition_probability_differences.csv",
             resolution_sensitivity = "stats_tables/systems_sis_hmm_resolution_sensitivity.csv",
             state_display_labels = "tables/systems_hmm_state_display_labels.csv"),
-  sha256 = c(domain_heatmap = "c4b7a21cc4ed00a23bf849ab0d34afe6717d3c477db476bcd9796f8baca7733d", transition_means = "5c1905ca21f148b7913a5f170cd78f2d2513323c028f5c55dd57894450b28bfb", transition_differences = "1aefcb576f0e906eed6f139c1f38f7c220ce23837bfe4908eb9fd43b384ddcd5",
-             resolution_sensitivity = "f70997cac9b597fada1b13450623f3b8531d6d5af309003b84357c8eeb83f9db", state_display_labels = "60ec75e62b4b407fef8c3ef8750cd816b821d231df473c3f5cb72e18b1132c29"))
+  sha256 = c(domain_heatmap = "PHASE-B", transition_means = "PHASE-B", transition_differences = "PHASE-B",
+             resolution_sensitivity = "PHASE-B", state_display_labels = "PHASE-B"))  # v7: c4b7a21c / 5c1905ca / 1aefcb57 / f70997ca / 60ec75e6
 FSB_HMM_DWELL <- list(root_rel = "analyses/hmm_states/10min", file = "tables/hmm_state_dwell_times.csv",
-                      sha256 = "025968c24c7d9aa4e5767bd148ebe617a3ebda52a7b99944ac3ada7b03bfc935", bin_size_sec = 600, n_records = 3346L)  # ov3 rerun 2026-10-22; v5: 6860bff8...; v4: be4ba0cf...
+                      sha256 = "025968c24c7d9aa4e5767bd148ebe617a3ebda52a7b99944ac3ada7b03bfc935", bin_size_sec = 600, n_records = 3346L)  # ov3 rerun 2026-10-22 (Stage 08 reads the lists only: unchanged under ov4); v5: 6860bff8...; v4: be4ba0cf...
 FSB_HMM_RESOLUTION <- "10min_based"           # the HMM resolution of the Stage 14 HMM figures (hmm_primary_bin_level)
 FSB_HMM_STATES <- as.character(1:4)
 FSB_HMM_GROUPS <- c("CON", "RES", "SUS")
@@ -86,30 +88,31 @@ FSB_D1_DISPLAY_COLS <- c("window_label", "row_label", "row_description", "displa
 # v4: Stage 09's sex-stratified correlations (10-minute resolution, the Stage 09 output root the inventory declares;
 # the Movement_mean rows are identical at 5 minutes). Copied verbatim; the file's SHA-256 is pinned.
 FSB_STAGE09 <- list(root_rel = "pipeline/09_early_prediction/10min", file = "tables/primary_movement_entropyacf1_correlations_by_sex.csv",
-                    sha256 = "aa71c5201c75204e51ceb945420502d019164eea051274066b2b14a38e655d9b", n_rows = 6L,  # ov3 2026-10-22; v5: a3db010d...; v4: aeec1749...
+                    sha256 = "PHASE-B", n_rows = 6L,  # ov3 2026-10-22: aa71c520...; v5: a3db010d...; v4: aeec1749...
                     features = c("Movement_mean", "Movement_rmssd", "Entropy_acf1"), feature = "Movement_mean",
                     # the same run's per-animal input (pinned by the Stage 29 release run_inputs), read for an identity gate only
                     input_file = "tables/model_ladder_input.csv",
-                    input_sha256 = "2735a94003af3b926484038e3092e8fa856213127773ad4413bb44c558a93ed8")  # ov3 2026-10-22; v5: 8870b353...; v4: da78f80e...
+                    input_sha256 = "PHASE-B")  # ov3 2026-10-22: 2735a940...; v5: 8870b353...; v4: da78f80e...
 # v5: Stage 09's early-window coverage summary (the 10-minute slots of the first dark phase after CC1; group-blind), copied
 # verbatim for Extended Data 5a; the bridge copy the manuscript drew before predates the first-night seeding fix of 2026-09-22.
 FSB_STAGE09_COVERAGE <- list(root_rel = "pipeline/09_early_prediction/10min", file = "tables/early_window_contract_summary.csv",
-                             sha256 = "5e1adcbe56b9183ac81cc7d292ab805a697d206ddf3b8e4990ac2180d0c85cb2", n_rows = 1L, expected_slots = 72L)  # group-blind: unchanged by the ov3 Stage 09 rerun (confirmed 2026-10-22)
-# v4: the post hoc run 29c (Analysis/29c_posthoc_movement_combz_fit.R, registry POSTHOC_MOVEMENT_COMBZ_FIT; v5: v1.1_5482c43; v6: v1.2), REAL, run once
-FSB_POSTHOC29C <- list(stage_dir = "29c_posthoc_movement_combz_fit", run_name = "v1.2_bd6d205",
-                       run_commit = "bd6d205349bcf9760694dd0d530e316b72b54302",
-                       output_manifest_sha256 = "d53d9ebf00f491301f86854863a22aefdb4f62df36619996b7c3528ad46c8e80", output_manifest_n = 7L,
-                       registry_version = "1.2", registry_sha256 = "168a01a7e148b981a969258803ddf79c567b00da4776c07e71dc158b578d0c72",
+                             sha256 = "5e1adcbe56b9183ac81cc7d292ab805a697d206ddf3b8e4990ac2180d0c85cb2", n_rows = 1L, expected_slots = 72L)  # group-blind: unchanged by the ov3 Stage 09 rerun (confirmed 2026-10-22); expected unchanged by the ov4 rerun, confirm then
+# v4: the post hoc run 29c (Analysis/29c_posthoc_movement_combz_fit.R, registry POSTHOC_MOVEMENT_COMBZ_FIT; v5: v1.1_5482c43; v6 / v7:
+# v1.2_bd6d205, manifest d53d9ebf...; v8: v1.3), REAL, run once
+FSB_POSTHOC29C <- list(stage_dir = "29c_posthoc_movement_combz_fit", run_name = "PHASE-B",
+                       run_commit = "PHASE-B",
+                       output_manifest_sha256 = "PHASE-B", output_manifest_n = 7L,
+                       registry_version = "1.3", registry_sha256 = "PHASE-B",
                        status_counts = "Female OK; Male OK", tier = "POST HOC descriptive display")
 FSB_POSTHOC29C_TABLES <- c(E2_movement_combz_fit_lines = "tables/fit_lines.csv", E2b_movement_combz_fit_coefficients = "tables/coefficients.csv",
                            E2c_movement_combz_fit_diagnostics = "tables/diagnostics.csv")
 FSB_POSTHOC29C_ROWS <- c(E2_movement_combz_fit_lines = 202L, E2b_movement_combz_fit_coefficients = 4L, E2c_movement_combz_fit_diagnostics = 2L)
-# v7: the post hoc run 29d (Analysis/29d_posthoc_reporting_statistics.R, registry POSTHOC_REPORTING_STATISTICS v1.0), REAL, run once;
-# its run manifest records no fit status (nothing is fitted), so no status count is pinned
-FSB_POSTHOC29D <- list(stage_dir = "29d_posthoc_reporting_statistics", run_name = "v1.0_6c87c58",
-                       run_commit = "6c87c58ed2a5669f61bfb5e6e97a608803d5a876",
-                       output_manifest_sha256 = "267618345e67ed8e57976285ec9be1927a15ef64b7afed4c06036f81740efc21", output_manifest_n = 6L,
-                       registry_version = "1.0", registry_sha256 = "817c3561aef51e13d6e94aaf3d6ef926c7f85a3f54a173848f143f18f8f5c94d",
+# v7: the post hoc run 29d (Analysis/29d_posthoc_reporting_statistics.R, registry POSTHOC_REPORTING_STATISTICS; v7: v1.0_6c87c58,
+# manifest 26761834...; v8: v1.1), REAL, run once; its run manifest records no fit status (nothing is fitted), so no status count is pinned
+FSB_POSTHOC29D <- list(stage_dir = "29d_posthoc_reporting_statistics", run_name = "PHASE-B",
+                       run_commit = "PHASE-B",
+                       output_manifest_sha256 = "PHASE-B", output_manifest_n = 6L,
+                       registry_version = "1.1", registry_sha256 = "PHASE-B",
                        tier = "POST HOC descriptive reporting")
 FSB_POSTHOC29D_TABLES <- c(E4_stage09_test_statistics = "tables/test_statistics.csv", E4b_spearman_by_sex_ci = "tables/spearman_by_sex_ci.csv")
 FSB_POSTHOC29D_ROWS <- c(E4_stage09_test_statistics = 15L, E4b_spearman_by_sex_ci = 6L)
@@ -137,11 +140,11 @@ FSB_DESIGN_CC1_AGE <- c(22L, 29L)   # Stage 33 gate GC-6l: every one of the 117 
 FSB_DESIGN_UNIT <- "postnatal day (event date - date of birth, in days)"
 # canonical CombZ tables and label lists: the on-disk SHA-256 must equal these (the first three = Stage 30 input_hashes)
 FSB_INPUT_SHA256 <- c(
-  combz_table = "ac6d66932dc5d4a21874c441dad00d1625a343873859c47a33ac2e10a94f0a0a",  # v5: 5acb9a25...
+  combz_table = "25672ebd419419bc3842d2a7ca04301a1bed2494fb8c7994ad34b729da42f848",  # v7: ac6d6693...; v5: 5acb9a25...
   sus_list = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",  # v5: 65821453...
   con_list = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
   combz_component_definition = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49",
-  combz_classification_thresholds = "940157fed91c295744f56d91f3481a6bc1129c06fb5e751c828d7a78fcece7ef")  # v5: 70950e4a...
+  combz_classification_thresholds = "d8bef23b5071295e2a436d626d55e7ab756299cf4407b0305001991a1ef80fd9")  # v7: 940157fe...; v5: 70950e4a...
 # the frozen CombZ definition code: the producer, pinned by its git blob (git hash-object; line-ending independent)
 # (version 2 since 708e615; fsb_v1-v4 were built with version 1, blob d850859e at bac46bf)
 FSB_COMBZ_CODE <- list(path = "Analysis/build_later_outcome_combz.R", git_blob = "3303304ec9309f6361326c9e7acc7e023c134715",
@@ -428,10 +431,11 @@ fsb_combz_definition_table <- function(defn, compdef, f2, combz_table_path, comb
   np <- np[match(meta$component, component)]
   n5 <- f2[, .(n = n_components_present[1]), by = AnimalNum][, table(n)]
   # the corrections are applied in the corrected workbook, not by the producer (version 2)
-  src <- paste0(" (in the corrected workbook; upstream correction ", cst$COMBZ_CORRECTION_ID, "; ", FSB_COMBZ_CODE$doc, " sections 4b-4d)")
+  src <- paste0(" (in the corrected workbook; upstream correction ", cst$COMBZ_CORRECTION_ID, "; ", FSB_COMBZ_CODE$doc, " sections 4b-4f)")
   organ <- paste("missing or blank organ weights and organs with a whole adrenal gland missing carry no score and leave the CON",
                  "reference (2026-10-16; since 2026-10-21 organs with only a piece missing or broken are scored, their weights being those of intact organs)")
-  corr <- c(NOR = paste0("batch 1 values are the analysed SLEAP D2 (2026-10-16); 00317's novel-object value was restored from the re-tracked video on 2026-10-19", src),
+  corr <- c(NOR = paste0("batch 1 values are the analysed SLEAP D2 (2026-10-16); 00317's novel-object value was restored from the re-tracked video on 2026-10-19; ",
+                         "every video scored with the two objects held at fixed positions (2026-10-26)", src),
             sucrose_pref = paste0("rebuilt keyed by animal, not by row position, with negative bottle readings counted as zero (2026-09-20)", src),
             delta_cort = paste0("OR620's value from the linear map every other batch-5 male follows (2026-09-20); the female sex-pooled reference rebuilt (2026-10-16)", src),
             adrenal_weight = paste0(organ, src), spleen_weight = paste0(organ, src))
