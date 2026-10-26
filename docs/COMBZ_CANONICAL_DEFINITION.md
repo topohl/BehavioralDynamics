@@ -240,6 +240,16 @@ reference, so the female threshold moves to −0.321735613; OR434 moves from SUS
 to RES (38 SUS). Components present: 1 animal with four, 4 with five, 112 with
 six. The producer (version 2) is unchanged; its pin `MMM_COMBZ_WORKBOOK_SHA256`
 moved to the workbook `7471c57d…` (outcome version ov3, configuration v1.0.3).
+
+### 4e. Version 2 on the workbook of 2026-10-26 (habituation measures)
+
+SISanalyzer `workbook_corrections` 21-22 add the 24 habituation-trial measures as new
+columns of `master_wide_sleap` and rows of `sleap_measures_dictionary`; no other cell
+changes (22 compares every sheet with the file before). Sheet `combz_canonical`, the
+groups and the lists are identical, so outcome version ov3 and configuration v1.0.3
+stand. The pin `MMM_COMBZ_WORKBOOK_SHA256` moved to `2d59c8e3…`; ov3's record keeps
+`7471c57d…` (kept as `E9_Behavior_Data_before_habituation_measures_20261026.xlsx`),
+and so does the Stage 33 addendum 2 input gate, which reads only unchanged sheets.
 The animal-level table is SHA-256 `ac6d6693…` (2026-10-22); the version 2 tables
 (`5acb9a25…`) are archived with a receipt under
 `analysis_ready/history/retired/later_outcome_combz_v2_5acb9a25/`.

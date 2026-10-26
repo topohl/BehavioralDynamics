@@ -66,7 +66,7 @@ check(identical(MMM_COMBZ_SOURCE_WORKBOOK_SHA256,
                 "bf257c2c8b77fa35e2a8068ff19e3053b4fe83c61f7c20d5a9434a20f829e33d"),
       "the pinned source-workbook hash changed")
 check(identical(MMM_COMBZ_WORKBOOK_SHA256,
-                "7471c57dbb15528462c29f64944c6f2f53fe6e705e1f254477f787825ff12eef"),
+                "2d59c8e3d06ed02db0bccd26af0ac8b34d17887501fdfd8ad9d223f02153717a"),
       "the pinned corrected-workbook hash changed")
 check(any(grepl("wb\\s*<-\\s*mmm_combz_workbook\\(", prod)),
       "the producer must read the corrected workbook through mmm_combz_workbook()")
