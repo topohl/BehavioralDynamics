@@ -1,4 +1,4 @@
-# One colour source: Functions/manuscript_palette.R (manuscript palette v3.2) and its aliases.
+# One colour source: Functions/manuscript_palette.R (manuscript palette v3.3) and its aliases.
 #
 #   1. the source: version, group and diverging roles, pin formats, diverging ends distinct from each other and from the
 #      white midpoint;
@@ -16,7 +16,7 @@ ok <- function(msg) cat("  ok  ", msg, "\n")
 cat("1. the palette source\n")
 pal <- new.env(parent = baseenv())
 sys.source("Functions/manuscript_palette.R", envir = pal)
-check(identical(pal$MMM_PALETTE_VERSION, "manuscript_palette_v3.2"), "1: palette version v3.2")
+check(identical(pal$MMM_PALETTE_VERSION, "manuscript_palette_v3.3"), "1: palette version v3.3")
 check(identical(names(pal$MMM_PALETTE_GROUP), c("CON", "RES", "SUS")) && all(grepl("^#[0-9A-F]{6}$", pal$MMM_PALETTE_GROUP)),
       "1: group colours CON, RES, SUS as upper-case hex")
 check(identical(names(pal$MMM_PALETTE_DIVERGING), c("low", "mid", "high")) && all(grepl("^#[0-9A-F]{6}$", pal$MMM_PALETTE_DIVERGING)),

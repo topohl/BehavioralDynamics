@@ -3,7 +3,7 @@
 # MMMSociability
 # ================================================================
 # Group and diverging colours of every MMMSociability figure, pinned to the
-# manuscript's palette file (Exp9_manuscript config/manuscript_palette.yml, v3.2)
+# manuscript's palette file (Exp9_manuscript config/manuscript_palette.yml, v3.3)
 # so the analysis figures and the manuscript's own renderers draw the same
 # colours without reading another repository at run time. mmm_group_colors,
 # mmm_pair_colors, mmm_diverging_colors (behavioral_dynamics_helpers.R),
@@ -24,19 +24,21 @@
 # applied by mmm_scale_fill_diverging(); bars take a flat fill by sign
 # (mmm_scale_fill_sign()), both in behavioral_dynamics_helpers.R. v3.2 keeps the
 # colours and these limits and adds the manuscript's own measures (NES, z,
-# set-mean z), which no MMMSociability figure draws.
+# set-mean z), which no MMMSociability figure draws. v3.3 (2026-10-27) adds the
+# hippocampal region colours of the manuscript's Figure 2; group, diverging
+# colours and limits are unchanged, so only the pin moves.
 #
 # Pure constants: no packages, no file access. Frozen Stage 30/32 code keeps its
 # own colours.
 # ================================================================
 
-MMM_PALETTE_VERSION <- "manuscript_palette_v3.2"
+MMM_PALETTE_VERSION <- "manuscript_palette_v3.3"
 MMM_PALETTE_SOURCE <- list(
   repository = "Exp9_manuscript",
   file = "config/manuscript_palette.yml",
-  commit = "f0d8592a55a68a7b4a312e4948baec4c6a55de08",          # master, 2026-10-07
-  git_blob = "a09a92bfbbff0bd7d6fde20b0c1142562d57547c",        # line-ending independent identity
-  sha256 = "3e83d2882427b46dd7c4c3161213af8bcdf4d8964180720eb16e95def77cbd47")   # bytes of the CRLF working copy
+  commit = "cd55992500a4df2f3948ce62097ae21ce2d9beef",          # master, 2026-10-28
+  git_blob = "84255f4659bfe4810c6f4991a810d454289e2b37",        # line-ending independent identity
+  sha256 = "31c824cd179d52f4bf53c7b328140bee03cc4636e138bc62ccbc01d935650b2a")   # bytes of the CRLF working copy
 
 MMM_PALETTE_GROUP <- c(CON = "#6B7296", RES = "#BFBCB4", SUS = "#C74C56")
 MMM_PALETTE_DIVERGING <- c(low = "#6679D9", mid = "#FFFFFF", high = "#F2CA4E")
