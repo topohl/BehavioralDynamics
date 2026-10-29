@@ -19,9 +19,9 @@
 PPL_VERSION <- "1.0"
 PPL_REGISTRY <- list(
   version = "1.0", file = "POSTHOC_PREDICTION_LADDER_REGISTRY_v1.0.md", repo_path = "docs/POSTHOC_PREDICTION_LADDER_REGISTRY_v1.0.md",
-  sha256 = "PHASE_B_REGISTRY_SHA256",
+  sha256 = "d1621461c74eeb2f50abdfd625107a7fb1949858b82babe10a644d4a1a79c20d",
   canonical_rel = file.path("canonical", "posthoc_prediction_ladder_registry", "v1.0"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "PHASE_B_FREEZE_COMMIT", frozen_at = "PHASE_B_FROZEN_AT")
+  freeze_commit = "8cfced38dbac606379b75428a53d182c4da6013e", frozen_at = "2026-10-29T18:30:49+0100")
 PPL_STAGE29 <- list(bundle_id = "ebb_v104_20261026_4b651ac",
                     manifest_sha256 = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42",
                     files = c(C2 = "C2_estimates.csv", E = "E_multiplicity.csv", A2 = "A2_prediction_animals.csv", A3 = "A3_permutation_draws.csv"))
