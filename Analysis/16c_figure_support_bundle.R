@@ -21,6 +21,10 @@
 #   E3  (v5) a verbatim copy of Stage 09's early-window coverage summary (same folder; pinned SHA-256; group-blind),
 #   E2-E2c (v4) verbatim copies of the post hoc run 29c (registry POSTHOC_MOVEMENT_COMBZ_FIT, fitted there once): the
 #       Figure 1d least-squares display line with its 95% band, its coefficients (no t, no P) and diagnostics;
+#   E4 / E4b (v7) verbatim copies of the post hoc run 29d (reporting statistics of the Stage 09 associations);
+#   E5-E8 (v9) verbatim copies of the post hoc run 29e (registry POSTHOC_PREDICTION_LADDER, computed there once): the Stage 09
+#       ladder with the within-sex permutation of the sex-adjusted models, the exploratory first-night domain rungs, their
+#       null draws, the early-feature correlations, per-animal values, the secondary display lines and the interactions per SD;
 #   T1 / T1b (v4) the postnatal age at each design step (shuffle start and stop, the five tests, sampling) by date
 #       arithmetic from the planning workbook E9_Experimental Timeline.xlsx (pinned SHA-256 = the Stage 33 pin) and the
 #       pinned ebb cage-change times, checked against every age the workbook records itself.
@@ -30,7 +34,7 @@
 # definition constants and composite-rule lines are evaluated in an empty environment (Functions/figure_support_bundle.R).
 #
 # Output (REAL): analysis_ready/canonical/figure_support_bundle/<bundle_id>/ with BUNDLE_REGISTRY.csv beside it;
-#   bundle_id = <FSB_BUNDLE_PREFIX>_<YYYYMMDD>_<commit7> (fsb_v8 on outcome version ov4; fsb_v1 to fsb_v7 stay FROZEN and untouched); written once (refused if it, its staging folder, its registry row or its gate
+#   bundle_id = <FSB_BUNDLE_PREFIX>_<YYYYMMDD>_<commit7> (fsb_v9 = fsb_v8 plus E5-E8; fsb_v1 to fsb_v8 stay FROZEN and untouched); written once (refused if it, its staging folder, its registry row or its gate
 #   log exists), files 0444; post-write gates before the registry row; complete gate log in logs/ beside the registry.
 # Modes (exactly one argument; with none the runner refuses before reading anything):
 #   --dry-run  writes <dry root>/<YYYYMMDD_HHMMSS>/<bundle_id>/ (status DRY_RUN_NOT_FOR_USE); never writes to S:.
@@ -111,7 +115,7 @@ gate("0-output", "every output path shorter than 250 characters (Windows R path 
 # ---------------------------------------------------------------- 1. Stage 29 bundle (FSB_STAGE29)
 V29 <- s30fb_verify_stage29_bundle(B29, file.path(B29_ROOT, "BUNDLE_REGISTRY.csv"), FSB_STAGE29); gate_rows(V29$gates)
 USED29 <- c("B1_animal_longitudinal.csv", "B2_descriptive_summaries.csv", "A4_combz_animals.csv", "A2b_combz_thresholds.csv", "I_analysis_config.json",
-            "A2_prediction_animals.csv", "V_runtime_gates.csv")
+            "A2_prediction_animals.csv", "V_runtime_gates.csv", "C2_estimates.csv", "E_multiplicity.csv")
 for (f in USED29) { r <- V29$check[file == f]; gate("1-stage29", paste0(FSB_STAGE29$bundle_id, " ", f, " listed in 00_manifest and verified"), nrow(r) == 1L && isTRUE(r$ok), f)
   inp(file.path(B29, f), "stage29_bundle_file", r$observed_sha256, r$observed_bytes) }
 inp(file.path(B29, "00_manifest.csv"), "stage29_bundle_manifest", V29$manifest_sha256)
@@ -158,6 +162,10 @@ P29D_DIR <- file.path(AR, "pipeline", FSB_POSTHOC29D$stage_dir, FSB_POSTHOC29D$r
 VP29D <- fsb_verify_posthoc_run(P29D_DIR, FSB_POSTHOC29D, FSB_POSTHOC29D_TABLES, "1f-posthoc29d"); gate_rows(VP29D$gates)
 for (f in VP29D$manifest$file) inp(file.path(P29D_DIR, f), paste0("posthoc29d_run_file ", f), VP29D$check[file == f, observed_sha256])
 inp(file.path(P29D_DIR, "audit", "output_manifest.csv"), "posthoc29d_run_output_manifest", VP29D$manifest_sha256)
+P29E_DIR <- file.path(AR, "pipeline", FSB_POSTHOC29E$stage_dir, FSB_POSTHOC29E$run_name)
+VP29E <- fsb_verify_posthoc_run(P29E_DIR, FSB_POSTHOC29E, FSB_POSTHOC29E_TABLES, "1g-posthoc29e"); gate_rows(VP29E$gates)
+for (f in VP29E$manifest$file) inp(file.path(P29E_DIR, f), paste0("posthoc29e_run_file ", f), VP29E$check[file == f, observed_sha256])
+inp(file.path(P29E_DIR, "audit", "output_manifest.csv"), "posthoc29e_run_output_manifest", VP29E$manifest_sha256)
 
 # ---------------------------------------------------------------- 1f. planning workbook (v4; the bytes Stage 33 pins)
 TIMELINE <- file.path(dirname(mmm_endpoint_source_root()), "Planning", FSB_TIMELINE$file)
@@ -198,6 +206,7 @@ A2B <- fread(file.path(B29, "A2b_combz_thresholds.csv"))
 CFG29 <- jsonlite::fromJSON(file.path(B29, "I_analysis_config.json"), simplifyVector = FALSE)
 A2 <- fread(file.path(B29, "A2_prediction_animals.csv"), colClasses = list(character = "AnimalNum"))
 V29T <- fread(file.path(B29, "V_runtime_gates.csv"), colClasses = "character")
+C2 <- fread(file.path(B29, "C2_estimates.csv")); EM <- fread(file.path(B29, "E_multiplicity.csv"))
 TL <- data.table::as.data.table(suppressMessages(readxl::read_excel(TIMELINE, sheet = FSB_TIMELINE$sheet, col_types = "text")))
 gate("4-read", "planning workbook re-hashed after the read = pinned (the bytes read are the pinned bytes)", identical(s30fb_sha(TIMELINE), FSB_TIMELINE$sha256))
 CZ <- fread(SRC[["combz_table"]], colClasses = list(character = c("AnimalNum", "upstream_id", "Batch")))
@@ -297,12 +306,15 @@ gate_rows(fsb_posthoc29c_gates(P29C, P29C_DIR, A2))
 P29D_LABEL <- paste("pipeline", FSB_POSTHOC29D$stage_dir, FSB_POSTHOC29D$run_name, sep = "/")
 P29D <- lapply(FSB_POSTHOC29D_TABLES, function(rel) fsb_posthoc_copy(P29D_DIR, rel, VP29D$check[file == rel, observed_sha256], P29D_LABEL))
 gate_rows(fsb_posthoc29d_gates(P29D, P29D_DIR, E1))
+P29E_LABEL <- paste("pipeline", FSB_POSTHOC29E$stage_dir, FSB_POSTHOC29E$run_name, sep = "/")
+P29E <- lapply(FSB_POSTHOC29E_TABLES, function(rel) fsb_posthoc_copy(P29E_DIR, rel, VP29E$check[file == rel, observed_sha256], P29E_LABEL))
+gate_rows(fsb_posthoc29e_gates(P29E, P29E_DIR, A2, C2, EM))
 DA <- fsb_design_ages(TL, A4, V29T)
 gate_rows(fsb_design_age_gates(DA, TL))
 TABLES <- c(list(F1_con_cage_means = F1, F1b_con_reference_means = F1b, F2_combz_components = F2, F2b_combz_definition = F2b), PT,
             list(D1_domain_heatmap_cells = D1, M1_hmm_transition_difference = M1, M2_hmm_transition_flows = M2,
                  M3_hmm_dwell_distribution = M3, M4_hmm_resolution_sensitivity = M4, E1_movement_combz_spearman_by_sex = E1),
-            P29C, list(E3_early_window_coverage = E3), P29D, list(T1_design_ages = DA$T1, T1b_design_ages_by_animal = DA$T1b))
+            P29C, list(E3_early_window_coverage = E3), P29D, P29E, list(T1_design_ages = DA$T1, T1b_design_ages_by_animal = DA$T1b))
 gate("6-tables", "display text free of banned wording (labels, F2b text)", { fsb_check_display(F1, c("measure_label", "unit"), "F1")
   fsb_check_display(F1b, c("measure_label", "unit"), "F1b"); TRUE })
 
@@ -342,6 +354,9 @@ H <- fsb_provenance(list(
   posthoc29d_run_dir = normalizePath(P29D_DIR, winslash = "/", mustWork = FALSE), posthoc29d_run_commit = FSB_POSTHOC29D$run_commit,
   posthoc29d_output_manifest_sha256 = VP29D$manifest_sha256, posthoc29d_registry_sha256 = FSB_POSTHOC29D$registry_sha256,
   posthoc29d_tier = paste(FSB_POSTHOC29D$tier, "(decision basis USER_REQUEST, 2026-10-25); adds no test"),
+  posthoc29e_run_dir = normalizePath(P29E_DIR, winslash = "/", mustWork = FALSE), posthoc29e_run_commit = FSB_POSTHOC29E$run_commit,
+  posthoc29e_output_manifest_sha256 = VP29E$manifest_sha256, posthoc29e_registry_sha256 = FSB_POSTHOC29E$registry_sha256,
+  posthoc29e_tier = paste(FSB_POSTHOC29E$tier, "(decision basis USER_REQUEST, 2026-10-29: Extended Data 4 rework)"),
   timeline_workbook = paste0(normalizePath(TIMELINE, winslash = "/", mustWork = FALSE), " (sheet ", FSB_TIMELINE$sheet, ")"),
   timeline_workbook_sha256 = tl_sha, design_age_unit = FSB_DESIGN_UNIT,
   design_steps = paste(sprintf("%s: %s", FSB_DESIGN_EVENTS$event_id, FSB_DESIGN_EVENTS$definition), collapse = "; "),
@@ -363,7 +378,8 @@ W <- fsb_write_bundle(TABLES, OUT_ROOT, bundle_id, H, IN, GT, STATUS, FSB_STAGE2
                                    D1_domain_heatmap_cells = file.path(S14_DIR, FSB_STAGE14$files[["domain_heatmap"]]),
                                    E1_movement_combz_spearman_by_sex = S09, E3_early_window_coverage = S09_COV,
                                    stats::setNames(file.path(P29C_DIR, FSB_POSTHOC29C_TABLES), names(FSB_POSTHOC29C_TABLES)),
-                                   stats::setNames(file.path(P29D_DIR, FSB_POSTHOC29D_TABLES), names(FSB_POSTHOC29D_TABLES))))
+                                   stats::setNames(file.path(P29D_DIR, FSB_POSTHOC29D_TABLES), names(FSB_POSTHOC29D_TABLES)),
+                                   stats::setNames(file.path(P29E_DIR, FSB_POSTHOC29E_TABLES), names(FSB_POSTHOC29E_TABLES))))
 gate_rows(W$post_gates)
 message("Stage 16c ", MODE, " complete: bundle ", bundle_id, " ", STATUS, " at ", W$dir, " (manifest sha256 ", W$manifest_sha256, ")")
 message("  gate log ", W$log, " (", fsb_gate_count(W$gates), " gates passed; sha256 ", W$log_sha256, ")")

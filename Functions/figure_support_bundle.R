@@ -30,17 +30,20 @@
 #     sex were computed there); hash-pinned, line-level verbatim gate.
 #   * E2 / E2b / E2c (v4): verbatim copies of the post hoc run 29c (registry POSTHOC_MOVEMENT_COMBZ_FIT, FSB_POSTHOC29C; the
 #     least-squares display line and its band were fitted there, once); hash-gated on its audit/output_manifest.csv.
+#   * E5-E8 (v9): verbatim copies of the post hoc run 29e (registry POSTHOC_PREDICTION_LADDER, FSB_POSTHOC29E; the Stage 09
+#     ladder completed and extended for Extended Data 4: permutations, exploratory rungs, correlations, per-animal values,
+#     display lines and interactions per SD were computed there, once); hash-gated on its audit/output_manifest.csv.
 #   * T1 / T1b (v4): the postnatal age of every animal at each step of the experimental design, computed by date
 #     arithmetic (event date - date of birth) from the pinned planning workbook (the file Stage 33 pins) and the pinned ebb
 #     cage-change times; checked against the ages the workbook itself records. No model, no p or q value.
 # Requires: data.table, digest, tibble (the producer's component table is a tibble::tribble), readxl (v4: the workbook).
 # ================================================================
 
-FSB_SCHEMA_VERSION <- "6"   # v6 adds E4 / E4b (the post hoc run 29d: reporting statistics of the Stage 09 associations); v5 adds E3 (the Stage 09 early-window coverage summary)
-FSB_BUNDLE_PREFIX <- "fsb_v8"   # v1 (fsb_v1_20260930_f06552c), v2 (fsb_v2_20260930_a23d699), v3 (fsb_v3_20261007_a2acd57), v4 (fsb_v4_20261012_f4c2ba6), v5 (fsb_v5_20261019_8212df4), v6 (fsb_v6_20261022_26e7f43) and v7 (fsb_v7_20261025_daafa7a), all FROZEN, are never rewritten; v7 = v6 plus E4 / E4b
+FSB_SCHEMA_VERSION <- "7"   # v7 adds E5-E8 (the post hoc run 29e: the Stage 09 ladder completed and extended); v6 adds E4 / E4b (the post hoc run 29d: reporting statistics of the Stage 09 associations); v5 adds E3 (the Stage 09 early-window coverage summary)
+FSB_BUNDLE_PREFIX <- "fsb_v9"   # v1 (fsb_v1_20260930_f06552c), v2 (fsb_v2_20260930_a23d699), v3 (fsb_v3_20261007_a2acd57), v4 (fsb_v4_20261012_f4c2ba6), v5 (fsb_v5_20261019_8212df4), v6 (fsb_v6_20261022_26e7f43), v7 (fsb_v7_20261025_daafa7a) and v8 (fsb_v8_20261026_f78472f), all FROZEN, are never rewritten; v7 = v6 plus E4 / E4b
 # v5 = v4 on the corrected outcome (config v1.0.2, outcome version ov2); v6 = v5 on outcome version ov3 (config v1.0.3, narrowed organ
-# exclusions); v8 = v7 on outcome version ov4 (config v1.0.4, novel object scored with fixed objects), with the pins of the ov4 runs
-# (PHASE-B until they exist); the v7 values are in git history (daafa7a), the v5 values at 8212df4
+# exclusions); v8 = v7 on outcome version ov4 (config v1.0.4, novel object scored with fixed objects), with the pins of the ov4 runs;
+# v9 = v8 (every pin unchanged) plus E5-E8; the v7 values are in git history (daafa7a), the v5 values at 8212df4
 FSB_STATUS_REAL <- "FROZEN"
 FSB_STATUS_DRY <- "DRY_RUN_NOT_FOR_USE"
 FSB_TOL <- 1e-12
@@ -116,6 +119,24 @@ FSB_POSTHOC29D <- list(stage_dir = "29d_posthoc_reporting_statistics", run_name 
                        tier = "POST HOC descriptive reporting")
 FSB_POSTHOC29D_TABLES <- c(E4_stage09_test_statistics = "tables/test_statistics.csv", E4b_spearman_by_sex_ci = "tables/spearman_by_sex_ci.csv")
 FSB_POSTHOC29D_ROWS <- c(E4_stage09_test_statistics = 15L, E4b_spearman_by_sex_ci = 6L)
+# v9: the post hoc run 29e (Analysis/29e_posthoc_prediction_ladder.R, registry POSTHOC_PREDICTION_LADDER v1.0), REAL, run once
+# (a first attempt at a1f3964 stopped at an input gate before computing or writing); no fit status is recorded, so none is pinned
+FSB_POSTHOC29E <- list(stage_dir = "29e_posthoc_prediction_ladder", run_name = "v1.0_b7e1de8",
+                       run_commit = "b7e1de8eac5ec1e4bb3658aa96bfe1cbdb3b892e",
+                       output_manifest_sha256 = "ab91ba8adfe59fefe25da72a86426839ea4c6cc0c275cb72ab22d1e58fad0774", output_manifest_n = 12L,
+                       registry_version = "1.0", registry_sha256 = "d1621461c74eeb2f50abdfd625107a7fb1949858b82babe10a644d4a1a79c20d",
+                       tier = "POST HOC sensitivity (A), exploratory (B), descriptive display and reporting (C-E)")
+FSB_POSTHOC29E_TABLES <- c(E5_ladder_registered = "tables/ladder_registered.csv", E5b_ladder_beyond_movement = "tables/ladder_beyond_movement.csv",
+                           E5c_permutation_draws = "tables/permutation_draws.csv", E6_feature_correlations = "tables/feature_correlations.csv",
+                           E7_animal_features = "tables/animal_features.csv", E7b_secondary_fit_lines = "tables/secondary_fit_lines.csv",
+                           E7c_secondary_fit_coefficients = "tables/secondary_fit_coefficients.csv", E8_interaction_per_sd = "tables/interaction_per_sd.csv")
+FSB_POSTHOC29E_ROWS <- c(E5_ladder_registered = 5L, E5b_ladder_beyond_movement = 11L, E5c_permutation_draws = 15L * 1001L,
+                         E6_feature_correlations = 81L, E7_animal_features = 111L, E7b_secondary_fit_lines = 202L,
+                         E7c_secondary_fit_coefficients = 4L, E8_interaction_per_sd = 3L)
+FSB_POSTHOC29E_DISPLAY_COLS <- list(E5_ladder_registered = c("role", "permutation_scheme", "family", "not_tested_reason", "tier"),
+                                    E5b_ladder_beyond_movement = c("kind", "statistic", "permutation_scheme", "family", "tier"),
+                                    E5c_permutation_draws = c("permutation_scheme", "statistic"), E6_feature_correlations = c("tier", "window"),
+                                    E8_interaction_per_sd = c("term", "tier"))
 # v4: the planning workbook (Exp9 Planning folder beside the endpoint source root) as of 2026-10-12 11:58: the author's new
 # Animals column "SIS start" (saved 11:50), with the batch-6 year typo corrected at his request (20 cells 45023 = 2023-04-07
 # -> 45389 = 2024-04-07, the batch-6 CC1 date; cell values only, nothing else changed; the 11:50 file is kept as
@@ -173,7 +194,7 @@ FSB_TABLES <- c("F1_con_cage_means", "F1b_con_reference_means", "F2_combz_compon
                 "M3_hmm_dwell_distribution", "M4_hmm_resolution_sensitivity",
                 "E1_movement_combz_spearman_by_sex", "E2_movement_combz_fit_lines", "E2b_movement_combz_fit_coefficients",
                 "E2c_movement_combz_fit_diagnostics", "E3_early_window_coverage", "E4_stage09_test_statistics", "E4b_spearman_by_sex_ci",
-                "T1_design_ages", "T1b_design_ages_by_animal")
+                names(FSB_POSTHOC29E_TABLES), "T1_design_ages", "T1b_design_ages_by_animal")
 FSB_GATE_FILE <- "H3_gate_results.csv"
 FSB_GATE_COLS <- c("stage", "gate", "passed", "hard", "detail")
 FSB_REGISTRY_COLS <- c("bundle_id", "status", "manifest_sha256", "stage29_bundle_id", "combz_table_sha256", "mmm_git_commit", "created_at")
@@ -183,7 +204,8 @@ FSB_PROVENANCE_KEYS <- c("bundle_id", "status", "generated_at", "generator", "mm
                          "stage14_source_dir", "stage14_promotion_record", "stage14_tables", "hmm_dwell_source",
                          "stage09_table", "posthoc29c_run_dir", "posthoc29c_run_commit", "posthoc29c_output_manifest_sha256",
                          "posthoc29c_registry_sha256", "posthoc29d_run_dir", "posthoc29d_run_commit", "posthoc29d_output_manifest_sha256",
-                         "posthoc29d_registry_sha256", "timeline_workbook", "timeline_workbook_sha256", "design_age_unit",
+                         "posthoc29d_registry_sha256", "posthoc29e_run_dir", "posthoc29e_run_commit", "posthoc29e_output_manifest_sha256",
+                         "posthoc29e_registry_sha256", "timeline_workbook", "timeline_workbook_sha256", "design_age_unit",
                          "scientific_recomputation", "descriptive_computations", "pre_write_gates_passed", "gate_results")
 FSB_SCIENTIFIC_RECOMPUTATION <- paste(
   "none; descriptive cage means and the frozen CombZ standardisation reproduced exactly; no model.",
@@ -200,6 +222,8 @@ FSB_SCIENTIFIC_RECOMPUTATION <- paste(
   "were fitted there once; E3 is a verbatim copy of Stage 09's early-window coverage summary (slot counts, group-blind);",
   paste0("E4 / E4b are verbatim copies of the hash-gated post hoc run 29d (registry POSTHOC_REPORTING_STATISTICS v", FSB_POSTHOC29D$registry_version, "), where the t, df"),
   "and per-sex Spearman intervals were computed once;",
+  paste0("E5-E8 are verbatim copies of the hash-gated post hoc run 29e (registry POSTHOC_PREDICTION_LADDER v", FSB_POSTHOC29E$registry_version, "), where the"),
+  "ladder permutations, the exploratory domain rungs, the correlations, the display lines and the interactions per SD were computed once;",
   "T1 / T1b are ages by date arithmetic from the pinned planning workbook. Nothing is fitted here.")
 FSB_DESCRIPTIVE_COMPUTATIONS <- c(
   "F1 cage_mean: arithmetic mean of the measure over the CON animals of one cage epoch (Batch|System|CC) in the pinned ebb B1 (values as stored); n_animals = count of those animals",
@@ -218,6 +242,7 @@ FSB_DESCRIPTIVE_COMPUTATIONS <- c(
   "E2 / E2b / E2c: verbatim text copies of the post hoc run 29c tables fit_lines.csv / coefficients.csv / diagnostics.csv (every cell as stored); source_run, source_file and source_sha256 appended; nothing computed",
   "E4 / E4b: verbatim text copies of the post hoc run 29d tables test_statistics.csv / spearman_by_sex_ci.csv (every cell as stored); source_run, source_file and source_sha256 appended; gates only: row counts, registry identity, and the E4b rho and n per sex = the E1 Stage 09 values",
   "E3: verbatim text copy of the Stage 09 table early_window_contract_summary.csv (10min; every cell as stored); source_run, source_file and source_sha256 appended; gates only: one row, n_animals = the RFID animals, 72 expected slots per animal",
+  "E5-E8: verbatim text copies of the post hoc run 29e tables ladder_registered / ladder_beyond_movement / permutation_draws / feature_correlations / animal_features / secondary_fit_lines / secondary_fit_coefficients / interaction_per_sd (every cell as stored); source_run, source_file and source_sha256 appended; gates only: row counts, E5 LOAO and repeated-CV R2 = the pinned ebb C2 and the behaviour-only P = ebb PR2, E7 Group / CombZ / Movement_mean = ebb A2 per animal, E8 stored P and q = ebb PR3",
   "T1b: per animal and design step, date_start / date_end (the date the workbook or the pinned ebb cage-change time gives; shuffle stop = CC4 date + 1 day) and age_start / age_end = date - date of birth (workbook DoB), in days; gates: every age the workbook records itself (SocPref, OFT, NOR, EPM, sucrose window, Age at the end date) = the computed age; CC1 ages 22-29",
   "T1: per design step, n_animals and age_min / age_max = the minimum of age_start and the maximum of age_end over the 117 CombZ animals")
 # T1 event labels are the names of the behavioural tests in the experimental design (e.g. the social preference test), not
@@ -783,6 +808,42 @@ fsb_posthoc29d_gates <- function(P, run_dir, E1, expect = FSB_POSTHOC29D, tol = 
       if (nrow(m)) s30fb_num_chr(max(abs(m$r4 - m$r1))) else "no rows")
   add("E4 / E4b display text free of banned wording (item, term, interval)", { fsb_check_display(P$E4_stage09_test_statistics, c("item", "term"), "E4")
     fsb_check_display(ci, "interval", "E4b"); TRUE })
+  data.table::rbindlist(g)
+}
+
+# ---------------------------------------------------------------- E5-E8 (v9): the post hoc run 29e (copied verbatim)
+#' Gate rows on the eight copied 29e tables: row counts, every source cell carried verbatim, and consistency with the
+#' pinned Stage 29 bundle: E5 LOAO / repeated-CV R2 = C2 and the behaviour-only P = PR2; E7 Group, CombZ and Movement_mean =
+#' A2 for every animal; E8 stored P and q = PR3; display text free of banned wording. Never stops.
+fsb_posthoc29e_gates <- function(P, run_dir, a2, c2, em, tol = FSB_TOL) {
+  g <- list(); add <- function(name, passed, detail = "") g[[length(g) + 1L]] <<- s30fb_gate_row("6-E5", name, passed, detail)
+  add(sprintf("E5-E8 present with the declared row counts (%s)", paste(FSB_POSTHOC29E_ROWS, collapse = ", ")), setequal(names(P), names(FSB_POSTHOC29E_TABLES)) &&
+        all(vapply(names(FSB_POSTHOC29E_ROWS), function(k) !is.null(P[[k]]) && nrow(P[[k]]) == FSB_POSTHOC29E_ROWS[[k]], TRUE)),
+      paste(vapply(P, nrow, 1L), collapse = ","))
+  for (k in names(P)) {
+    src <- data.table::fread(file.path(run_dir, FSB_POSTHOC29E_TABLES[[k]]), colClasses = "character", na.strings = "", encoding = "UTF-8")
+    cp <- P[[k]][, setdiff(names(P[[k]]), FSB_POSTHOC_ADDED), with = FALSE]
+    add(paste0(k, ": every source cell carried verbatim (text) in source column order"), identical(names(cp), names(src)) && identical(as.list(cp), as.list(src)))
+  }
+  c2 <- data.table::as.data.table(c2); em <- data.table::as.data.table(em); num <- function(x) as.numeric(x)
+  r <- P$E5_ladder_registered
+  dv <- unlist(lapply(r$model_id, function(m) { s <- c2[source == "stage09" & model_id == paste0("stage09_", m)]; x <- r[model_id == m]
+    c(num(x$loao_r2) - s[estimand == "LOAO_R2", estimate], num(x$repeated_cv_mean_r2) - s[estimand == "repeated_CV_mean_R2", estimate],
+      num(x$cv_r2_q025) - s[estimand == "repeated_CV_mean_R2", ci_low], num(x$cv_r2_q975) - s[estimand == "repeated_CV_mean_R2", ci_high]) }))
+  add(sprintf("E5: LOAO R2, repeated-CV mean and quantiles of the five registered models = ebb C2 (within %g)", tol),
+      length(dv) == 20L && all(abs(dv) <= tol), if (length(dv)) s30fb_num_chr(max(abs(dv))) else "no rows")
+  pr2 <- em[family_id == "PR2"]; b <- r[model_id %in% sub("^permutation[|]", "", pr2$member)]
+  add(sprintf("E5: the behaviour-only permutation P and Holm P = ebb PR2 (within %g)", tol), nrow(b) == 2L &&
+        all(abs(num(b$permutation_p) - pr2$p_raw[match(paste0("permutation|", b$model_id), pr2$member)]) <= tol) &&
+        all(abs(num(b$p_adjusted) - pr2$p_adjusted[match(paste0("permutation|", b$model_id), pr2$member)]) <= tol), nrow(b))
+  a <- data.table::as.data.table(a2); an <- P$E7_animal_features; m <- match(canonical_animal_id(an$AnimalNum), as.character(a$AnimalNum))   # a2 ids canonical
+  add(sprintf("E7: Group, CombZ and Movement_mean = ebb A2 for all 111 animals (within %g)", tol), !anyNA(m) && nrow(an) == nrow(a) &&
+        identical(an$Group, as.character(a$Group[m])) && max(abs(num(an$CombZ) - a$observed_CombZ[m])) <= tol &&
+        max(abs(num(an$Movement_mean) - a$Movement_mean[m])) <= tol, sum(is.na(m)))
+  pr3 <- em[family_id == "PR3"]; x <- P$E8_interaction_per_sd; k <- match(paste0("feature_x_Sex|", x$feature), pr3$member)
+  add(sprintf("E8: stored P and q = ebb PR3 (within %g)", tol), nrow(x) == 3L && !anyNA(k) && all(abs(num(x$p_stored) - pr3$p_raw[k]) <= tol) &&
+        all(abs(num(x$q_bh_stored) - pr3$p_adjusted[k]) <= tol))
+  add("E5-E8 display text free of banned wording", { for (t in names(FSB_POSTHOC29E_DISPLAY_COLS)) fsb_check_display(P[[t]], FSB_POSTHOC29E_DISPLAY_COLS[[t]], t); TRUE })
   data.table::rbindlist(g)
 }
 
