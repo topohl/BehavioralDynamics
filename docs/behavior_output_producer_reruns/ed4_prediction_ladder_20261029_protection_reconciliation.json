@@ -1,0 +1,20 @@
+{
+  "vpo_run": "vpo_t1_20261029_1948_441a880",
+  "baseline": "vpo_t1_20261026_2218_2bd10f5",
+  "baseline_diff_rows": 104,
+  "failed_paths": 104,
+  "out_of_scope": 0,
+  "by_scope": {
+    "29e registry v1.0 read-only copy (ED4 rework round, 2026-10-29)": 2,
+    "29e run v1.0_b7e1de8 (ED4 rework round, 2026-10-29)": 13,
+    "Exp9_manuscript 8f2276e (Extended Data 9 round, 2026-10-29, another session): primary-input import record": 1,
+    "Exp9_manuscript cd55992 (Figure 2 a-l round, 2026-10-28, another session): proteomic statistics re-import (control_term_statistics.csv removed; the others rewritten)": 6,
+    "Exp9_manuscript ED4 / Figure 1 round (receipt, promotion registry, generation row) (ED4 rework round, 2026-10-29)": 3,
+    "Exp9_manuscript fsb_v9 import (ED4 rework round, 2026-10-29)": 33,
+    "Exp9_manuscript fsb_v9 import (manifest) (ED4 rework round, 2026-10-29)": 1,
+    "Exp9_manuscript, uncommitted WGCNA theme-composition candidate of another session (not this round; left untouched)": 10,
+    "fsb_v9 bundle, its gate log and registry row (ED4 rework round, 2026-10-29)": 35
+  },
+  "frozen_pins": "135 pins, expected 131 before this round: +4 inputs pinned only by stage29e_v10 (its registry copy and sha file, ebb A3_permutation_draws.csv, the Stage 14 animal scores); expectation now 135",
+  "note": "All 12 content checks PASS. The 17 paths outside this round are other sessions' Exp9_manuscript changes since 2026-10-26 22:18 (Figure 2 and Extended Data 9 rounds, and an uncommitted WGCNA candidate), recorded here because no check ran in between; the next round starts from the closing run."
+}
