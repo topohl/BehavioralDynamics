@@ -1,0 +1,5 @@
+# Figure support bundle v10: v9 plus the post hoc cage-change series (S1-S6)
+
+Bundle `fsb_v10_20261030_b74873b` was exported at `b74873b` (full hash in `BUNDLE_REGISTRY.csv`). Its manifest SHA-256 is `3bc9db48a2a75e79d3cbc1aa7d7a939c80240e74edd53c817fef63db30685007`. The real export passed 242/242 gates. Every pin is the one of v9; the 29 data tables of v9 are byte-identical to it.
+
+New: S1 / S1b / S1c / S2 / S2b / S3 / S4 / S5 / S6, verbatim copies of the post hoc run 29f `v1.0_ff01791` (docs/POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.0.md, user request of 2026-10-30 for a home-cage Extended Data page): first-night movement after each cage change against the later outcome, SIS and CON, with stratified bootstrap intervals and three paired contrasts; rank stability across cage changes; the per-animal and group series, the group actogram, one cage per sex minute by minute, the registered Stage 29 tests quoted verbatim, and the cohort table. Gated against the pinned ebb: S2 = A4 and A2, S5 = E_multiplicity, S6 = A4.
