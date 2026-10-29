@@ -6,7 +6,7 @@
 #   1. static: no model / test / adjustment call in the helper or the runner; the runner parses its mode before any read,
 #      sources no Analysis/ file other than _pipeline_setup.R and never sources or evaluates the CombZ producer file; the
 #      helper parses (never sources) it; this test sources only Analysis/_pipeline_setup.R;
-#   2. run mode and bundle id fsb_v9_<YYYYMMDD>_<commit7>;
+#   2. run mode and bundle id fsb_v10_<YYYYMMDD>_<commit7>;
 #   3. frozen CombZ definition parser: constants and composite rule read without executing the file; refusal of a missing,
 #      duplicated or non-literal constant and of a missing / non-consecutive rule; the real producer source yields the
 #      six components and three inversions;
@@ -74,7 +74,7 @@ check(grepl("Both", errmsg(fsb_parse_mode(c("--dry-run", "--real")))), "both mod
 check(identical(fsb_parse_mode("--dry-run"), "DRY") && identical(fsb_parse_mode("--real"), "REAL"), "modes parse")
 cm <- "0123456789abcdef0123456789abcdef01234567"
 bid <- fsb_bundle_id(as.Date("2026-09-30"), cm)
-check(identical(bid, "fsb_v9_20260930_0123456") && grepl("^fsb_v[0-9]+_[0-9]{8}_[0-9a-f]{7}$", bid), "bundle id fsb_v9_<YYYYMMDD>_<commit7>")
+check(identical(bid, "fsb_v10_20260930_0123456") && grepl("^fsb_v[0-9]+_[0-9]{8}_[0-9a-f]{7}$", bid), "bundle id fsb_v10_<YYYYMMDD>_<commit7>")
 check(grepl("full git commit", errmsg(fsb_bundle_id(Sys.Date(), "abc1234"))), "a short commit is refused")
 ok("run mode and bundle id")
 
@@ -442,14 +442,47 @@ P29Ebad <- copy(P29Es); P29Ebad$E5_ladder_registered <- copy(P29Es$E5_ladder_reg
 check(sum(!fsb_posthoc29e_gates(P29Ebad, P29E, A2e, C2e, EMe)$passed) == 2L, "E5: a LOAO R2 that differs from C2 fails the verbatim and the C2 gate")
 A2bad <- copy(A2e)[1, Group := "SUS"]
 check(!all(fsb_posthoc29e_gates(P29Es, P29E, A2bad, C2e, EMe)$passed), "E7: a group label that differs from A2 fails")
+# S1-S6 (v10): a synthetic post hoc run 29f with the declared row counts, copied verbatim and gated against A4 / A2 / E
+P29F <- file.path(TMP, "p29f"); dir.create(file.path(P29F, "tables"), recursive = TRUE)
+A4f <- data.table(AnimalNum = c(A2e$AnimalNum, sprintf("%d", 1112:1117)), Sex = rep(c("Female", "Male"), length.out = 117),
+                  Batch = rep(c("B1", "B2", "B3"), length.out = 117), Group = c(A2e$Group, rep("RES", 6)),
+                  CombZ = c(A2e$observed_CombZ, round(rnorm(6), 6)), rfid_tracked = c(rep(TRUE, 111), rep(FALSE, 6)))
+A4f[, Batch := c("B1", "B2", "B3")[(seq_len(.N) - 1L) %% 3L + 1L]]
+s1 <- data.table(quantity_id = paste0("q", 1:32), kind = "rho", level = "all", estimate = 0.1, tier = "t", measure = "mean movement")
+s1b <- data.table(contrast = paste0("k", 1:6), definition = "d", multiplicity = "none (descriptive)", tier = "t", estimate = 0)
+s1c <- data.table(condition = rep(c("SIS", "CON"), each = 6), estimate = 0.5, tier = "t")
+cc4 <- c("CC1", "CC2", "CC3", "CC4")
+s2 <- rbindlist(lapply(cc4, function(k) data.table(AnimalNum = A2e$AnimalNum, Sex = A4f$Sex[1:111], Batch = A4f$Batch[1:111], Group = A2e$Group,
+                                                    CageChange = k, movement = if (k == "CC1") A2e$Movement_mean else 1, CombZ = A2e$observed_CombZ)))
+s2b <- data.table(Sex = rep(c("Female", "Male"), each = 12), Group = rep(rep(c("CON", "RES", "SUS"), each = 4), 2), CageChange = rep(cc4, 6), mean = 4)
+s3 <- data.table(Sex = "Female", Group = "CON", CageChange = "CC1", hour = 1:1728, mean = 20)
+s4 <- data.table(AnimalNum = rep(sprintf("a%d", 1:8), each = 720), minute = rep(0:719, 8), Movement = 1)
+mem <- c(paste0(c("Q1", "Q2b"), "|", rep(c("crossing_rate", "shared_zone_use", "occupancy_dispersion", "fragmentation"), each = 2)),
+         paste0("TR_by_sex|", rep(c("crossing_rate", "shared_zone_use", "occupancy_dispersion", "fragmentation"), each = 2), "|", c("Female", "Male")))
+EMf <- data.table(family_id = "f", member = mem, p_raw = round(runif(16), 6), p_adjusted = round(runif(16), 6))
+s5 <- data.table(source_table = rep(c("P_primary_results.csv", "C3_joint_tests.csv"), each = 8), member = mem, p_raw = EMf$p_raw,
+                 p_holm = c(EMf$p_adjusted[1:8], rep("", 8)))
+s6 <- A4f[, .(n_animals = .N, n_rfid_tracked = sum(rfid_tracked)), by = .(Batch, Sex, Group)][order(Batch, Sex, Group)]
+T29F <- list(S1_association_by_cage_change = s1, S1b_association_contrasts = s1b, S1c_rank_stability = s1c, S2_animal_series = s2,
+             S2b_group_series = s2b, S3_actogram = s3, S4_cage_raster = s4, S5_registered_tests = s5, S6_cohort_table = s6)
+ROWS_SAVE <- FSB_POSTHOC29F_ROWS; FSB_POSTHOC29F_ROWS[["S6_cohort_table"]] <- nrow(s6)
+for (k in names(T29F)) s30fb_write_csv(T29F[[k]], file.path(P29F, FSB_POSTHOC29F_TABLES[[k]]))
+P29Fs <- lapply(FSB_POSTHOC29F_TABLES, function(rel) fsb_posthoc_copy(P29F, rel, s30fb_sha(file.path(P29F, rel)), "pipeline/29f/v1.0_x"))
+g6 <- fsb_posthoc29f_gates(P29Fs, P29F, A4f, A2e, EMf)
+check(all(g6$passed), "S1-S6: verbatim copies, series = A4 / A2, quoted P = E_multiplicity, cohort counts = A4")
+P29Fbad <- copy(P29Fs); P29Fbad$S5_registered_tests <- copy(P29Fs$S5_registered_tests)[1, p_raw := "0.5"]
+check(sum(!fsb_posthoc29f_gates(P29Fbad, P29F, A4f, A2e, EMf)$passed) == 2L, "S5: a quoted P that differs from E fails the verbatim and the E gate")
+A4bad <- copy(A4f)[1, Group := "SUS"]
+check(!all(fsb_posthoc29f_gates(P29Fs, P29F, A4bad, A2e, EMf)$passed), "S2 / S6: a group label that differs from A4 fails")
 tabs <- c(list(F1_con_cage_means = F1, F1b_con_reference_means = F1b, F2_combz_components = F2, F2b_combz_definition = F2b), PTS,
           list(D1_domain_heatmap_cells = D1s, M1_hmm_transition_difference = M1s, M2_hmm_transition_flows = M2s,
                M3_hmm_dwell_distribution = M3s, M4_hmm_resolution_sensitivity = M4s, E1_movement_combz_spearman_by_sex = E1s),
-          P29s, list(E3_early_window_coverage = E3s), P29Ds, P29Es, list(T1_design_ages = Ds$T1, T1b_design_ages_by_animal = Ds$T1b))
+          P29s, list(E3_early_window_coverage = E3s), P29Ds, P29Es, P29Fs, list(T1_design_ages = Ds$T1, T1b_design_ages_by_animal = Ds$T1b))
 VB <- c(setNames(file.path(PHR, FSB_POSTHOC_TABLES), names(FSB_POSTHOC_TABLES)), D1_domain_heatmap_cells = file.path(S14, "stats_tables", "domain.csv"),
         E1_movement_combz_spearman_by_sex = S09F, E3_early_window_coverage = COVF,
         setNames(file.path(P29, FSB_POSTHOC29C_TABLES), names(FSB_POSTHOC29C_TABLES)), setNames(file.path(P29D, FSB_POSTHOC29D_TABLES), names(FSB_POSTHOC29D_TABLES)),
-        setNames(file.path(P29E, FSB_POSTHOC29E_TABLES), names(FSB_POSTHOC29E_TABLES)))
+        setNames(file.path(P29E, FSB_POSTHOC29E_TABLES), names(FSB_POSTHOC29E_TABLES)),
+        setNames(file.path(P29F, FSB_POSTHOC29F_TABLES), names(FSB_POSTHOC29F_TABLES)))
 
 GTS <- rbind(s30fb_gate_row("0-code", "synthetic pre-write gate", TRUE, "c"), s30fb_gate_row("0-code", "soft gate", FALSE, "not met", hard = FALSE))
 pf <- setNames(as.list(paste0("v_", FSB_PROVENANCE_KEYS)), FSB_PROVENANCE_KEYS)
@@ -471,7 +504,7 @@ check(nrow(reg) == 1L && identical(names(reg), FSB_REGISTRY_COLS) && identical(r
 f2back <- fread(file.path(w$dir, "F2_combz_components.csv"))
 check(nrow(f2back) == nrow(F2) && isTRUE(all(f2back$signed_z == F2$signed_z, na.rm = TRUE)) && identical(is.na(f2back$signed_z), is.na(F2$signed_z)), "F2 written at full precision")
 lg <- fread(w$log, colClasses = "character")
-check(nrow(lg) == 2L + 24L && identical(lg$stage[3:26], c(rep("7-write", 23), "8-register")) && all(lg$passed[3:26] == "TRUE") && sum(grepl("the source line", lg$gate)) == 19L,
+check(nrow(lg) == 2L + 33L && identical(lg$stage[3:35], c(rep("7-write", 32), "8-register")) && all(lg$passed[3:35] == "TRUE") && sum(grepl("the source line", lg$gate)) == 28L,
       "gate log = pre-write + post-write (incl. 19 line-level verbatim gates: P1-P1c, D1, E1, E2-E2c, E3, E4-E4b, E5-E8) + registration")
 p1w <- readLines(file.path(w$dir, "P1_posthoc_con_contrasts.csv"), encoding = "UTF-8"); p1s <- readLines(VB[["P1_posthoc_con_contrasts"]], encoding = "UTF-8")
 check(length(p1w) == 25L && all(startsWith(p1w, paste0(p1s, ","))) && grepl(paste("SUS", mn, "RES"), p1w[7], fixed = TRUE), "written P1 lines = the source lines + provenance cells (UTF-8 labels kept)")
