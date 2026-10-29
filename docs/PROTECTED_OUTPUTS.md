@@ -5,7 +5,7 @@
 
 - **live_output**, under `<project root>/analysis_ready/`:
   - `analyses/` folders: `spatial_occupancy`, `cc4_grid_exposure`, `hmm_states`, `posthoc_cohort_followups`
-  - `pipeline/` folders: `29_canonical_behavior_releases`, `29b_posthoc_con_contrasts`, `29c_posthoc_movement_combz_fit`, `29d_posthoc_reporting_statistics`, `30_exploratory_screen`, `32_behavior_exposure_adaptation`, `09_early_prediction`, `28_rfid_behavioral_domains`
+  - `pipeline/` folders: `29_canonical_behavior_releases`, `29b_posthoc_con_contrasts`, `29c_posthoc_movement_combz_fit`, `29d_posthoc_reporting_statistics`, `29e_posthoc_prediction_ladder`, `30_exploratory_screen`, `32_behavior_exposure_adaptation`, `09_early_prediction`, `28_rfid_behavioral_domains`
   - `canonical`, `quality_control/{raw_acquisition,tracking_integrity}`, `history/tracking_integrity/10sec`, `foundations`
 - **publication_copy**: `publication_ready/{tables,figures/single_panels}/spatial_occupancy`
 - **input_raw_logs**: the raw antenna logs (`mmm_raw_antenna_root()`)
