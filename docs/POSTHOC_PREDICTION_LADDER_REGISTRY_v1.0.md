@@ -1,6 +1,6 @@
 # Post hoc registry v1.0: the Stage 09 prediction ladder completed and extended, on outcome version ov4
 
-**Status.** DRAFT. It is frozen before any computation on project data: committed alone in MMMSociability, hashed, and copied read-only to S: at analysis_ready/canonical/posthoc_prediction_ladder_registry/v1.0/. The runner refuses to compute unless the frozen sha256 matches.
+**Status.** FROZEN 2026-10-29T18:30:49+0100, before any computation on project data: committed alone in MMMSociability, hashed, and copied read-only to S: at analysis_ready/canonical/posthoc_prediction_ladder_registry/v1.0/. The runner refuses to compute unless the frozen sha256 matches.
 
 **Why.** User request of 2026-10-29 (Extended Data 4 rework). (1) The registered five-model ladder of Stage 09 carries a permutation P for the two behaviour-only models only; the two sex-adjusted models are to get one too ("not run" is to be run). (2) The behavioural domains of Figure 1c are to be added to the ladder: each first-night domain alone and added to mean movement, and all together. (3) The figure needs per-animal values of the two secondary features, the correlations among the early features, and the feature x sex interactions on a common scale. Tiers: item A is POST HOC sensitivity (the registered model set, permutation added; Stage 09's family PR2 is not changed); item B is POST HOC exploratory (models chosen after the domain characterisation of Figure 1c was seen); items C-E are POST HOC descriptive display or reporting (no new test).
 
