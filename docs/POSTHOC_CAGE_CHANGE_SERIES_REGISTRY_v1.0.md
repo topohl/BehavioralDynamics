@@ -1,6 +1,6 @@
 # Post hoc registry v1.0: early movement after each cage change, and the home-cage series, on outcome version ov4
 
-**Status.** DRAFT. It is frozen when committed alone in MMMSociability, hashed, and copied read-only to S: at
+**Status.** FROZEN 2026-10-30T00:15:38+0100, before any computation on project data: committed alone in MMMSociability, hashed, and copied read-only to S: at
 analysis_ready/canonical/posthoc_cage_change_series_registry/v1.0/. The runner refuses to compute unless the frozen sha256 matches.
 
 **Why.** User request of 2026-10-30, after the figure review of 2026-10-29 (`Paper/E9SIS/notes/figure_review_2026-10-29.md`, proposals A and D).
