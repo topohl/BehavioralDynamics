@@ -141,6 +141,7 @@ if (!in_work_tree || shallow) {
   set29b <- c("Analysis/29b_posthoc_con_contrasts.R", "Functions/posthoc_con_contrasts.R", "Functions/rfid_canonical_inference.R", "Functions/stage30_figure_bundle.R")
   set29c <- c("Analysis/29c_posthoc_movement_combz_fit.R", "Functions/posthoc_movement_combz_fit.R", "Functions/posthoc_con_contrasts.R", "Functions/stage30_figure_bundle.R")
   set29d <- c("Analysis/29d_posthoc_reporting_statistics.R", "Functions/posthoc_reporting_statistics.R", "Functions/posthoc_con_contrasts.R", "Functions/stage30_figure_bundle.R")
+  set29e <- c("Analysis/29e_posthoc_prediction_ladder.R", "Functions/posthoc_prediction_ladder.R", "Functions/posthoc_con_contrasts.R", "Functions/stage30_figure_bundle.R")
   set32 <- c("Analysis/32_behavior_exposure_adaptation.R", sprintf("Functions/stage32_%s.R", c("windows", "inference", "prediction", "reporting", "run")),
              "Functions/stage30_movement.R", "Functions/stage30_figure_bundle.R", "Functions/behavior_analysis_config.R", rfid3)
   # superseded runs: their code must stay recoverable at their run commits
@@ -203,6 +204,7 @@ if (!in_work_tree || shallow) {
     list(what = "Stage 29b (run v1.3_68a2879)", commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5", files = set29b, functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 29c (run v1.3_68a2879)", commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5", files = set29c, functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 29d (run v1.1_68a2879)", commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5", files = set29d, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29e (run v1.0_b7e1de8)", commit = "b7e1de8eac5ec1e4bb3658aa96bfe1cbdb3b892e", files = set29e, functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 32 (run v1.4_e951980)", commit = "e9519804776c7c14a448389a75ba7e9c88d8769e", files = set32))
   # top-level function definitions of a file (name -> deparsed body), to compare a file whose constants changed after a run
   fun_defs <- function(lines) {

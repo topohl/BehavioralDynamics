@@ -44,6 +44,7 @@ MMM_FROZEN_PIN_LISTS <- c(
   stage29b_v13 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.3_68a2879/audit/input_hashes.csv",
   stage29c_v13 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.3_68a2879/audit/input_hashes.csv",
   stage29d_v11 = "analysis_ready/pipeline/29d_posthoc_reporting_statistics/v1.1_68a2879/audit/input_hashes.csv",
+  stage29e_v10 = "analysis_ready/pipeline/29e_posthoc_prediction_ladder/v1.0_b7e1de8/audit/input_hashes.csv",
   stage30_v13 = "analysis_ready/pipeline/30_exploratory_screen/v1.3_0baf369/audit/input_hashes.csv",
   stage32_v14 = "analysis_ready/pipeline/32_behavior_exposure_adaptation/v1.4_e951980/audit/input_hashes.csv")
 # Same format (input = absolute path on the recorded root, sha256), read from the repository: always present, so the
