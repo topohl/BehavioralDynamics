@@ -34,8 +34,9 @@
 # Inputs (read-only; <Exp> = the experiment folder that holds Analysis/Behavior/RFID):
 #   <Exp>/Planning/E9_Experimental Timeline.xlsx  Group_Composition (B1 letter key); Animals: only ID, Cage, Batch,
 #                                                 Mark date, End date, Method, Notes (located by header, read singly)
-#   <Exp>/Planning/GroupCompBatch2.xlsx, GroupCompBatch3.xlsx (Sheet1), GroupComposition.xlsx (Batch 4, Batch5,
-#     Batch 6): letter key, letter blocks, planned system lists; GroupComposition.xls (same sheets): comparison only
+#   <Exp>/Planning/E9_Group_Composition.xlsx sheets B2-B6 (until 2026-10-31 GroupCompBatch2/3.xlsx Sheet1 and
+#     GroupComposition.xlsx Batch 4/Batch5/Batch 6, same cells): letter key, letter blocks, planned system lists;
+#     sheets B4_2025_edit-B6_2025_edit (the former GroupComposition.xls, a later edit): comparison only
 #   <Exp>/Planning/E9_Behavior_Templates.xls      Kill_List, columns A:C only (Run, ID, Cage)
 #   <Exp>/Raw Data/Behavior/RFID/sis_phenosys/Batch1_SIS_5cage.xlsx  Parameter (Individual label and rfid rows)
 #   <Exp>/Analysis/SIS_Analysis/E9_Behavior_Data_before_restructure.xlsx  sucrosePreference, columns A and C:D only
@@ -80,13 +81,12 @@ CEP_ROUND_ORDER <- list(B1 = c("R1", "R2", "R3", "R4"), B2 = c("R1", "R2", "R3",
                         B4 = c("R1", "R4", "R2", "R3"), B5 = c("R1", "R4", "R2", "R3"), B6 = c("R1", "R2", "R3", "R4"))
 
 # Planning sheets (relative to <Exp>/Planning). use = plan: letter key, letter blocks, planned system lists;
-# use = comparison: planned system lists only, compared with the plan (GroupComposition.xls, a later edit).
+# use = comparison: planned system lists only, compared with the plan (the *_2025_edit sheets, a later edit).
 # plan_code / list_code: the presence_source code of the batch's plan and of a planned system list from the sheet.
 CEP_PLAN_SHEETS <- data.frame(
   Batch = c("B1", "B2", "B3", "B4", "B5", "B6", "B4", "B5", "B6"),
-  file = c("E9_Experimental Timeline.xlsx", "GroupCompBatch2.xlsx", "GroupCompBatch3.xlsx", rep("GroupComposition.xlsx", 3),
-           rep("GroupComposition.xls", 3)),
-  sheet = c("Group_Composition", "Sheet1", "Sheet1", "Batch 4", "Batch5", "Batch 6", "Batch 4", "Batch5", "Batch 6"),
+  file = c("E9_Experimental Timeline.xlsx", rep("E9_Group_Composition.xlsx", 8)),
+  sheet = c("Group_Composition", "B2", "B3", "B4", "B5", "B6", "B4_2025_edit", "B5_2025_edit", "B6_2025_edit"),
   use = c(rep("plan", 6), rep("comparison", 3)),
   plan_code = c("PLAN", "PLAN", "PLAN", "RGSYS", "RGSYS", "RGSYS", NA, NA, NA),
   list_code = c(NA, "SYSLIST", "SYSLIST", NA, NA, NA, NA, NA, NA), stringsAsFactors = FALSE)
@@ -94,10 +94,10 @@ CEP_B1_CONFIG_SOURCE <- "sis_phenosys/Batch1_SIS_5cage.xlsx"
 CEP_B1_CONFIG_CODE <- "CFG1"
 
 CEP_SOURCE_CODES <- c(
-  PLAN = "letter plan R1-R4 with the letter-to-animal key (E9_Experimental Timeline.xlsx::Group_Composition for B1, GroupCompBatch2/3.xlsx for B2/B3)",
-  RGSYS = "GroupComposition.xlsx regrouping lists RG1-RG4 with planned systems (B4-B6)",
+  PLAN = "letter plan R1-R4 with the letter-to-animal key (E9_Experimental Timeline.xlsx::Group_Composition for B1, E9_Group_Composition.xlsx::B2/B3 for B2/B3)",
+  RGSYS = "E9_Group_Composition.xlsx::B4-B6 regrouping lists RG1-RG4 with planned systems (B4-B6)",
   CFG1 = "PhenoSys configuration Batch1_SIS_5cage.xlsx::Parameter, Individual list with systems incl. untagged animals (B1 CC1)",
-  SYSLIST = "planned system list (<animal>_sys.<k>) of GroupCompBatch2/3.xlsx for this CC",
+  SYSLIST = "planned system list (<animal>_sys.<k>) of E9_Group_Composition.xlsx::B2/B3 for this CC",
   ANIM = "E9_Experimental Timeline.xlsx::Animals end dates (an animal of the batch left during the recordings)",
   SUC = "post-CC4 home cage: sucrosePreference sheet of E9_Behavior_Data_before_restructure.xlsx (ID, Cage, Batch)",
   KILL = "end-of-experiment cage: E9_Behavior_Templates.xls::Kill_List (Run, ID, Cage)")
@@ -522,7 +522,7 @@ cep_build <- function(inp, scan) {
   ck("group placement by source", paste(gp[, .N, by = grp_board_source][, paste(grp_board_source, N)], collapse = "; "))
   ck("groups whose planned system (xlsx / configuration) differs from the board of their tracked animals",
      nrow(gp[!is.na(plan_sys_grp) & !is.na(det_board_grp) & plan_sys_grp != det_board_grp]))
-  ck("groups whose GroupComposition.xls system differs from the board of their tracked animals",
+  ck("groups whose 2025-edit sheet system (former GroupComposition.xls) differs from the board of their tracked animals",
      nrow(gp[!is.na(xls_sys_grp) & !is.na(det_board_grp) & xls_sys_grp != det_board_grp]))
   ck("CC4 groups whose sucrose-sheet cage differs from the board of their tracked animals",
      nrow(gp[!is.na(suc_cage_grp) & !is.na(det_board_grp) & suc_cage_grp != det_board_grp]))
@@ -604,7 +604,7 @@ cep_build <- function(inp, scan) {
   ce[, CageEpisodeID := paste(Batch, System, CC, sep = "|")]
 
   # sources and classification: the batch's plan, the planned system list used for the CC (configuration or a
-  # GroupCompBatch list; GroupComposition.xlsx lists are part of RGSYS), Animals end dates that change the batch's
+  # B2/B3 sheet list; the B4-B6 sheet lists are part of RGSYS), Animals end dates that change the batch's
   # composition during the recordings, the post-CC4 records of the batch
   sh <- data.table::as.data.table(CEP_PLAN_SHEETS)
   plan_code <- sh[use == "plan", .(Batch, plan_code)]

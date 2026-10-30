@@ -484,12 +484,12 @@ s33_design <- function(paths, canon) {
   gate("GC-6g", "Timeline Animals matches 117/117 once each", c(data.table::uniqueN(tl$AnimalNum) == 117L, !anyDuplicated(tl$AnimalNum)))
   xl_date <- function(x) as.Date(suppressWarnings(as.numeric(x)), origin = "1899-12-30")
   tl <- tl[, .(AnimalNum, src_tl = Cage, line = Line, dob = xl_date(DoB), mark_date = xl_date(`Mark date`), rack = Rack, method = Method)]
-  b2 <- s33_parse_groupcomp_b2(s33_read_sheet_matrix(paths$groupcomp_b2, "Sheet1", "A1:Z80"), canon)
+  b2 <- s33_parse_groupcomp_b2(s33_read_sheet_matrix(paths$groupcomp_b2, "B2", "A1:Z80"), canon)
   gate("GC-6h", "GroupCompBatch2: 20/20 B2 animals, Stress = condition",
        c(nrow(b2) == 20L, setequal(b2$AnimalNum, cz[Batch == "B2", AnimalNum]),
          b2$stress == cz$condition[match(b2$AnimalNum, cz$AnimalNum)]))
-  gc3 <- s33_parse_groupcomp_cols78(s33_read_sheet_matrix(paths$groupcomp_b3, "Sheet1", "A1:L60"), canon)
-  gc456 <- data.table::rbindlist(lapply(c("Batch 4", "Batch5", "Batch 6"), function(sh)
+  gc3 <- s33_parse_groupcomp_cols78(s33_read_sheet_matrix(paths$groupcomp_b3, "B3", "A1:L60"), canon)
+  gc456 <- data.table::rbindlist(lapply(c("B4", "B5", "B6"), function(sh)
     s33_parse_groupcomp_cols78(s33_read_sheet_matrix(paths$groupcomp_b456, sh, "A1:L60"), canon)))
   gcp <- rbind(gc3, gc456)
   gcp[, Batch := cz$Batch[match(AnimalNum, cz$AnimalNum)]]
