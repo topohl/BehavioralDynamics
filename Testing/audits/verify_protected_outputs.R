@@ -74,7 +74,7 @@ VPO_CHECKS <- c(
 # Row statuses that pass; every other status fails its check.
 VPO_OK <- c("ok", "partial_run", "baseline_only", "recorded", "prefix_ok", "expected_addition", "expected_removal", "identical_bytes",
             "first_run")
-VPO_EXPECTED_FROZEN_PINS <- 135L   # 2026-10-29: +4 inputs of 29e v1.0_b7e1de8 (registry copy and sha file, ebb A3, Stage 14 animal scores); 2026-10-26: 131, the ov4 pin lists (Stage 29 v104, 29b/29c v1.3, 29d v1.1, 30 v1.3, 32 v1.4); 2026-10-25: 129 (+6 inputs of 29d v1.0_6c87c58)
+VPO_EXPECTED_FROZEN_PINS <- 142L   # 2026-10-30: +7 inputs of 29f v1.0_ff01791 (registry copy and sha file, ebb A4, B1, P and E0, the 1-min behaviour metrics); 2026-10-29: 135, +4 inputs of 29e v1.0_b7e1de8 (registry copy and sha file, ebb A3, Stage 14 animal scores); 2026-10-26: 131, the ov4 pin lists (Stage 29 v104, 29b/29c v1.3, 29d v1.1, 30 v1.3, 32 v1.4); 2026-10-25: 129 (+6 inputs of 29d v1.0_6c87c58)
 VPO_STAGE29_V101 <- "analysis_ready/pipeline/29_canonical_behavior_releases/v101_dv2_b2ce507"
 # Present in a Stage 29 release folder without being in its output manifest: the audit files, and the archive note and
 # receipt added when v1.0.0 was superseded (2026-09-29). They are covered by the baseline snapshot.

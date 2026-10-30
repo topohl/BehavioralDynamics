@@ -1,0 +1,18 @@
+{
+  "vpo_run": "vpo_t1_20261030_1029_984b0ec",
+  "baseline": "vpo_t1_20261029_1951_42468df",
+  "baseline_diff_rows": 109,
+  "out_of_scope": 0,
+  "by_scope": {
+    "29f registry v1.0 read-only copy": 2,
+    "29f run v1.0_ff01791": 14,
+    "Exp9_manuscript fsb_v10 import (7463a66)": 43,
+    "Exp9_manuscript ISS naming row (8563de5)": 1,
+    "Exp9_manuscript promotion of Figures 1-3 and Extended Data 1-10 (1c45243, fda0d1a)": 2,
+    "Exp9_manuscript pRoteomics 2b05312 import (abeacee; the pRoteomics manifest rewritten byte-identical)": 2,
+    "Exp9_manuscript s30 candidate receipt on fsb_v10 (126327b)": 1,
+    "fsb_v10 bundle, its gate log and registry row": 44
+  },
+  "frozen_pins": "142 pins, expected 135 before this round: +7 inputs pinned only by stage29f_v10 (its registry copy and sha file, ebb A4, B1, P and E0, the 1-min behaviour metrics); expectation now 142",
+  "note": "All 11 content checks PASS. Every changed path belongs to this round (29f run and registry copy, fsb_v10, the Exp9_manuscript imports, records and promotion); none from other sessions."
+}
