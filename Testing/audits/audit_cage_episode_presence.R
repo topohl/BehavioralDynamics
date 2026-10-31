@@ -37,7 +37,7 @@
 #   <Exp>/Planning/E9_Group_Composition.xlsx sheets B2-B6 (until 2026-10-31 GroupCompBatch2/3.xlsx Sheet1 and
 #     GroupComposition.xlsx Batch 4/Batch5/Batch 6, same cells): letter key, letter blocks, planned system lists;
 #     sheets B4_2025_edit-B6_2025_edit (the former GroupComposition.xls, a later edit): comparison only
-#   <Exp>/Planning/E9_Behavior_Templates.xls      Kill_List, columns A:C only (Run, ID, Cage)
+#   <Exp>/Planning/E9_Behavior_day_sheets.xlsx   Kill_List, columns A:C only (Run, ID, Cage); until 2026-10-31 E9_Behavior_Templates.xls
 #   <Exp>/Raw Data/Behavior/RFID/sis_phenosys/Batch1_SIS_5cage.xlsx  Parameter (Individual label and rfid rows)
 #   <Exp>/Analysis/SIS_Analysis/E9_Behavior_Data_before_restructure.xlsx  sucrosePreference, columns A and C:D only
 #     (ID, Cage, Batch; column B is never read)
@@ -100,7 +100,7 @@ CEP_SOURCE_CODES <- c(
   SYSLIST = "planned system list (<animal>_sys.<k>) of E9_Group_Composition.xlsx::B2/B3 for this CC",
   ANIM = "E9_Experimental Timeline.xlsx::Animals end dates (an animal of the batch left during the recordings)",
   SUC = "post-CC4 home cage: sucrosePreference sheet of E9_Behavior_Data_before_restructure.xlsx (ID, Cage, Batch)",
-  KILL = "end-of-experiment cage: E9_Behavior_Templates.xls::Kill_List (Run, ID, Cage)")
+  KILL = "end-of-experiment cage: E9_Behavior_day_sheets.xlsx::Kill_List (Run, ID, Cage)")
 
 CEP_FILE_DOCS <- c(
   "tables/cage_episode_presence.csv" = "one row per cage episode (120): Batch, CC, board, System, CageEpisodeID, fixed_cage, n_animals_present, n_tags_present, n_tracked, n_untagged, presence_source, classification, note",
@@ -277,7 +277,7 @@ cep_input_paths <- function(experiment, project_root, qc_run) {
   qc <- file.path(mmm_raw_acquisition_qc_root(project_root), "runs", qc_run, "tables")
   plan <- unique(CEP_PLAN_SHEETS$file)
   c(stats::setNames(file.path(P, plan), paste0("planning:", plan)),
-    "planning:E9_Behavior_Templates.xls" = file.path(P, "E9_Behavior_Templates.xls"),
+    "planning:E9_Behavior_day_sheets.xlsx" = file.path(P, "E9_Behavior_day_sheets.xlsx"),
     "config:B1" = file.path(experiment, "Raw Data", "Behavior", "RFID", "sis_phenosys", "Batch1_SIS_5cage.xlsx"),
     "sucrose" = file.path(experiment, "Analysis", "SIS_Analysis", "E9_Behavior_Data_before_restructure.xlsx"),
     "qc:animal_qc" = file.path(qc, "animal_qc.csv"), "qc:board_qc" = file.path(qc, "board_qc.csv"),
@@ -297,7 +297,7 @@ cep_read_inputs <- function(paths) {
        b1_config = cep_b1_config(P("config:B1")),
        records = cep_animal_records(P("planning:E9_Experimental Timeline.xlsx")),
        sucrose = cep_sucrose(P("sucrose")),
-       kill = cep_kill_list(P("planning:E9_Behavior_Templates.xls")),
+       kill = cep_kill_list(P("planning:E9_Behavior_day_sheets.xlsx")),
        animal_qc = aq,
        board_qc = data.table::fread(P("qc:board_qc"), select = c("Batch", "CC", "board", "tags_present", "nonroster_events", "nonroster_tags_ge100",
                                                               "last_read", "tail_silence_s", "removal_signature")),

@@ -165,8 +165,10 @@ FSB_POSTHOC29F_DISPLAY_COLS <- list(S1_association_by_cage_change = c("kind", "l
 # Planning/old/E9_Experimental Timeline_2026-10-12_before_B6_SIS_start_fix.xlsx). Stage 33 pinned earlier bytes (2b785435...).
 # 2026-10-31: unused blinding code removed and the B1 kill-day weights (Animals column Weight [g]) put on their own rows; the
 # columns read here are unchanged (098f22db... kept as Planning/old/E9_Experimental Timeline_2026-10-31_before_B1_weights_fix.xlsx).
+# Later on 2026-10-31: B5 SucPref PND filled (R98:R116, same rule; the sucrose-window gates now cover 117 animals), labels and
+# derived sheets added (previous file Planning/old/E9_Experimental Timeline_2026-10-31_before_improvements.xlsx).
 FSB_TIMELINE <- list(file = "E9_Experimental Timeline.xlsx", sheet = "Animals",
-                     sha256 = "128e4ee8d6c0ef3a76da3550affa60f25111e0a1a7c5deb0b9da07930d7ac1c6")
+                     sha256 = "d345f3ea72a2c56dea00eaaac1527a04b0e61d1d99b408f9c2b121096732773f")
 # the design steps with a printed age, in timeline order. source: the workbook column holding the date (sheet = the
 # column the workbook itself records the age in, NA if none); cc = the pinned ebb cage change whose time gives the date.
 FSB_DESIGN_EVENTS <- data.table::data.table(
