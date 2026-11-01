@@ -101,6 +101,8 @@ S33_CODE_PINS <- list(
 # Re-pinned 2026-11-01 after the clean-up (dates shown yyyy-mm-dd, calendar layout, B5 end weights, licence text, empty columns
 # Location/Area removed, Group_Composition!A2 subtitle; previous files Planning/old/*_2026-10-31_before_cleanup.*): every column and
 # cell read here replayed identical (Stage 33 parsers, 16c columns and age rule, cage-episode audit grid, extract_home_cages).
+# Re-pinned again 2026-11-01 after the table restyle (formats only: one font, rules, no filter buttons; derived sheets start in
+# row 4; previous files Planning/old/*_2026-11-01_before_house_style.*): the same readers replayed identical.
 S33_A1_INPUTS <- list(
   bundle_id = "ebb_v104_20261026_4b651ac", s32_run = "v1.4_e951980", s29_run = "v104_dv2_6d81c73",
   sha256 = c(bundle_manifest = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42",
@@ -123,7 +125,7 @@ S33_A1_INPUTS <- list(
              s29_output_manifest = "6aafd067c98282f411feb8ef23e78eaf0ce2ebeb3e1c99209acf3d5acd491607",
              sus_list = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
              workbook = "74136467d54b108dd180532c0bd05feeddbb9c6187139e82e16eafc484f44e73",
-             timeline = "49514f703c515fb71edeba67aea6c83c31aa244d5fe94673aa5d345c8084db42"))
+             timeline = "8781aa332bb3791a59b69cf76bfa52f967427fd4e0ee540815e33d7643b919db"))
 #' Every declared input with its expected sha256. Roots come from the project-root accessors, never from a literal.
 s33_input_spec <- function(root, ep, pl, sl, a4 = NA_character_, repo) {
   ar <- file.path(root, "analysis_ready")
@@ -161,9 +163,9 @@ s33_input_spec <- function(root, ep, pl, sl, a4 = NA_character_, repo) {
     row("timeline", file.path(pl, "E9_Experimental Timeline.xlsx"), p[["timeline"]]),
     # Since 2026-10-31 the B2-B6 planning sheets are one workbook (sheets B2-B6, cells unchanged; the former files
     # GroupCompBatch2.xlsx 9e46ba4d, GroupCompBatch3.xlsx 599f993d, GroupComposition.xlsx 214f0717 are in Planning/old).
-    row("groupcomp_b2", file.path(pl, "E9_Group_Composition.xlsx"), "c17c8b718d6a487750a5b15ece9d1f6bf752848bdbc0fca36175a51247328049"),
-    row("groupcomp_b456", file.path(pl, "E9_Group_Composition.xlsx"), "c17c8b718d6a487750a5b15ece9d1f6bf752848bdbc0fca36175a51247328049"),
-    row("groupcomp_b3", file.path(pl, "E9_Group_Composition.xlsx"), "c17c8b718d6a487750a5b15ece9d1f6bf752848bdbc0fca36175a51247328049"),
+    row("groupcomp_b2", file.path(pl, "E9_Group_Composition.xlsx"), "3f7911a41e2b9dc38a2abc068db700cec1f626f78214310e4b4321d05e6b786c"),
+    row("groupcomp_b456", file.path(pl, "E9_Group_Composition.xlsx"), "3f7911a41e2b9dc38a2abc068db700cec1f626f78214310e4b4321d05e6b786c"),
+    row("groupcomp_b3", file.path(pl, "E9_Group_Composition.xlsx"), "3f7911a41e2b9dc38a2abc068db700cec1f626f78214310e4b4321d05e6b786c"),
     row("excluded_list", file.path(root, "MMMSociability/raw_data/excluded_animals.csv"), "2e1fb67abd010edcd57fe2a6cebe3788f3bbaa20d77002a7a78371c8396f141a"),
     row("v2_manifest", file.path(v2, "MANIFEST_SHA256.csv"), "bb33a111980913f4ddf97c40872ccdd96dd73accdbdc5c5867954b51aad2c571"),
     row("sleap_geometry", file.path(sl, "qc/source_batch_audit_geometry_rect.csv"), "f95b8fddec1bf46c017f22318e907e948329b2f0700d7bb570c59882b54d7d71", "B"),
