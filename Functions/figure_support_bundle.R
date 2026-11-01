@@ -167,8 +167,10 @@ FSB_POSTHOC29F_DISPLAY_COLS <- list(S1_association_by_cage_change = c("kind", "l
 # columns read here are unchanged (098f22db... kept as Planning/old/E9_Experimental Timeline_2026-10-31_before_B1_weights_fix.xlsx).
 # Later on 2026-10-31: B5 SucPref PND filled (R98:R116, same rule; the sucrose-window gates now cover 117 animals), labels and
 # derived sheets added (previous file Planning/old/E9_Experimental Timeline_2026-10-31_before_improvements.xlsx).
+# 2026-11-01: clean-up (date display, layout, B5 end weights in Weight [g], licence text, empty columns Location/Area removed); the
+# columns read here and the column after each test date are unchanged (previous file ..._2026-10-31_before_cleanup.xlsx).
 FSB_TIMELINE <- list(file = "E9_Experimental Timeline.xlsx", sheet = "Animals",
-                     sha256 = "d345f3ea72a2c56dea00eaaac1527a04b0e61d1d99b408f9c2b121096732773f")
+                     sha256 = "49514f703c515fb71edeba67aea6c83c31aa244d5fe94673aa5d345c8084db42")
 # the design steps with a printed age, in timeline order. source: the workbook column holding the date (sheet = the
 # column the workbook itself records the age in, NA if none); cc = the pinned ebb cage change whose time gives the date.
 FSB_DESIGN_EVENTS <- data.table::data.table(
