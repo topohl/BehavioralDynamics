@@ -171,8 +171,10 @@ FSB_POSTHOC29F_DISPLAY_COLS <- list(S1_association_by_cage_change = c("kind", "l
 # columns read here and the column after each test date are unchanged (previous file ..._2026-10-31_before_cleanup.xlsx).
 # 2026-11-01 (later): tables restyled (formats only; derived sheets start in row 4); the columns read here are unchanged
 # (previous file ..._2026-11-01_before_house_style.xlsx).
+# 2026-11-01 (fills from other records): B2 Cage, B1 OlfHab dates, stimulus Method, one Notes cell; the columns read here are
+# unchanged (previous file ..._2026-11-01_before_fills.xlsx).
 FSB_TIMELINE <- list(file = "E9_Experimental Timeline.xlsx", sheet = "Animals",
-                     sha256 = "8781aa332bb3791a59b69cf76bfa52f967427fd4e0ee540815e33d7643b919db")
+                     sha256 = "47e9d9ea93167f113b5cb7d27998bf85b50a528c631b19e6d53bb22eddd49e18")
 # the design steps with a printed age, in timeline order. source: the workbook column holding the date (sheet = the
 # column the workbook itself records the age in, NA if none); cc = the pinned ebb cage change whose time gives the date.
 FSB_DESIGN_EVENTS <- data.table::data.table(
