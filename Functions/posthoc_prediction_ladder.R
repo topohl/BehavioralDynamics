@@ -19,13 +19,13 @@
 # v1.0 (run v1.0_b7e1de8 on ebb_v104_20261026_4b651ac, outcome version ov4): registry sha256
 # d1621461c74eeb2f50abdfd625107a7fb1949858b82babe10a644d4a1a79c20d, freeze commit 8cfced38dbac606379b75428a53d182c4da6013e,
 # frozen 2026-10-29T18:30:49+0100, ebb_v104 manifest 9fe3c1a6..., Stage 09 input e064eb70..., Stage 14 scores 4176382f... (stage14_20261026)
-# The PHASE-B values are set when v1.1 is frozen and ebb_v105 and the Stage 09 and 14 reruns exist; until then every REAL-run gate fails closed.
+# v1.1: frozen 2026-11-02 (836a28f) on ebb_v105_20261102_5f0403e.
 PPL_VERSION <- "1.1"
 PPL_REGISTRY <- list(
   version = "1.1", file = "POSTHOC_PREDICTION_LADDER_REGISTRY_v1.1.md", repo_path = "docs/POSTHOC_PREDICTION_LADDER_REGISTRY_v1.1.md",
-  sha256 = "PHASE-B",
+  sha256 = "806b76f010ed8ab9820c7141c51ced8b79827d21cb77b7ba16bb7665948decde",
   canonical_rel = file.path("canonical", "posthoc_prediction_ladder_registry", "v1.1"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+  freeze_commit = "836a28f39373bdf52f268cef6a1f0e954a285f01", frozen_at = "2026-11-02T20:48:12+0100")
 PPL_STAGE29 <- list(bundle_id = "ebb_v105_20261102_5f0403e",
                     manifest_sha256 = "4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce",
                     files = c(C2 = "C2_estimates.csv", E = "E_multiplicity.csv", A2 = "A2_prediction_animals.csv", A3 = "A3_permutation_draws.csv"))
@@ -34,9 +34,9 @@ PPL_STAGE09 <- list(root_rel = "pipeline/09_early_prediction/10min",
                     input_sha256 = "e85671a8e2f5bb3c99eecb807eafef77142c9a8339763b92361018e3ac95930b")
 PPL_STAGE14 <- list(root_rel = "analyses/systems_dashboard/5min",
                     scores_file = "tables/systems_sis_domain_heatmap_animal_scores.csv",
-                    scores_sha256 = "PHASE-B",
-                    record_repo_path = "docs/behavior_output_producer_reruns/stage14_PHASE-B.csv",
-                    record_sha256 = "PHASE-B",
+                    scores_sha256 = "be33cfb904a865f91e06844dd1999508fa435e626532c531814bdf1ec3bebf91",
+                    record_repo_path = "docs/behavior_output_producer_reruns/stage14_20261102.csv",
+                    record_sha256 = "920d1e2111ac822a61356bc4d186ee89a0a7cbcfae12b3130e5cfb831927a2e6",
                     heatmap_id = "cc1_a1", variant = "picked")
 PPL_STAGE_DIR <- "29e_posthoc_prediction_ladder"
 PPL_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.1_"
