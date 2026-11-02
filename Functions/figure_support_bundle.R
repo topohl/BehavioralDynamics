@@ -127,10 +127,10 @@ FSB_POSTHOC29D_ROWS <- c(E4_stage09_test_statistics = 15L, E4b_spearman_by_sex_c
 # v9: the post hoc run 29e (Analysis/29e_posthoc_prediction_ladder.R, registry POSTHOC_PREDICTION_LADDER; v9 / v10: v1.0_b7e1de8,
 # manifest ab91ba8a...; v11: v1.1), REAL, run once
 # (a first attempt at a1f3964 stopped at an input gate before computing or writing); no fit status is recorded, so none is pinned
-FSB_POSTHOC29E <- list(stage_dir = "29e_posthoc_prediction_ladder", run_name = "PHASE-B",
-                       run_commit = "PHASE-B",
-                       output_manifest_sha256 = "PHASE-B", output_manifest_n = 12L,
-                       registry_version = "1.1", registry_sha256 = "PHASE-B",
+FSB_POSTHOC29E <- list(stage_dir = "29e_posthoc_prediction_ladder", run_name = "v1.1_d4498e0",
+                       run_commit = "d4498e0d11467d98de65e3b394a43f8a8bc6c2c5",
+                       output_manifest_sha256 = "c346a864a453e328c948017ebfbc154b2394a6b061d9f40a408a8c825170c853", output_manifest_n = 12L,
+                       registry_version = "1.1", registry_sha256 = "806b76f010ed8ab9820c7141c51ced8b79827d21cb77b7ba16bb7665948decde",
                        tier = "POST HOC sensitivity (A), exploratory (B), descriptive display and reporting (C-E)")
 FSB_POSTHOC29E_TABLES <- c(E5_ladder_registered = "tables/ladder_registered.csv", E5b_ladder_beyond_movement = "tables/ladder_beyond_movement.csv",
                            E5c_permutation_draws = "tables/permutation_draws.csv", E6_feature_correlations = "tables/feature_correlations.csv",

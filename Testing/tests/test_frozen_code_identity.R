@@ -228,7 +228,7 @@ if (!in_work_tree || shallow) {
     list(what = "Stage 29b (run v1.4_9b7298b)", commit = "24f19d7a10fe44dfd0117f51fb069843cb8eb765", files = set29b, functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 29c (run v1.4_9b7298b)", commit = "24f19d7a10fe44dfd0117f51fb069843cb8eb765", files = set29c, functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 29d (run v1.2_9b7298b)", commit = "24f19d7a10fe44dfd0117f51fb069843cb8eb765", files = set29d, functions_only = "Functions/stage30_figure_bundle.R"),
-    list(what = "Stage 29e (run v1.1)", commit = PENDING, files = set29e, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29e (run v1.1_d4498e0)", commit = "f6cf4dfe7af413b80b797eca412952922247af64", files = set29e, functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 29f (run v1.1_9b7298b)", commit = "24f19d7a10fe44dfd0117f51fb069843cb8eb765", files = set29f, functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 32 (run v1.5_d156a8c)", commit = "368e18b474607e9962fccf626a54a6503c52134a", files = set32))
   # top-level function definitions of a file (name -> deparsed body), to compare a file whose constants changed after a run

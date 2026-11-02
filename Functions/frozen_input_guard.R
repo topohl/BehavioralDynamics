@@ -48,6 +48,7 @@ MMM_FROZEN_PIN_LISTS <- c(
   stage29b_v14 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.4_9b7298b/audit/input_hashes.csv",
   stage29c_v14 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.4_9b7298b/audit/input_hashes.csv",
   stage29d_v12 = "analysis_ready/pipeline/29d_posthoc_reporting_statistics/v1.2_9b7298b/audit/input_hashes.csv",
+  stage29e_v11 = "analysis_ready/pipeline/29e_posthoc_prediction_ladder/v1.1_d4498e0/audit/input_hashes.csv",
   stage29f_v11 = "analysis_ready/pipeline/29f_posthoc_cage_change_series/v1.1_9b7298b/audit/input_hashes.csv",
   stage30_v14 = "analysis_ready/pipeline/30_exploratory_screen/v1.4_b6209bc/audit/input_hashes.csv",
   stage32_v15 = "analysis_ready/pipeline/32_behavior_exposure_adaptation/v1.5_d156a8c/audit/input_hashes.csv")
