@@ -19,8 +19,7 @@ S33_PLAN <- list(
 # Addendum 1: the rerun on the corrected outcome (outcome version ov2_corrected_workbook, erratum E13; run v1.0_ABCDE_3f99d4b).
 # Addendum 2: the rerun on outcome version ov3_organ_exclusions (erratum E14; run v1.0_ABCDE_3bafe26).
 # Addendum 3: the rerun on outcome version ov4_fixed_objects (erratum E15; run v1.0_ABCDE_f7bffd0).
-# Addendum 4: the rerun on outcome version ov5_b1_cort_pairing (erratum E16). The latest addendum binds S33_OUTCOME_VERSION;
-# its PHASE-B values are set at its freeze, until then GC-2 fails closed.
+# Addendum 4: the rerun on outcome version ov5_b1_cort_pairing (erratum E16). The latest addendum binds S33_OUTCOME_VERSION.
 S33_ADDENDA <- list(
   list(id = "1", path = "docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_1.md", outcome_version = "ov2_corrected_workbook",
        freeze_commit = "548097b790938bbbd08eb6d0cb1a65aabd8e78aa", sha256_lf = "cbfc42a23cb01e5efe1b494599637620057e33163aa8ea063ef231c6a35068c2",
@@ -32,7 +31,8 @@ S33_ADDENDA <- list(
        freeze_commit = "24eb6b566fcd291dd9229ae5157b4952e76ea34f", sha256_lf = "cf6cc8e0d49672f7b5bdb509bcc5a12381807659b88b78ab20eece72873dc13a",
        blob = "fff98b5b33f1cb2d89ef9429f25e4a5d0487809c"),
   list(id = "4", path = "docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_4.md", outcome_version = "ov5_b1_cort_pairing",
-       freeze_commit = "PHASE-B", sha256_lf = "PHASE-B", blob = "PHASE-B"))
+       freeze_commit = "36fe80777bc10a3976cf55f0f4e1dacfa7480cd5", sha256_lf = "da7be1bc3b6476e00658a49177293bf6dc74569d3f969585af9ac47246e0d08a",
+       blob = "63fb41a89f32142faddff922dc09a2822f9d24cd"))
 S33_RERUN_REASON_ADDENDUM1 <- "addendum 1: corrected outcome (erratum E13)"
 S33_RERUN_REASON_ADDENDUM2 <- "addendum 2: narrowed organ exclusions (erratum E14)"
 S33_RERUN_REASON_ADDENDUM3 <- "addendum 3: novel object scored with fixed objects (erratum E15)"
