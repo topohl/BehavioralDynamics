@@ -45,7 +45,8 @@
 # receipts preserve the former producer outputs under _migration_control.
 MMM_FROZEN_PIN_LISTS <- c(
   stage29b_v13 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.3_68a2879/audit/input_hashes.csv",
-  stage29c_v13 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.3_68a2879/audit/input_hashes.csv")
+  stage29c_v13 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.3_68a2879/audit/input_hashes.csv",
+  stage29_v105 = "analysis_ready/pipeline/29_canonical_behavior_releases/v105_dv2_968b595/audit/run_inputs.csv")
 # Same format (input = absolute path on the recorded root, sha256), read from the repository: always present, so the
 # protection cannot be lost with a file on the data drive. Like every pin list, they apply only on the recorded root.
 MMM_REPO_PIN_LISTS <- c(

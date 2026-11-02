@@ -114,14 +114,15 @@ S33_CODE_PINS <- list(
 # B2 Cage (replaced here by the B2 planning sheet), B1 OlfHab dates, stimulus Method and one Notes cell; Group_Composition derived
 # sheets Animals/Cages only (planning sheets B2-B6 identical). For the 117 animals every column read here is unchanged.
 S33_A1_INPUTS <- list(
-  bundle_id = "ebb_v105_PHASE-B", s32_run = "v1.5_PHASE-B", s29_run = "v105_dv2_PHASE-B",
+  bundle_id = "ebb_v105_PHASE-B", s32_run = "v1.5_PHASE-B", s29_run = "v105_dv2_968b595",
   sha256 = c(bundle_manifest = "PHASE-B", bundle_a1 = "PHASE-B", bundle_b1 = "PHASE-B", bundle_a2 = "PHASE-B", bundle_a4 = "PHASE-B",
              bundle_g = "PHASE-B", bundle_h = "PHASE-B",
              combz_table = "150181b62af13584f7fb47addaf60b72867176d67e3a3c31a48f0eb8abcb4a61",
              combz_components = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49",
              combz_thresholds = "d8bef23b5071295e2a436d626d55e7ab756299cf4407b0305001991a1ef80fd9",
              s32_window_metrics = "PHASE-B", s32_coverage = "PHASE-B", s32_diagnostics = "PHASE-B", s32_estimates = "PHASE-B",
-             s32_multiplicity = "PHASE-B", s32_output_manifest = "PHASE-B", s29_continuous_estimates = "PHASE-B", s29_output_manifest = "PHASE-B",
+             s32_multiplicity = "PHASE-B", s32_output_manifest = "PHASE-B", s29_continuous_estimates = "4d9a4b315356e45e932ea63b848c76dc1425ff142ffea5d3b38aa9153c8bc288",
+             s29_output_manifest = "e14ca35e68bbb43b0f37b1e67472ffe0923ed8bde0c7d00a9f464b2e993127ef",
              sus_list = "fa7b6e91cf08c339f50ea57c39d467ec22a338cc2fe4c78cf08156bd7c466ac0",
              workbook = "e1ea1f49e3922a2cb9370974c9dd70a89ca33ffb4aeb1ded7cadb8c63c84abf4",
              timeline = "47e9d9ea93167f113b5cb7d27998bf85b50a528c631b19e6d53bb22eddd49e18"))

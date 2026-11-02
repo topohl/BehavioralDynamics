@@ -220,7 +220,7 @@ if (!in_work_tree || shallow) {
   # registered and current: unchanged since the run commit (pending until the run exists)
   current <- list(
     list(what = "Stage 32 numeric code since the aborted execution", commit = s32$S32_ABORTED$commit, files = s32$S32_NUMERIC_CODE),
-    list(what = "Stage 29 config v1.0.5 release (run v105_dv2)", commit = PENDING, files = set29),
+    list(what = "Stage 29 config v1.0.5 release (run v105_dv2_968b595)", commit = "6bdcd3b7f6b413a97e21080975101c50e940a7ac", files = set29),
     list(what = "Stage 30 (run v1.4)", commit = PENDING, files = c(set30, "docs/stage30/stage30_registry_v1.4.json")),
     list(what = "Stage 30 figure bundle (s30b_v14)", commit = PENDING, files = set30b),
     # 29b / 29c run before the Stage 30 run fills the S30FB_* constants of the exporter they source: its functions are
