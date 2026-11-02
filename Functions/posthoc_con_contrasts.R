@@ -1,10 +1,10 @@
 # ================================================================
-# Post hoc CON / RES / SUS contrasts, first active phase after CC1 (registry v1.3): helpers
+# Post hoc CON / RES / SUS contrasts, first active phase after CC1 (registry v1.4): helpers
 # MMMSociability -- Functions/posthoc_con_contrasts.R
 # ================================================================
 # Pure constants and functions for Analysis/29b_posthoc_con_contrasts.R. Sourcing this file reads and writes nothing.
-# Implements docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.3.md: registry v1.0 (FROZEN 2026-09-30T15:40:15+0200, commit 322be31,
-# sha256 a6435d8d...; run v1.0_7f1da1f) on outcome version ov4 (config v1.0.4, novel object scored with fixed objects), and nothing else:
+# Implements docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.4.md: registry v1.0 (FROZEN 2026-09-30T15:40:15+0200, commit 322be31,
+# sha256 a6435d8d...; run v1.0_7f1da1f) on outcome version ov5 (config v1.0.5, batch 1 corticosterone of OQ754 and OQ764 paired as recorded), and nothing else:
 #   * data: A1_animal_cc1 of the Stage 29 bundle in PHC_STAGE29 (first full active phase after CC1), crossing_rate and shared_zone_use; rows with a
 #     non-finite value are excluded (as Stage 29: OQ770 / OQ771 for shared_zone_use);
 #   * one fit per measure x sex (4 fits): y ~ Batch + group + (0 + conCage | CageEpisodeID) + (0 + sisCage | CageEpisodeID),
@@ -30,22 +30,25 @@
 # v1.2 (run v1.2_bd6d205 on ebb_v103_20261022_26de745, outcome version ov3): registry sha256
 # 443845e2e24bafe2027cb3da278ed89d48778fd3ca4a6dbadc1f384ca8fa52a4, freeze commit d1a33f43d0690fda9f7540be9ab893eb8a6526a7,
 # frozen 2026-10-22T12:30:43+0200, ebb_v103 manifest c82a3957..., A1 1cd8eb25...
-# v1.3: frozen 2026-10-26 (2b9de5c) on ebb_v104_20261026_4b651ac.
-PHC_VERSION <- "1.3"
+# v1.3 (run v1.3_68a2879 on ebb_v104_20261026_4b651ac, outcome version ov4): registry sha256
+# c594d4e84b3fc81d3a3f3c5aaab932191949a1c1b162c7e62bf871f8f7e26c0d, freeze commit 2b9de5cefa055acd602c1eea8aa450febfd00f1d,
+# frozen 2026-10-26T20:54:00+0100, ebb_v104 manifest 9fe3c1a6..., A1 767bcd7d...
+# The PHASE-B values are set when v1.4 is frozen and ebb_v105 exists; until then every REAL-run gate fails closed.
+PHC_VERSION <- "1.4"
 PHC_REGISTRY <- list(
-  version = "1.3", file = "POSTHOC_CON_CONTRASTS_REGISTRY_v1.3.md", repo_path = "docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.3.md",
-  sha256 = "c594d4e84b3fc81d3a3f3c5aaab932191949a1c1b162c7e62bf871f8f7e26c0d",
-  canonical_rel = file.path("canonical", "posthoc_con_contrasts_registry", "v1.3"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "2b9de5cefa055acd602c1eea8aa450febfd00f1d", frozen_at = "2026-10-26T20:54:00+0100")
-PHC_STAGE29 <- list(bundle_id = "ebb_v104_20261026_4b651ac",
-                    manifest_sha256 = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42",
-                    a1_file = "A1_animal_cc1.csv", a1_sha256 = "767bcd7db62a26a1b9153fb0adb02098d031ca923d50bcc85792cd5290d5cef4",
+  version = "1.4", file = "POSTHOC_CON_CONTRASTS_REGISTRY_v1.4.md", repo_path = "docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.4.md",
+  sha256 = "PHASE-B",
+  canonical_rel = file.path("canonical", "posthoc_con_contrasts_registry", "v1.4"), sha_file = "REGISTRY_SHA256.txt",
+  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+PHC_STAGE29 <- list(bundle_id = "ebb_v105_PHASE-B",
+                    manifest_sha256 = "PHASE-B",
+                    a1_file = "A1_animal_cc1.csv", a1_sha256 = "PHASE-B",
                     config_file = "I_analysis_config.json")
 # the frozen engine versions (Stage 29 v1.0.1 / Stage 30 package gate)
 PHC_PACKAGES <- c(lme4 = "2.0.1", lmerTest = "3.2.1", pbkrtest = "0.5.5")
 PHC_STAGE_DIR <- "29b_posthoc_con_contrasts"
 # any earlier REAL output or staging folder (at any commit) blocks a REAL run: the registry allows exactly one
-PHC_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.3_"
+PHC_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.4_"
 PHC_KR_FALLBACK_PATTERN <- "Unable to compute Kenward-Roger"
 PHC_OPTIN_ENV <- "MMM_POSTHOC29B_REAL_RUN"
 
@@ -54,7 +57,7 @@ PHC_SEXES <- c("Female", "Male")
 PHC_GROUPS <- c("CON", "RES", "SUS")
 PHC_SEX_BATCHES <- list(Female = c("B3", "B4", "B6"), Male = c("B1", "B2", "B5"))
 PHC_N <- list(animals = 111L, con_cages_per_sex = 3L, con_per_cage = 4L,
-              by_sex_group = list(Female = c(CON = 12L, RES = 27L, SUS = 19L), Male = c(CON = 12L, RES = 25L, SUS = 16L)))  # v1.0: Female 12 / 28 / 18; v1.1: 12 / 26 / 20; v1.2 as v1.3
+              by_sex_group = list(Female = c(CON = 12L, RES = 27L, SUS = 19L), Male = c(CON = 12L, RES = 26L, SUS = 15L)))  # v1.0: Female 12 / 28 / 18; v1.1: 12 / 26 / 20; v1.2-v1.3: Male 12 / 25 / 16
 PHC_NONFINITE_EXPECTED <- list(crossing_rate = character(), shared_zone_use = c("OQ770", "OQ771"))
 PHC_MODELS <- list(
   primary = list(model = "primary_separate_cage_variances",
