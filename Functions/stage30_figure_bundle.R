@@ -31,14 +31,14 @@ S30FB_STATUS_DRY <- "DRY_RUN_NOT_FOR_USE"
 # OK=48), ebb_v104_20261026_4b651ac (9fe3c1a6...), sus 83e097e9, combz 25672ebd.
 # s30b_v14: the Stage 30 v1.4 run (registry v1.4 on ov5). PHASE-B values: from the Stage 30 v1.4 run.
 S30FB_STAGE30 <- list(
-  run_name = "PHASE-B",  # v1.4_<commit7>
-  run_commit = "PHASE-B",
+  run_name = "v1.4_b6209bc",
+  run_commit = "b6209bc9b11a5a1493ddbb435f15f03ef54d374d",
   run_mode = "REAL_EXPLORATORY_POST_HOC_CONTEXT",
-  registry_sha256 = "PHASE-B",
+  registry_sha256 = "5a2d29721c068f0de64b7863147420c7385442e1cab162fbdae2476303044eb7",
   registry_version = "1.4",
-  output_manifest_sha256 = "PHASE-B",
+  output_manifest_sha256 = "4d442d1a8b261cfe919da95c2b6929ec0ca251b7df63466f5be088f2e22b8f65",
   output_manifest_n = 27L,
-  status_counts = "OK=48")  # check after the v1.4 run
+  status_counts = "OK=48")
 S30FB_STAGE29 <- list(
   bundle_id = "ebb_v105_20261102_5f0403e",
   manifest_sha256 = "4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce")
