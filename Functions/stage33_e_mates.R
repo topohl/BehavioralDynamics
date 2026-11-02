@@ -56,7 +56,7 @@ S33E_LINT_EXEMPT_COLUMNS <- c("engine_messages")
 # Readings of the plan recorded in the README (s33_deviations()).
 S33E_DEVIATIONS <- c(
   paste("GE-05 checks the labels in design_out (CombZ finite; RES/SUS from the within-sex thresholds; components counted;",
-        "of the bound outcome version, S33_OUTCOME: ov3 and ov4 52/35 in sis_87 and 52/33 in focal_85; ov2 51/36 and 51/34); their identity with the bundle is GC-7a/GC-7b's, because outcomes are read once."),
+        "of the bound outcome version, S33_OUTCOME: ov5 53/34 in sis_87 and 53/32 in focal_85; ov3 and ov4 52/35 and 52/33; ov2 51/36 and 51/34); their identity with the bundle is GC-7a/GC-7b's, because outcomes are read once."),
   "N1 grid: pt = 0.48 - ps (the plan gives pt for N0, N2 and N4 only; this matches N2, N4 and the source plan).",
   paste("Coverage contrasts (not listed in the frozen plan) are the source plan's seven: Delta_NM, Delta_later, Delta_NMdc,",
         "Delta_later_FE, Delta_v2L, Delta_w_later, Delta_w_later_FE; the first 20 coverage replicates per scenario are",

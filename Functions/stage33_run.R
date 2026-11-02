@@ -18,7 +18,9 @@ S33_PLAN <- list(
 # Addenda: frozen re-execution records of plan v1.0 (each committed alone; LF sha256 and blob pinned; GC-2 checks them).
 # Addendum 1: the rerun on the corrected outcome (outcome version ov2_corrected_workbook, erratum E13; run v1.0_ABCDE_3f99d4b).
 # Addendum 2: the rerun on outcome version ov3_organ_exclusions (erratum E14; run v1.0_ABCDE_3bafe26).
-# Addendum 3: the rerun on outcome version ov4_fixed_objects (erratum E15). The latest addendum binds S33_OUTCOME_VERSION.
+# Addendum 3: the rerun on outcome version ov4_fixed_objects (erratum E15; run v1.0_ABCDE_f7bffd0).
+# Addendum 4: the rerun on outcome version ov5_b1_cort_pairing (erratum E16). The latest addendum binds S33_OUTCOME_VERSION;
+# its PHASE-B values are set at its freeze, until then GC-2 fails closed.
 S33_ADDENDA <- list(
   list(id = "1", path = "docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_1.md", outcome_version = "ov2_corrected_workbook",
        freeze_commit = "548097b790938bbbd08eb6d0cb1a65aabd8e78aa", sha256_lf = "cbfc42a23cb01e5efe1b494599637620057e33163aa8ea063ef231c6a35068c2",
@@ -28,10 +30,13 @@ S33_ADDENDA <- list(
        blob = "f66e69a5adf4968f648070b6091c37876355e7c4"),
   list(id = "3", path = "docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_3.md", outcome_version = "ov4_fixed_objects",
        freeze_commit = "24eb6b566fcd291dd9229ae5157b4952e76ea34f", sha256_lf = "cf6cc8e0d49672f7b5bdb509bcc5a12381807659b88b78ab20eece72873dc13a",
-       blob = "fff98b5b33f1cb2d89ef9429f25e4a5d0487809c"))
+       blob = "fff98b5b33f1cb2d89ef9429f25e4a5d0487809c"),
+  list(id = "4", path = "docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_4.md", outcome_version = "ov5_b1_cort_pairing",
+       freeze_commit = "PHASE-B", sha256_lf = "PHASE-B", blob = "PHASE-B"))
 S33_RERUN_REASON_ADDENDUM1 <- "addendum 1: corrected outcome (erratum E13)"
 S33_RERUN_REASON_ADDENDUM2 <- "addendum 2: narrowed organ exclusions (erratum E14)"
 S33_RERUN_REASON_ADDENDUM3 <- "addendum 3: novel object scored with fixed objects (erratum E15)"
+S33_RERUN_REASON_ADDENDUM4 <- "addendum 4: batch 1 corticosterone of OQ754 and OQ764 paired as recorded (erratum E16)"
 
 S33_STAGE_FOLDER <- "posthoc_cohort_followups"
 S33_MODULES <- c(A = "A_components", B = "B_presis_arena", C = "C_cc1_cage", D = "D_hourly", E = "E_cagemates")
@@ -82,15 +87,17 @@ S33_B <- c(nonparametric = 4000L, parametric = 1999L, parametric_sensitivity = 9
 S33_CODE_PINS <- list(
   sha256 = c("Functions/stage30_movement.R" = "9a368491", "Functions/rfid_canonical_inference.R" = "886d8bc0",
              "Functions/rfid_event_stream.R" = "3fda3d40", "Functions/rfid_binfree_metrics.R" = "ffc1235d",
-             "Functions/stage30_figure_bundle.R" = "39ca0ed3",  # addendum 3 item 2 (s30b_v13, dab983e; addendum 2: 6bb4ce9e, s30b_v12; addendum 1: 15509cb1; plan v1.0: db396fcd)
-             "Functions/behavior_analysis_config.R" = "aef46fe5"),  # v1.0.4 (addendum 2: v1.0.3 ab322542; addendum 1: v1.0.2 491d4146...; plan v1.0: f34c7624...)
-  blob_commit = "e951980",  # the Stage 32 v1.4 run commit: the frozen code as it ran (addendum 2: aff7c47; addendum 1: 7737eaa; plan v1.0: f4c7a31)
+             "Functions/stage30_figure_bundle.R" = "PHASE-B",  # addendum 4 item 2 (s30b_v14; addendum 3: 39ca0ed3, s30b_v13, dab983e; addendum 2: 6bb4ce9e; addendum 1: 15509cb1; plan v1.0: db396fcd)
+             "Functions/behavior_analysis_config.R" = "PHASE-B"),  # v1.0.5 (addendum 3: v1.0.4 aef46fe5; addendum 2: v1.0.3 ab322542; addendum 1: v1.0.2 491d4146...; plan v1.0: f34c7624...)
+  blob_commit = "PHASE-B",  # the Stage 32 v1.5 run commit: the frozen code as it ran (addendum 3: e951980; addendum 2: aff7c47; addendum 1: 7737eaa; plan v1.0: f4c7a31)
   blob_globs = c("Functions/stage32_*.R", "Functions/stage30_*.R", "Functions/rfid_*.R", "Functions/behavior_analysis_config.R"),
   canonical_id_srcref_sha256 = "f7f22a336c219eb8483afcc3ab3ec3318888c9f3911131a0908e2209ba26b622",
   bout_criterion_s = 39.3970988275363)
 
-# ---------------------------------------------------------------- inputs (plan section 4; addenda 1 to 3, item 1)
-# The inputs that addendum 3 re-pins to outcome version ov4 (addendum 2 values: ebb_v103_20261022_26de745, Stage 32
+# ---------------------------------------------------------------- inputs (plan section 4; addenda 1 to 4, item 1)
+# The inputs that addendum 4 re-pins to outcome version ov5 (addendum 3 values: ebb_v104_20261026_4b651ac, Stage 32 v1.4_e951980,
+# Stage 29 v104_dv2_6d81c73, CombZ 25672ebd, sus 83e097e9, workbook 74136467; the PHASE-B values are set from the config v1.0.5
+# runs before the addendum 4 freeze; addendum 2 values: ebb_v103_20261022_26de745, Stage 32
 # v1.3_aff7c47, Stage 29 v103_dv2_78a6c60, CombZ ac6d6693, thresholds 940157fe, workbook 7471c57d; addendum 1 values:
 # ebb_v102_20261019_677ed97, Stage 32 v1.2_7737eaa, Stage 29 v102_dv2_a46be6a, CombZ 5acb9a25, sus 65821453, workbook 30ab408c;
 # plan v1.0 values in git history, run v1.0_ABCDE_6b50c1f).
@@ -107,32 +114,21 @@ S33_CODE_PINS <- list(
 # B2 Cage (replaced here by the B2 planning sheet), B1 OlfHab dates, stimulus Method and one Notes cell; Group_Composition derived
 # sheets Animals/Cages only (planning sheets B2-B6 identical). For the 117 animals every column read here is unchanged.
 S33_A1_INPUTS <- list(
-  bundle_id = "ebb_v104_20261026_4b651ac", s32_run = "v1.4_e951980", s29_run = "v104_dv2_6d81c73",
-  sha256 = c(bundle_manifest = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42",
-             bundle_a1 = "767bcd7db62a26a1b9153fb0adb02098d031ca923d50bcc85792cd5290d5cef4",
-             bundle_b1 = "b2fc9e5e975ee25c1f8dad590e4a13a809cea42d4a77e2ef003b7472097e2685",
-             bundle_a2 = "e4c0fbcb0e2ae2766df3f0064e1240c80a218bf74dfac56890c7327ef8b85cb7",
-             bundle_a4 = "e36f27f5ba1c24a4d61e5ab1653641a2e0d4f9d4fb9956747b5ee35073a62262",
-             bundle_g = "443e7db846c202b0761ceb8dd2513b7cb4f742d02ffa5c1c1cd2bb47cf15651e",
-             bundle_h = "77aef37775cc8ad90da0f580600e1090fd607143b489e5bb6b6d29224dfa4112",
-             combz_table = "25672ebd419419bc3842d2a7ca04301a1bed2494fb8c7994ad34b729da42f848",
+  bundle_id = "ebb_v105_PHASE-B", s32_run = "v1.5_PHASE-B", s29_run = "v105_dv2_PHASE-B",
+  sha256 = c(bundle_manifest = "PHASE-B", bundle_a1 = "PHASE-B", bundle_b1 = "PHASE-B", bundle_a2 = "PHASE-B", bundle_a4 = "PHASE-B",
+             bundle_g = "PHASE-B", bundle_h = "PHASE-B",
+             combz_table = "150181b62af13584f7fb47addaf60b72867176d67e3a3c31a48f0eb8abcb4a61",
              combz_components = "a3696795a7362f86afc6e1eeb05e095509a3083cc6b715f8944b81539eae2b49",
              combz_thresholds = "d8bef23b5071295e2a436d626d55e7ab756299cf4407b0305001991a1ef80fd9",
-             s32_window_metrics = "ada24e717a447106312b57458c155354a4c9297ee48dea782df05ed68ef2510f",
-             s32_coverage = "e5352ac5add6a7dc02521952e77c4ce9ed921dbc537026c592bbd363d955e493",
-             s32_diagnostics = "9906375add60ea339b77a3052ed8e49e85893c3b0f22bad1cd0f17661dc8ba5a",
-             s32_estimates = "50ed7cd6d3865963018eac07de2584c088830127be60ae21c62c3cf15ee36266",
-             s32_multiplicity = "d0432c1ba845d531bff408081348fcd18b4654ea8ddf998fda368db8b63cb646",
-             s32_output_manifest = "fdcabddfb24e0540727c6123a7628f83d5c641e18b63e2b71081e55038d0c9e3",
-             s29_continuous_estimates = "f12f31c0b33b304ce05261e15b1ed90520c6d75428fd0a480286f9139b967f64",
-             s29_output_manifest = "6aafd067c98282f411feb8ef23e78eaf0ce2ebeb3e1c99209acf3d5acd491607",
-             sus_list = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
-             workbook = "74136467d54b108dd180532c0bd05feeddbb9c6187139e82e16eafc484f44e73",
+             s32_window_metrics = "PHASE-B", s32_coverage = "PHASE-B", s32_diagnostics = "PHASE-B", s32_estimates = "PHASE-B",
+             s32_multiplicity = "PHASE-B", s32_output_manifest = "PHASE-B", s29_continuous_estimates = "PHASE-B", s29_output_manifest = "PHASE-B",
+             sus_list = "fa7b6e91cf08c339f50ea57c39d467ec22a338cc2fe4c78cf08156bd7c466ac0",
+             workbook = "e1ea1f49e3922a2cb9370974c9dd70a89ca33ffb4aeb1ded7cadb8c63c84abf4",
              timeline = "47e9d9ea93167f113b5cb7d27998bf85b50a528c631b19e6d53bb22eddd49e18"))
 #' Every declared input with its expected sha256. Roots come from the project-root accessors, never from a literal.
 s33_input_spec <- function(root, ep, pl, sl, a4 = NA_character_, repo) {
   ar <- file.path(root, "analysis_ready")
-  # addendum 3 (S33_A1_INPUTS; addendum 2 read ebb_v103, Stage 32 v1.3_aff7c47, Stage 29 v103_dv2_78a6c60; addendum 1 read ebb_v102,
+  # addendum 4 (S33_A1_INPUTS; addendum 3 read ebb_v104, Stage 32 v1.4_e951980, Stage 29 v104_dv2_6d81c73; addendum 2 read ebb_v103, Stage 32 v1.3_aff7c47, Stage 29 v103_dv2_78a6c60; addendum 1 read ebb_v102,
   # Stage 32 v1.2_7737eaa, Stage 29 v102_dv2_a46be6a; plan v1.0 read ebb_v101_20260929_b2ce507, Stage 32 v1.1_f4c7a31, Stage 29 v101_dv2_b2ce507)
   bun <- file.path(ar, "canonical/behavior_bundle", S33_A1_INPUTS$bundle_id)
   s32 <- file.path(ar, "pipeline/32_behavior_exposure_adaptation", S33_A1_INPUTS$s32_run)
