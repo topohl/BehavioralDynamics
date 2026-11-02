@@ -66,7 +66,7 @@ check(identical(MMM_COMBZ_SOURCE_WORKBOOK_SHA256,
                 "bf257c2c8b77fa35e2a8068ff19e3053b4fe83c61f7c20d5a9434a20f829e33d"),
       "the pinned source-workbook hash changed")
 check(identical(MMM_COMBZ_WORKBOOK_SHA256,
-                "74136467d54b108dd180532c0bd05feeddbb9c6187139e82e16eafc484f44e73"),
+                "e1ea1f49e3922a2cb9370974c9dd70a89ca33ffb4aeb1ded7cadb8c63c84abf4"),
       "the pinned corrected-workbook hash changed")
 check(any(grepl("wb\\s*<-\\s*mmm_combz_workbook\\(", prod)),
       "the producer must read the corrected workbook through mmm_combz_workbook()")
@@ -243,7 +243,9 @@ if (!have_out) {
   # female CON reference): Female -0.321735613, Male unchanged; OR434 SUS -> RES.
   # 2026-10-26 (workbook corrections 23-25: novel-object videos scored with fixed
   # objects; every NOR component and CombZ moves slightly): Male -0.430645863,
-  # Female -0.324382285; no group changes.
+  # Female -0.324382285; no group changes. 2026-11-02 (workbook corrections 26-28:
+  # batch 1 corticosterone of OQ754 and OQ764 paired as recorded; two SIS males):
+  # unchanged; OQ764 SUS -> RES.
   EXPECT <- c(Male = -0.430645862968, Female = -0.324382285103)
   for (sx in names(EXPECT)) {
     got <- thr$susceptibility_threshold[thr$Sex == sx]

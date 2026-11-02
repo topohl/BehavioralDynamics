@@ -1234,7 +1234,9 @@ mmm_combz_source_workbook <- function(root = mmm_project_root()) {
 # (SISanalyzer workbook_corrections 21-22: new columns only; combz_canonical identical).
 # Moved 2026-10-26 to the workbook with the novel-object videos scored with fixed
 # objects (outcome version ov4; SISanalyzer workbook_corrections 23-25).
-MMM_COMBZ_WORKBOOK_SHA256 <- "74136467d54b108dd180532c0bd05feeddbb9c6187139e82e16eafc484f44e73"
+# Moved 2026-11-02 to the workbook with the batch 1 corticosterone of OQ754 and
+# OQ764 paired as recorded (outcome version ov5; SISanalyzer workbook_corrections 26-28).
+MMM_COMBZ_WORKBOOK_SHA256 <- "e1ea1f49e3922a2cb9370974c9dd70a89ca33ffb4aeb1ded7cadb8c63c84abf4"
 mmm_combz_workbook <- function(root = mmm_project_root()) {
   wb <- mmm_path_get("behavior.combz_upstream_workbook", "workbook", root = root)
   sha <- mmm_file_sha256(wb)

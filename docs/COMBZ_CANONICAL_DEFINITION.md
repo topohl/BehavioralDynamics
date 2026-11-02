@@ -267,6 +267,18 @@ The animal-level table is SHA-256 `25672ebd…` (2026-10-26); the ov3 tables (`a
 are archived with a receipt under `analysis_ready/history/retired/later_outcome_combz_v3_ac6d6693/`,
 the version 2 tables (`5acb9a25…`) under `analysis_ready/history/retired/later_outcome_combz_v2_5acb9a25/`.
 
+### 4g. Version 2 on the workbook of 2026-11-02 (batch 1 corticosterone of OQ754 and OQ764)
+
+The batch 1 corticosterone values of OQ754 and OQ764 were crossed: `Data_Cort.xlsx`
+paired animal 754 with code R803 and 764 with R8K7, while the Timeline code key and
+the ELISA plate plans pair them the other way (Planning issue ISS017). SISanalyzer
+`workbook_corrections` 26-28 pair them as recorded (OQ754 4.087 / 487.69 ng/ml,
+OQ764 23.45 / 213.33). Both are batch 1 SIS males, so no CON reference and no
+threshold changes; only the corticosterone component and CombZ of the two move.
+OQ764 moves from SUS to RES (CombZ −0.875 → −0.142); OQ754 stays SUS (−0.910 →
+−1.642); 37 SUS (list `fa7b6e91…`). The producer (version 2) is unchanged; its pin
+moved to `e1ea1f49…` (outcome version ov5, configuration v1.0.5).
+
 ---
 
 ## 5. Later outcome classification (CON / RES / SUS)
