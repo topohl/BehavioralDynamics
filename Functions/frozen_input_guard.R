@@ -44,7 +44,11 @@
 # Earlier registered runs and their input lists are retained; replacement
 # receipts preserve the former producer outputs under _migration_control.
 MMM_FROZEN_PIN_LISTS <- c(
-  stage29_v105 = "analysis_ready/pipeline/29_canonical_behavior_releases/v105_dv2_968b595/audit/run_inputs.csv")
+  stage29_v105 = "analysis_ready/pipeline/29_canonical_behavior_releases/v105_dv2_968b595/audit/run_inputs.csv",
+  stage29b_v14 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.4_9b7298b/audit/input_hashes.csv",
+  stage29c_v14 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.4_9b7298b/audit/input_hashes.csv",
+  stage29d_v12 = "analysis_ready/pipeline/29d_posthoc_reporting_statistics/v1.2_9b7298b/audit/input_hashes.csv",
+  stage29f_v11 = "analysis_ready/pipeline/29f_posthoc_cage_change_series/v1.1_9b7298b/audit/input_hashes.csv")
 # Same format (input = absolute path on the recorded root, sha256), read from the repository: always present, so the
 # protection cannot be lost with a file on the data drive. Like every pin list, they apply only on the recorded root.
 MMM_REPO_PIN_LISTS <- c(

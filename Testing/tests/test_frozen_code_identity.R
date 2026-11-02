@@ -225,11 +225,11 @@ if (!in_work_tree || shallow) {
     list(what = "Stage 30 figure bundle (s30b_v14)", commit = PENDING, files = set30b),
     # 29b / 29c run before the Stage 30 run fills the S30FB_* constants of the exporter they source: its functions are
     # compared, the rest of each set by git blob (as for v1.2_bd6d205)
-    list(what = "Stage 29b (run v1.4)", commit = PENDING, files = set29b, functions_only = "Functions/stage30_figure_bundle.R"),
-    list(what = "Stage 29c (run v1.4)", commit = PENDING, files = set29c, functions_only = "Functions/stage30_figure_bundle.R"),
-    list(what = "Stage 29d (run v1.2)", commit = PENDING, files = set29d, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29b (run v1.4_9b7298b)", commit = "24f19d7a10fe44dfd0117f51fb069843cb8eb765", files = set29b, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29c (run v1.4_9b7298b)", commit = "24f19d7a10fe44dfd0117f51fb069843cb8eb765", files = set29c, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29d (run v1.2_9b7298b)", commit = "24f19d7a10fe44dfd0117f51fb069843cb8eb765", files = set29d, functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 29e (run v1.1)", commit = PENDING, files = set29e, functions_only = "Functions/stage30_figure_bundle.R"),
-    list(what = "Stage 29f (run v1.1)", commit = PENDING, files = set29f, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29f (run v1.1_9b7298b)", commit = "24f19d7a10fe44dfd0117f51fb069843cb8eb765", files = set29f, functions_only = "Functions/stage30_figure_bundle.R"),
     list(what = "Stage 32 (run v1.5)", commit = PENDING, files = set32))
   # top-level function definitions of a file (name -> deparsed body), to compare a file whose constants changed after a run
   fun_defs <- function(lines) {
