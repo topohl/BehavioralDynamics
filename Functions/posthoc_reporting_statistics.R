@@ -1,9 +1,9 @@
 # ================================================================
-# Post hoc reporting statistics of the Stage 09 associations (registry v1.1): helpers
+# Post hoc reporting statistics of the Stage 09 associations (registry v1.2): helpers
 # MMMSociability -- Functions/posthoc_reporting_statistics.R
 # ================================================================
 # Pure constants and functions for Analysis/29d_posthoc_reporting_statistics.R. Sourcing this file reads and writes nothing.
-# Implements docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.1.md (registry v1.0 on outcome version ov4, config v1.0.4) and nothing else:
+# Implements docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.2.md (registry v1.0 on outcome version ov5, config v1.0.5) and nothing else:
 #   * t and df behind every stored Stage 09 P that lacks them: the Spearman associations (all animals and per sex; the t
 #     approximation of cor.test, exact = FALSE: t = rho sqrt((n - 2) / (1 - rho^2)), df = n - 2), the feature x sex terms
 #     (estimate / SE, df = n - 4) and the batch-adjusted feature x sex differences (estimate / SE, stored df);
@@ -17,23 +17,26 @@
 # v1.0 (run v1.0_6c87c58 on ebb_v103_20261022_26de745, outcome version ov3): registry sha256
 # 817c3561aef51e13d6e94aaf3d6ef926c7f85a3f54a173848f143f18f8f5c94d, freeze commit 6e0bd10aeb07197af6395537d2b4bbd76a31e1c7,
 # frozen 2026-10-25T12:19:30+0100, ebb_v103 manifest c82a3957..., Stage 09 input 2735a940..., by sex aa71c520...
-# v1.1: frozen 2026-10-26 (4a6ad20) on ebb_v104_20261026_4b651ac and the ov4 Stage 09 rerun.
-PRS_VERSION <- "1.1"
+# v1.1 (run v1.1_68a2879 on ebb_v104_20261026_4b651ac, outcome version ov4): registry sha256
+# 3fd1a4cf3aff7ad6f525527ab41077f927b27f680cbcae44be093028bcbd725b, freeze commit 4a6ad207cf98f7408e543bf9857efa9d044b175f,
+# frozen 2026-10-26T20:54:28+0100, ebb_v104 manifest 9fe3c1a6..., Stage 09 input e064eb70..., by sex 8ff5063d...
+# The PHASE-B values are set when v1.2 is frozen and ebb_v105 and the Stage 09 rerun exist; until then every REAL-run gate fails closed.
+PRS_VERSION <- "1.2"
 PRS_REGISTRY <- list(
-  version = "1.1", file = "POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.1.md", repo_path = "docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.1.md",
-  sha256 = "3fd1a4cf3aff7ad6f525527ab41077f927b27f680cbcae44be093028bcbd725b",
-  canonical_rel = file.path("canonical", "posthoc_reporting_statistics_registry", "v1.1"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "4a6ad207cf98f7408e543bf9857efa9d044b175f", frozen_at = "2026-10-26T20:54:28+0100")
-PRS_STAGE29 <- list(bundle_id = "ebb_v104_20261026_4b651ac",
-                    manifest_sha256 = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42",
+  version = "1.2", file = "POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.2.md", repo_path = "docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.2.md",
+  sha256 = "PHASE-B",
+  canonical_rel = file.path("canonical", "posthoc_reporting_statistics_registry", "v1.2"), sha_file = "REGISTRY_SHA256.txt",
+  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+PRS_STAGE29 <- list(bundle_id = "ebb_v105_PHASE-B",
+                    manifest_sha256 = "PHASE-B",
                     files = c(C2 = "C2_estimates.csv", E = "E_multiplicity.csv", R = "R_robustness.csv"))
 PRS_STAGE09 <- list(root_rel = "pipeline/09_early_prediction/10min",
                     input_file = "tables/model_ladder_input.csv",
-                    input_sha256 = "e064eb70d9eeae407e0d09ddf0c8c7a2b6ede8fbbc465089e6b8434343c2c4e8",
+                    input_sha256 = "PHASE-B",
                     by_sex_file = "tables/primary_movement_entropyacf1_correlations_by_sex.csv",
-                    by_sex_sha256 = "8ff5063d00d63e7f889ea94673a289d0857ef61ca4dc9ab19788b7ebe3e132ff")
+                    by_sex_sha256 = "PHASE-B")
 PRS_STAGE_DIR <- "29d_posthoc_reporting_statistics"
-PRS_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.1_"
+PRS_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.2_"
 PRS_OPTIN_ENV <- "MMM_POSTHOC29D_REAL_RUN"
 PRS_FEATURES <- c("Movement_mean", "Movement_rmssd", "Entropy_acf1")
 PRS_SEXES <- c("Female", "Male")

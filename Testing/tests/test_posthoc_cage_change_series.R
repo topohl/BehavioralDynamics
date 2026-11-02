@@ -1,11 +1,11 @@
-# Contract test for the post hoc cage-change series helpers (Functions/posthoc_cage_change_series.R; registry v1.0).
+# Contract test for the post hoc cage-change series helpers (Functions/posthoc_cage_change_series.R; registry v1.1).
 #
 # Synthetic data in memory / tempdir() only: nothing here reads project data, the S: registry, a bundle or any S: path,
 # and no Analysis/ runner is sourced or executed (the runner is only read as text / parsed).
 # Checks:
 #   1. static: the runner parses its one mode (--real) before any read and requires the commit7 opt-in; the helper holds no
 #      S: path;
-#   2. run name v1.0_<commit7>;
+#   2. run name v1.1_<commit7>;
 #   3. the measure (mean of the 72 first-night bins), the two levels of rho, the contrasts and rank stability equal direct
 #      computations; the bootstrap is reproducible from its seed, keeps every Batch x Condition stratum size, and its
 #      intervals and sign P follow the stated rules; the raster cage rule; the registered-test quotation; population gates
@@ -39,7 +39,7 @@ check(inherits(try(pcs_parse_mode(character()), silent = TRUE), "try-error") && 
 ok("runner mode and opt-in; no path in the helper")
 
 # ---------------------------------------------------------------- 2. run name
-check(identical(pcs_run_name(strrep("a", 40)), "v1.0_aaaaaaa"), "run name v1.0_<commit7>")
+check(identical(pcs_run_name(strrep("a", 40)), "v1.1_aaaaaaa"), "run name v1.1_<commit7>")
 check(inherits(try(pcs_run_name("abc"), silent = TRUE), "try-error"), "a short hash is refused")
 ok("run name")
 
@@ -154,9 +154,10 @@ ok("population and reproduction gates")
 tabs <- c(T, list(animal_series = series, group_series = gs, actogram = ac, cage_raster = ras, registered_tests = rt, cohort_table = ct))
 aud <- list(gates = rbind(pg, rg), inputs = data.table(input = "x", bytes = 1, sha256 = "0", role = "test"), run = data.table(mode = "TEST"))
 OUT <- file.path(TMP, "stage")
-Wr <- pcs_write_run(OUT, "v1.0_aaaaaaa", tabs[names(PCS_TABLE_FILES)], aud, c("test"))
-check(all(Wr$post_gates$passed) && file.exists(file.path(OUT, "v1.0_aaaaaaa", PCS_MANIFEST_FILE)), "written, verified, manifest present")
-check(inherits(try(pcs_write_run(OUT, "v1.0_bbbbbbb", tabs[names(PCS_TABLE_FILES)], aud, c("test")), silent = TRUE), "try-error"), "a second run is refused")
+dir.create(file.path(OUT, "v1.0_ff01791"), recursive = TRUE)  # the v1.0 run does not block v1.1
+Wr <- pcs_write_run(OUT, "v1.1_aaaaaaa", tabs[names(PCS_TABLE_FILES)], aud, c("test"))
+check(all(Wr$post_gates$passed) && file.exists(file.path(OUT, "v1.1_aaaaaaa", PCS_MANIFEST_FILE)), "written, verified, manifest present")
+check(inherits(try(pcs_write_run(OUT, "v1.1_bbbbbbb", tabs[names(PCS_TABLE_FILES)], aud, c("test")), silent = TRUE), "try-error"), "a second run is refused")
 ok("writer")
 wipe(TMP)
 cat("All post hoc cage-change series checks passed.\n")

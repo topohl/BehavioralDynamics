@@ -1,11 +1,11 @@
 # ================================================================
-# Stage 29d - post hoc reporting statistics of the Stage 09 associations (registry v1.1)
+# Stage 29d - post hoc reporting statistics of the Stage 09 associations (registry v1.2)
 # MMMSociability -- Analysis/29d_posthoc_reporting_statistics.R
 # ================================================================
 # POST HOC descriptive reporting (decision basis USER_REQUEST, 2026-10-25: the missing test statistics of the manuscript are
-# newly exported). Implements exactly docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.1.md (registry v1.0 on outcome version ov4;
-# FROZEN before any computation; read-only copy on S: at analysis_ready/canonical/posthoc_reporting_statistics_registry/v1.1/;
-# v1.0 ran once as v1.0_6c87c58 on ebb_v103, outcome version ov3). It adds no test and changes
+# newly exported). Implements exactly docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.2.md (registry v1.0 on outcome version ov5;
+# FROZEN before any computation; read-only copy on S: at analysis_ready/canonical/posthoc_reporting_statistics_registry/v1.2/;
+# v1.0 ran once as v1.0_6c87c58 on ebb_v103 (ov3), v1.1 once as v1.1_68a2879 on ebb_v104 (ov4)). It adds no test and changes
 # no registered result: every P is a stored one, each t is the statistic behind it, and the per-sex Spearman intervals use
 # Stage 09's own bootstrap. All code is in Functions/posthoc_reporting_statistics.R.
 #

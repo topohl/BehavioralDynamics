@@ -1,11 +1,11 @@
-# Contract test for the post hoc prediction-ladder helpers (Functions/posthoc_prediction_ladder.R; registry v1.0).
+# Contract test for the post hoc prediction-ladder helpers (Functions/posthoc_prediction_ladder.R; registry v1.1).
 #
 # Synthetic data in memory / tempdir() only: nothing here reads project data, the S: registry, a bundle or any S: path,
 # and no Analysis/ runner is sourced or executed (the runner is only read as text / parsed).
 # Checks:
 #   1. static: the runner parses its one mode (--real) before any read and requires the commit7 opt-in; the helper holds no
 #      S: path; every copied Stage 09 function has the body of Analysis/09_early_prediction_model_ladder.R (ppl_ prefix);
-#   2. run name v1.0_<commit7>;
+#   2. run name v1.1_<commit7>;
 #   3. the matrix form of LOAO equals the copied loop on synthetic data with missing predictor values, and reproduces a
 #      null stream drawn with the loop (full and within-sex shuffles); the output gates pass, and fail when a stored value
 #      is changed; Freedman-Lane and BH bookkeeping;
@@ -50,7 +50,7 @@ check(identical(get("outcome_col", environment(ppl_sanitize_model_predictors)), 
 ok(sprintf("the %d Stage 09 functions are copied unchanged", length(COPIED)))
 
 # ---------------------------------------------------------------- 2. run name
-check(identical(ppl_run_name(strrep("a", 40)), "v1.0_aaaaaaa"), "run name v1.0_<commit7>")
+check(identical(ppl_run_name(strrep("a", 40)), "v1.1_aaaaaaa"), "run name v1.1_<commit7>")
 check(inherits(try(ppl_parse_mode(character()), silent = TRUE), "try-error"), "no mode other than --real")
 ok("run name and mode")
 
@@ -135,10 +135,11 @@ ok("gates fail on inconsistent inputs")
 # ---------------------------------------------------------------- 4. writer
 tabs <- R[names(PPL_TABLE_FILES)]
 aud <- list(gates = G, inputs = data.table(input = "x", bytes = 1, sha256 = "y", role = "z"), run = data.table(mode = "TEST"))
-W <- ppl_write_run(TMP, "v1.0_aaaaaaa", tabs, aud, "readme")
+dir.create(file.path(TMP, "v1.0_b7e1de8"), recursive = TRUE)  # the v1.0 run does not block v1.1
+W <- ppl_write_run(TMP, "v1.1_aaaaaaa", tabs, aud, "readme")
 check(all(W$post_gates$passed), "post-write verification passes")
 check(all(file.access(list.files(W$dir, recursive = TRUE, full.names = TRUE), 2L) != 0L), "files are read-only")
-check(inherits(try(ppl_write_run(TMP, "v1.0_bbbbbbb", tabs, aud, "readme"), silent = TRUE), "try-error"), "a second run is refused")
+check(inherits(try(ppl_write_run(TMP, "v1.1_bbbbbbb", tabs, aud, "readme"), silent = TRUE), "try-error"), "a second run is refused")
 ok("writer")
 wipe(TMP)
 cat("test_posthoc_prediction_ladder: all checks passed\n")

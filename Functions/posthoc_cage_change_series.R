@@ -1,9 +1,10 @@
 # ================================================================
-# Post hoc cage-change series (registry v1.0): helpers
+# Post hoc cage-change series (registry v1.1): helpers
 # MMMSociability -- Functions/posthoc_cage_change_series.R
 # ================================================================
 # Pure constants and functions for Analysis/29f_posthoc_cage_change_series.R. Sourcing this file reads and writes
-# nothing. Implements docs/POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.0.md and nothing else:
+# nothing. Implements docs/POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.1.md (registry v1.0 on outcome version ov5, config v1.0.5)
+# and nothing else:
 #   A  Spearman rho of first-night movement after each cage change with the later outcome (CombZ), SIS and CON, levels
 #      `all` and `within_batch`, and by sex; stratified bootstrap intervals (Batch x Condition strata, 5000 draws, one
 #      seed); three paired contrasts with a bootstrap sign P;
@@ -14,23 +15,27 @@
 # sourced first.
 # ================================================================
 
-PCS_VERSION <- "1.0"
+# v1.0 (run v1.0_ff01791 on ebb_v104_20261026_4b651ac, outcome version ov4): registry sha256
+# afd9d01966c509879b40c446f70a41f57827c1054cad3a943d1d3ca36f0422b3, freeze commit a0aaf569a0b79b0e6994632a97c43853389fea37,
+# frozen 2026-10-30T00:15:38+0100, ebb_v104 manifest 9fe3c1a6..., Stage 01 10 min 1c434ba2..., 1 min 594163d3...
+# The PHASE-B values are set when v1.1 is frozen and ebb_v105 and the Stage 01 rerun exist; until then every REAL-run gate fails closed.
+PCS_VERSION <- "1.1"
 PCS_REGISTRY <- list(
-  version = "1.0", file = "POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.0.md", repo_path = "docs/POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.0.md",
-  sha256 = "afd9d01966c509879b40c446f70a41f57827c1054cad3a943d1d3ca36f0422b3",
-  canonical_rel = file.path("canonical", "posthoc_cage_change_series_registry", "v1.0"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "a0aaf569a0b79b0e6994632a97c43853389fea37", frozen_at = "2026-10-30T00:15:38+0100")
-PCS_STAGE29 <- list(bundle_id = "ebb_v104_20261026_4b651ac",
-                    manifest_sha256 = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42",
+  version = "1.1", file = "POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.1.md", repo_path = "docs/POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.1.md",
+  sha256 = "PHASE-B",
+  canonical_rel = file.path("canonical", "posthoc_cage_change_series_registry", "v1.1"), sha_file = "REGISTRY_SHA256.txt",
+  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+PCS_STAGE29 <- list(bundle_id = "ebb_v105_PHASE-B",
+                    manifest_sha256 = "PHASE-B",
                     files = c(A4 = "A4_combz_animals.csv", A2 = "A2_prediction_animals.csv", B1 = "B1_animal_longitudinal.csv",
                               P = "P_primary_results.csv", C3 = "C3_joint_tests.csv", E0 = "E0_family_registry.csv"))
 PCS_STAGE01 <- list(root_rel = "foundations/behavior_metrics",
                     min10 = list(file = "10min_based/all_behavior_metrics.csv",
-                                 sha256 = "1c434ba23e0f767d41a1e4a2ba7e8382d033167dad1e672d8616eb75f58c97eb"),
+                                 sha256 = "PHASE-B"),
                     min1 = list(file = "1min_based/all_behavior_metrics.csv",
-                                sha256 = "594163d377a232e3cdef510086b9e869849decbae60fae57c4eb7346dac53037"))
+                                sha256 = "PHASE-B"))
 PCS_STAGE_DIR <- "29f_posthoc_cage_change_series"
-PCS_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.0_"
+PCS_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.1_"
 PCS_OPTIN_ENV <- "MMM_POSTHOC29F_REAL_RUN"
 
 PCS_CC <- c("CC1", "CC2", "CC3", "CC4")
