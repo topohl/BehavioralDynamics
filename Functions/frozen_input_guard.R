@@ -14,7 +14,7 @@
 # the ov3 CombZ table and Stage 09 ladder input); 29b / 29c v1.2 left when ebb_v104 rewrote the bundle registry; each
 # ov4 run is added after it runs.
 # Output pin lists in the repository (paths relative to the repository root) pin outputs that no run recorded:
-#   Stage 08 HMM outputs     docs/frozen_output_pins/stage08_hmm_states_20261022.csv (the 72 live files of
+#   Stage 08 HMM outputs     docs/frozen_output_pins/stage08_hmm_states_20261102.csv (the 72 live files of
 #                            analysis_ready/analyses/hmm_states/{10min,5min}, rerun 2026-10-22; historical pins and backups retained)
 # Some of those inputs are ordinary outputs that a producer stage rewrites in place:
 #   Stage 01  analysis_ready/foundations/behavior_metrics/10min_based/all_behavior_metrics.csv
@@ -51,7 +51,7 @@ MMM_FROZEN_PIN_LISTS <- c(
 # Same format (input = absolute path on the recorded root, sha256), read from the repository: always present, so the
 # protection cannot be lost with a file on the data drive. Like every pin list, they apply only on the recorded root.
 MMM_REPO_PIN_LISTS <- c(
-  stage08_hmm_20261022 = "docs/frozen_output_pins/stage08_hmm_states_20261022.csv")   # the ov3 rerun; 20261019 and 20260922 stay as history
+  stage08_hmm_20261102 = "docs/frozen_output_pins/stage08_hmm_states_20261102.csv")   # the ov5 rerun; 20261022, 20261019 and 20260922 stay as history
 
 # Output folders (relative to the project root) of the stages that write pinned files. A stage that knows its actual
 # output folder passes it instead (Stage 01 honours options(mmm.derived_metrics_dir), e.g. for the cookie data).

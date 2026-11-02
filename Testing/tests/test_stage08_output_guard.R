@@ -1,5 +1,5 @@
 # Overwrite protection of the live Stage 08 HMM outputs (Functions/frozen_input_guard.R; pin list
-# docs/frozen_output_pins/stage08_hmm_states_20261022.csv; Analysis/08_hmm_behavioral_states_optional.R).
+# docs/frozen_output_pins/stage08_hmm_states_20261102.csv; Analysis/08_hmm_behavioral_states_optional.R).
 #
 # A. the pin list: 72 files (36 per resolution) on the live root, historical hashes equal to the migration plan, current hashes equal to the rerun record; the 10-min dwell
 #    table equal to the figure-support pin; each rerun record chains to the pins before it; registered once, with Stage 08 as a self-guarded writer
@@ -21,7 +21,7 @@ errors_with <- function(expr, pattern) { m <- tryCatch({ force(expr); "" }, erro
 source("Functions/project_paths.R")
 source("Functions/frozen_input_guard.R")
 sha <- function(f) digest::digest(file = f, algo = "sha256")
-PIN <- MMM_REPO_PIN_LISTS[["stage08_hmm_20261022"]]
+PIN <- MMM_REPO_PIN_LISTS[["stage08_hmm_20261102"]]
 LIVE <- MMM_PROJECT_ROOT_DEFAULT
 
 # ---------------------------------------------------------------- A. pin list
@@ -38,12 +38,17 @@ historical <- utils::read.csv("docs/frozen_output_pins/stage08_hmm_states_202609
 historical_rel <- sub(paste0("^", LIVE, "/"), "", historical$input)
 hm <- match(historical_rel, paste0("analysis_ready/", plan$target_root_rel, "/", plan$target_file))
 check(!anyNA(hm) && all(historical$sha256 == plan$source_sha256[hm]), "A: historical pins equal the preserved migration plan")
-record <- utils::read.csv("docs/behavior_output_producer_reruns/stage08_20261022.csv", stringsAsFactors = FALSE)
+record <- utils::read.csv("docs/behavior_output_producer_reruns/stage08_20261102.csv", stringsAsFactors = FALSE)
 m <- match(rel, paste0("analysis_ready/", record$target_root_rel, "/", record$target_file))
-check(nrow(record) == 72L && !anyNA(m) && all(pl$sha256 == record$sha256[m]), "A: current pins equal the reviewed producer rerun record (2026-10-22, ov3)")
-# the chain: 20260922 (migration) -> 20261019 rerun (ov2) -> 20261022 rerun (ov3)
+check(nrow(record) == 72L && !anyNA(m) && all(pl$sha256 == record$sha256[m]), "A: current pins equal the reviewed producer rerun record (2026-11-02, ov5)")
+# the chain: 20260922 (migration) -> 20261019 rerun (ov2) -> 20261022 rerun (ov3; ov4 changed no label) -> 20261102 rerun (ov5)
+p22 <- utils::read.csv("docs/frozen_output_pins/stage08_hmm_states_20261022.csv", stringsAsFactors = FALSE)
+check(all(record$prior_sha256[m] == p22$sha256[match(pl$input, p22$input)]), "A: the 2026-11-02 rerun prior hashes are the 2026-10-22 pins")
+rec22 <- utils::read.csv("docs/behavior_output_producer_reruns/stage08_20261022.csv", stringsAsFactors = FALSE)
+m22 <- match(rel, paste0("analysis_ready/", rec22$target_root_rel, "/", rec22$target_file))
 prev <- utils::read.csv("docs/frozen_output_pins/stage08_hmm_states_20261019.csv", stringsAsFactors = FALSE)
-check(all(record$prior_sha256[m] == prev$sha256[match(pl$input, prev$input)]), "A: the 2026-10-22 rerun prior hashes are the 2026-10-19 pins")
+check(!anyNA(m22) && all(rec22$sha256[m22] == p22$sha256[match(pl$input, p22$input)]) &&
+        all(rec22$prior_sha256[m22] == prev$sha256[match(pl$input, prev$input)]), "A: the 2026-10-22 record chains the 2026-10-19 pins to its own")
 rec19 <- utils::read.csv("docs/behavior_output_producer_reruns/stage08_20261019.csv", stringsAsFactors = FALSE)
 m19 <- match(rel, paste0("analysis_ready/", rec19$target_root_rel, "/", rec19$target_file))
 check(!anyNA(m19) && all(rec19$sha256[m19] == prev$sha256[match(pl$input, prev$input)]) &&
@@ -52,9 +57,7 @@ check(!anyNA(m19) && all(rec19$sha256[m19] == prev$sha256[match(pl$input, prev$i
 fsb <- Filter(function(e) is.call(e) && identical(e[[1]], as.name("<-")) && identical(e[[2]], as.name("FSB_HMM_DWELL")),
               as.list(parse("Functions/figure_support_bundle.R")))
 dwell <- eval(fsb[[1]][[3]], baseenv())
-# fsb_v11 (outcome version ov5): the pin is PHASE-B until the ov5 Stage 08 rerun and its new pin list; then the strict check applies
-check(identical(dwell$sha256, "PHASE-B") || pl$sha256[endsWith(pl$input, "/10min/tables/hmm_state_dwell_times.csv")] == dwell$sha256,
-      "A: the dwell table equals the figure-support pin (PHASE-B until the ov5 Stage 08 rerun)")
+check(pl$sha256[endsWith(pl$input, "/10min/tables/hmm_state_dwell_times.csv")] == dwell$sha256, "A: the dwell table equals the figure-support pin")
 check(sum(grepl("stage08", c(names(MMM_FROZEN_PIN_LISTS), names(MMM_REPO_PIN_LISTS)))) == 1 && "08" %in% MMM_SELF_GUARDED_STAGES &&
         identical(MMM_PINNED_WRITER_ROOTS[["08"]], "analysis_ready/analyses/hmm_states"), "A: registered once; Stage 08 guards its own folders")
 ok("72 pinned files, consistent with historical migration, rerun record and figure-support pin")
@@ -98,7 +101,7 @@ live <- make_root(paste0("s08live_", as.integer(Sys.time())))
 options(mmm.live_root_aliases = c(LIVE, live), mmm.allow_pinned_overwrite = FALSE); Sys.setenv(MMM_ALLOW_PINNED_OVERWRITE = "")
 check(nrow(mmm_frozen_guard_pins(live)) == 72, "B: on the stand-in live root the 72 pins map onto its files")
 before <- snapshot_files(live)
-check(errors_with(suppressMessages(stage08_prologue(live)), "Stage 08 rewrites 72 file.*hmm_states/10min.*hmm_states/5min.*stage08_hmm_20261022"),
+check(errors_with(suppressMessages(stage08_prologue(live)), "Stage 08 rewrites 72 file.*hmm_states/10min.*hmm_states/5min.*stage08_hmm_20261102"),
       "B: Stage 08 stops at its guard, naming both resolutions and the pin list")
 check(errors_with(suppressMessages(stage08_prologue(live, list(mmm.hmm.sensitivity_bin_levels = character(0)))), "Stage 08 rewrites 36 file"),
       "B: a primary-only run is refused for its 36 files")
