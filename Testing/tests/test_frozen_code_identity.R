@@ -39,11 +39,13 @@ pinned_constants <- function(file, names) {
 }
 
 s32 <- pinned_constants("Functions/stage32_run.R",
-                        c("S32_FROZEN_CODE_SHA256", "S32_NUMERIC_CODE", "S32_REGISTRY", "S32_ADDENDUM", "S32_ADDENDUM2", "S32_ADDENDUM3", "S32_ADDENDUM4", "S32_ABORTED"))
+                        c("S32_FROZEN_CODE_SHA256", "S32_NUMERIC_CODE", "S32_REGISTRY", "S32_ADDENDUM", "S32_ADDENDUM2", "S32_ADDENDUM3", "S32_ADDENDUM4", "S32_ADDENDUM5", "S32_ABORTED"))
 s30 <- pinned_constants("Functions/stage30_screen.R", c("S30SC_CODE_SHA256", "S30SC_REGISTRY_SHA256", "S30SC_REGISTRY_MD_SHA256"))
 phc <- pinned_constants("Functions/posthoc_con_contrasts.R", "PHC_REGISTRY")$PHC_REGISTRY
 pmf <- pinned_constants("Functions/posthoc_movement_combz_fit.R", "PMF_REGISTRY")$PMF_REGISTRY
 prs <- pinned_constants("Functions/posthoc_reporting_statistics.R", "PRS_REGISTRY")$PRS_REGISTRY
+ppl <- pinned_constants("Functions/posthoc_prediction_ladder.R", "PPL_REGISTRY")$PPL_REGISTRY
+pcs <- pinned_constants("Functions/posthoc_cage_change_series.R", "PCS_REGISTRY")$PCS_REGISTRY
 fsb <- pinned_constants("Functions/figure_support_bundle.R", "FSB_COMBZ_CODE")$FSB_COMBZ_CODE
 
 PENDING <- "PHASE-B"
@@ -52,8 +54,11 @@ note_pending <- function(what) { pending <<- c(pending, what); cat("  pending:",
 # The frozen configuration R file (LF bytes; .gitattributes eol=lf). v1.0.1: f34c7624... (docs/STAGE29_RELEASE_v1.0.1_dv2.md),
 # checked at its release commit in section 3. v1.0.2: 491d4146... (docs/STAGE29_RELEASE_v1.0.2_ov2.md), checked at its release
 # commit in section 3. v1.0.3: ab322542... (frozen_on 2026-10-22, commit 494e877; docs/STAGE29_RELEASE_v1.0.3_ov3.md), checked at
-# its release commit in section 3. v1.0.4: the frozen file (frozen_on 2026-10-26, commit 2d0c525; docs/STAGE29_RELEASE_v1.0.4_ov4.md).
-CONFIG_R <- list(version = "1.0.4", sha256 = "aef46fe5a3298984463c3064a0b2bfec540efa0c98dc4801f470ef9e73148b34")
+# its release commit in section 3. v1.0.4: aef46fe5... (frozen_on 2026-10-26, commit 2d0c525; docs/STAGE29_RELEASE_v1.0.4_ov4.md), checked
+# at its release commit in section 3. v1.0.5: the draft (frozen_on PHASE-B) until the freeze writes the frozen file
+# (docs/STAGE29_RELEASE_v1.0.5_ov5.md).
+CONFIG_R <- list(version = "1.0.5", sha256 = "fb2f75d9a1c51523e6f3fa1945ea0d419782222eea72774a490e4cf57e406f94")
+CONFIG_R_V104 <- list(commit = "6d81c73dc6f3681b8cb582bd0afb7b647c756fa6", sha256 = "aef46fe5a3298984463c3064a0b2bfec540efa0c98dc4801f470ef9e73148b34")
 CONFIG_R_V103 <- list(commit = "78a6c60b60654a14af2cee70acee714bf99bea06", sha256 = "ab322542446b7b66040f80f3f6499164b2c34048a04b0e4d36f8686d689c0dfd")
 CONFIG_R_V102 <- list(commit = "a46be6a288032d97392a5f16f8eb81d7d1bd2890", sha256 = "491d41464a0098538a3ebb68899ec869e0b4c345e54473de90de29e250686bb7")
 CONFIG_R_V101 <- list(commit = "b2ce5072ccbfd94e203fa7efa614dcc11e623337", sha256 = "f34c762488279f38322f649d2ac6398ebb1f820675436b610cd48417f98fcb2d")
@@ -63,25 +68,28 @@ cat("1. pinned bytes\n")
 shared <- intersect(names(s32$S32_FROZEN_CODE_SHA256), names(s30$S30SC_CODE_SHA256))
 check(length(shared) == 4L && identical(s32$S32_FROZEN_CODE_SHA256[shared], s30$S30SC_CODE_SHA256[shared]),
       "S32_FROZEN_CODE_SHA256 and S30SC_CODE_SHA256 must pin the four shared files to the same sha256")
-# Stage 32 v1.4 (addendum A4) pins the exporter as the s30b_v13 / 29b / 29c v1.3 runs leave it (PHASE-B until then); the v1.1
-# pin of the same file (db396fcd, the file at 5394f2f), the v1.2 pin (15509cb1, the file at 5482c43) and the v1.3 pin (6bb4ce9e,
-# the file at 660e2f6) are checked at their run commits in section 3.
+# Stage 32 v1.5 (addendum A5) pins the exporter as the s30b_v14 / 29b / 29c v1.4 runs leave it (PHASE-B until then); the v1.1
+# pin of the same file (db396fcd, the file at 5394f2f), the v1.2 pin (15509cb1, the file at 5482c43), the v1.3 pin (6bb4ce9e,
+# the file at 660e2f6) and the v1.4 pin (39ca0ed3, the file at dab983e) are checked at their run commits in section 3.
 S32_V11_EXPORTER_SHA256 <- "db396fcd456e11e33908ecbb04233d9c4acaec960373d515cdcfba2a8fd0c05c"
 S32_V12_EXPORTER_SHA256 <- "15509cb1477b32885747637cff5f756f2bafb786a00d776d880b9f5daf08ce47"
 S32_V13_EXPORTER_SHA256 <- "6bb4ce9e38e247abebf40ba3f5342ce6ef3285e45b86e73d583dda2ee36a6fe5"
+S32_V14_EXPORTER_SHA256 <- "39ca0ed3c90ed93c30906eec229ec817937ca899b8b5519d29ee13864528224b"
 byte_pins <- c(s32$S32_FROZEN_CODE_SHA256,
                s30$S30SC_CODE_SHA256[setdiff(names(s30$S30SC_CODE_SHA256), shared)],
-               # Stage 30 registries v1.0 to v1.2 (frozen; superseded by v1.1 to v1.3, never edited)
+               # Stage 30 registries v1.0 to v1.3 (frozen; superseded by v1.1 to v1.4, never edited)
                "docs/stage30/stage30_registry_v1.0.json" = "5c252bf699bc0f517c5508854d710bbaa014d4b6fe98d128eb0071bde89dd05e",
                "docs/stage30/STAGE30_REGISTRY_v1.0.md" = "e12b390b3c8bfadd32e5d2aae319f6053c0875893a41b3cf3bd60553d5bdf531",
                "docs/stage30/stage30_registry_v1.1.json" = "236f98682a2d8f671601d7eb00ac67cba8a9cc3925c26d75cc23f661f085af1a",
                "docs/stage30/STAGE30_REGISTRY_v1.1.md" = "c630a1bcf8d7652caaa0e156385a3d0bab237aca47fe0619cc51495b26915f27",
                "docs/stage30/stage30_registry_v1.2.json" = "2e119a8e07748085fae19525f8dd12fb01d4d812b89507725e7183b8339f57c1",
                "docs/stage30/STAGE30_REGISTRY_v1.2.md" = "9a686235909adb95e53dac0902613305cf8a738327104ae764585d83252877fb",
-               "docs/stage30/stage30_registry_v1.3.json" = s30$S30SC_REGISTRY_SHA256,
-               "docs/stage30/STAGE30_REGISTRY_v1.3.md" = s30$S30SC_REGISTRY_MD_SHA256,
+               "docs/stage30/stage30_registry_v1.3.json" = "365de4e94a6908afd457f209bb1aba265b6f7972ee2cccb84358e1bbb32484ac",
+               "docs/stage30/STAGE30_REGISTRY_v1.3.md" = "78f0dec78ed7d1c59898e29a418dff5ced1e9f60c9739af1fd0f747983d853b0",
+               "docs/stage30/stage30_registry_v1.4.json" = s30$S30SC_REGISTRY_SHA256,
+               "docs/stage30/STAGE30_REGISTRY_v1.4.md" = s30$S30SC_REGISTRY_MD_SHA256,
                # a literal: Testing/audits/verify_protected_outputs.R reads this pin by regular expression
-               "Functions/behavior_analysis_config.R" = "aef46fe5a3298984463c3064a0b2bfec540efa0c98dc4801f470ef9e73148b34")
+               "Functions/behavior_analysis_config.R" = "fb2f75d9a1c51523e6f3fa1945ea0d419782222eea72774a490e4cf57e406f94")
 check(identical(unname(byte_pins[["Functions/behavior_analysis_config.R"]]), CONFIG_R$sha256), "the configuration byte pin must equal CONFIG_R")
 for (f in names(byte_pins)[byte_pins == PENDING]) note_pending(paste("byte pin of", f))
 byte_pins <- byte_pins[byte_pins != PENDING]
@@ -150,6 +158,15 @@ if (!in_work_tree || shallow) {
     list(what = "Stage 29 v1.0.1 release (run v101_dv2_b2ce507)", by = "config v1.0.2 release v102", commit = "b2ce5072ccbfd94e203fa7efa614dcc11e623337", files = set29),
     list(what = "Stage 29 config v1.0.2 release (run v102_dv2_a46be6a)", by = "config v1.0.3 release v103", commit = "a46be6a288032d97392a5f16f8eb81d7d1bd2890", files = set29),
     list(what = "Stage 29 config v1.0.3 release (run v103_dv2_78a6c60)", by = "config v1.0.4 release v104", commit = "78a6c60b60654a14af2cee70acee714bf99bea06", files = set29),
+    list(what = "Stage 29 config v1.0.4 release (run v104_dv2_6d81c73)", by = "config v1.0.5 release v105", commit = "6d81c73dc6f3681b8cb582bd0afb7b647c756fa6", files = set29),
+    list(what = "Stage 30 (run v1.3_0baf369)", by = "registry v1.4", commit = "0baf369848b2cacdffe3532c5ab7820734aaaa33", files = c(set30, "docs/stage30/stage30_registry_v1.3.json")),
+    list(what = "Stage 30 figure bundle (s30b_v13_20261026_dab983e)", by = "s30b_v14", commit = "dab983e76b1b8003f6eb601087a3f06be6fc5728", files = set30b),
+    list(what = "Stage 29b (run v1.3_68a2879)", by = "registry v1.4", commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5", files = set29b),
+    list(what = "Stage 29c (run v1.3_68a2879)", by = "registry v1.4", commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5", files = set29c),
+    list(what = "Stage 29d (run v1.1_68a2879)", by = "registry v1.2", commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5", files = set29d),
+    list(what = "Stage 29e (run v1.0_b7e1de8)", by = "registry v1.1", commit = "b7e1de8eac5ec1e4bb3658aa96bfe1cbdb3b892e", files = set29e),
+    list(what = "Stage 29f (run v1.0_ff01791)", by = "registry v1.1", commit = "ff0179184c422d3fb298827fea9ec5c0337899a8", files = set29f),
+    list(what = "Stage 32 (run v1.4_e951980)", by = "run v1.5 (addendum A5)", commit = "e9519804776c7c14a448389a75ba7e9c88d8769e", files = set32),
     list(what = "Stage 30 (run v1.2_30c7000)", by = "registry v1.3", commit = "30c7000f3e03e293369ea8c02d5dbf2a5b8e8284", files = c(set30, "docs/stage30/stage30_registry_v1.2.json")),
     list(what = "Stage 30 figure bundle (s30b_v12_20261022_660e2f6)", by = "s30b_v13", commit = "660e2f60dd40861d1f53126818d246b0bf83e49b", files = set30b),
     list(what = "Stage 29b (run v1.2_bd6d205)", by = "registry v1.3", commit = "bd6d205349bcf9760694dd0d530e316b72b54302", files = set29b),
@@ -182,6 +199,13 @@ if (!in_work_tree || shallow) {
   v13_exporter <- paste0(paste(git("show", "aff7c47120184b29c7a387be55d1256ce1a094ab:Functions/stage30_figure_bundle.R"), collapse = "\n"), "\n")
   check(identical(digest::digest(v13_exporter, algo = "sha256", serialize = FALSE), S32_V13_EXPORTER_SHA256),
         "Stage 32 v1.3: the exporter at its run commit differs from its frozen pin 6bb4ce9e")
+  v14_exporter <- paste0(paste(git("show", "e9519804776c7c14a448389a75ba7e9c88d8769e:Functions/stage30_figure_bundle.R"), collapse = "\n"), "\n")
+  check(identical(digest::digest(v14_exporter, algo = "sha256", serialize = FALSE), S32_V14_EXPORTER_SHA256),
+        "Stage 32 v1.4: the exporter at its run commit differs from its frozen pin 39ca0ed3")
+  check(identical(digest::digest(paste0(paste(git("show", paste0(CONFIG_R_V104$commit, ":Functions/behavior_analysis_config.R")), collapse = "\n"), "\n"),
+                                 algo = "sha256", serialize = FALSE), CONFIG_R_V104$sha256),
+        "config v1.0.4: Functions/behavior_analysis_config.R at the release commit differs from the frozen aef46fe5")
+  ok("config v1.0.4: the frozen R file (aef46fe5) is the file at the v104 release commit")
   check(identical(digest::digest(paste0(paste(git("show", paste0(CONFIG_R_V103$commit, ":Functions/behavior_analysis_config.R")), collapse = "\n"), "\n"),
                                  algo = "sha256", serialize = FALSE), CONFIG_R_V103$sha256),
         "config v1.0.3: Functions/behavior_analysis_config.R at the release commit differs from the frozen ab322542")
@@ -197,17 +221,17 @@ if (!in_work_tree || shallow) {
   # registered and current: unchanged since the run commit (pending until the run exists)
   current <- list(
     list(what = "Stage 32 numeric code since the aborted execution", commit = s32$S32_ABORTED$commit, files = s32$S32_NUMERIC_CODE),
-    list(what = "Stage 29 config v1.0.4 release (run v104_dv2_6d81c73)", commit = "6d81c73dc6f3681b8cb582bd0afb7b647c756fa6", files = set29),
-    list(what = "Stage 30 (run v1.3_0baf369)", commit = "0baf369848b2cacdffe3532c5ab7820734aaaa33", files = c(set30, "docs/stage30/stage30_registry_v1.3.json")),
-    list(what = "Stage 30 figure bundle (s30b_v13_20261026_dab983e)", commit = "dab983e76b1b8003f6eb601087a3f06be6fc5728", files = set30b),
+    list(what = "Stage 29 config v1.0.5 release (run v105_dv2)", commit = PENDING, files = set29),
+    list(what = "Stage 30 (run v1.4)", commit = PENDING, files = c(set30, "docs/stage30/stage30_registry_v1.4.json")),
+    list(what = "Stage 30 figure bundle (s30b_v14)", commit = PENDING, files = set30b),
     # 29b / 29c run before the Stage 30 run fills the S30FB_* constants of the exporter they source: its functions are
     # compared, the rest of each set by git blob (as for v1.2_bd6d205)
-    list(what = "Stage 29b (run v1.3_68a2879)", commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5", files = set29b, functions_only = "Functions/stage30_figure_bundle.R"),
-    list(what = "Stage 29c (run v1.3_68a2879)", commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5", files = set29c, functions_only = "Functions/stage30_figure_bundle.R"),
-    list(what = "Stage 29d (run v1.1_68a2879)", commit = "68a2879d5d1a077e7e99621759140c6e681b6cf5", files = set29d, functions_only = "Functions/stage30_figure_bundle.R"),
-    list(what = "Stage 29e (run v1.0_b7e1de8)", commit = "b7e1de8eac5ec1e4bb3658aa96bfe1cbdb3b892e", files = set29e, functions_only = "Functions/stage30_figure_bundle.R"),
-    list(what = "Stage 29f (run v1.0_ff01791)", commit = "ff0179184c422d3fb298827fea9ec5c0337899a8", files = set29f, functions_only = "Functions/stage30_figure_bundle.R"),
-    list(what = "Stage 32 (run v1.4_e951980)", commit = "e9519804776c7c14a448389a75ba7e9c88d8769e", files = set32))
+    list(what = "Stage 29b (run v1.4)", commit = PENDING, files = set29b, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29c (run v1.4)", commit = PENDING, files = set29c, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29d (run v1.2)", commit = PENDING, files = set29d, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29e (run v1.1)", commit = PENDING, files = set29e, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 29f (run v1.1)", commit = PENDING, files = set29f, functions_only = "Functions/stage30_figure_bundle.R"),
+    list(what = "Stage 32 (run v1.5)", commit = PENDING, files = set32))
   # top-level function definitions of a file (name -> deparsed body), to compare a file whose constants changed after a run
   fun_defs <- function(lines) {
     ex <- as.list(parse(text = lines, keep.source = FALSE))
@@ -234,6 +258,7 @@ if (!in_work_tree || shallow) {
     list(file = s32$S32_ADDENDUM2$repo_path, commit = s32$S32_ADDENDUM2$freeze_commit, sha = s32$S32_ADDENDUM2$sha256),
     list(file = s32$S32_ADDENDUM3$repo_path, commit = s32$S32_ADDENDUM3$freeze_commit, sha = s32$S32_ADDENDUM3$sha256),
     list(file = s32$S32_ADDENDUM4$repo_path, commit = s32$S32_ADDENDUM4$freeze_commit, sha = s32$S32_ADDENDUM4$sha256),
+    list(file = s32$S32_ADDENDUM5$repo_path, commit = s32$S32_ADDENDUM5$freeze_commit, sha = s32$S32_ADDENDUM5$sha256),
     # the v1.0 registries of the superseded post hoc runs (frozen, never edited)
     list(file = "docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.0.md", commit = "322be31af04003b1a573f5ec3ee09b013046175c",
          sha = "a6435d8d84b164671b59486f7a3eb9af2bff29bd251c58866cd4b777f9fa0604"),
@@ -251,9 +276,22 @@ if (!in_work_tree || shallow) {
          sha = "168a01a7e148b981a969258803ddf79c567b00da4776c07e71dc158b578d0c72"),
     list(file = "docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.0.md", commit = "6e0bd10aeb07197af6395537d2b4bbd76a31e1c7",
          sha = "817c3561aef51e13d6e94aaf3d6ef926c7f85a3f54a173848f143f18f8f5c94d"),
+    # the registries of the superseded post hoc runs on outcome version ov4 (frozen, never edited)
+    list(file = "docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.3.md", commit = "2b9de5cefa055acd602c1eea8aa450febfd00f1d",
+         sha = "c594d4e84b3fc81d3a3f3c5aaab932191949a1c1b162c7e62bf871f8f7e26c0d"),
+    list(file = "docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.3.md", commit = "bc3fd8dd5662fd1fb4da788e8ca0dfe7f63dae18",
+         sha = "eb452dfff7dbe8688b2e821b05baa5bbe8af51c22e9c806ac3778ac5679bae46"),
+    list(file = "docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.1.md", commit = "4a6ad207cf98f7408e543bf9857efa9d044b175f",
+         sha = "3fd1a4cf3aff7ad6f525527ab41077f927b27f680cbcae44be093028bcbd725b"),
+    list(file = "docs/POSTHOC_PREDICTION_LADDER_REGISTRY_v1.0.md", commit = "8cfced38dbac606379b75428a53d182c4da6013e",
+         sha = "d1621461c74eeb2f50abdfd625107a7fb1949858b82babe10a644d4a1a79c20d"),
+    list(file = "docs/POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.0.md", commit = "a0aaf569a0b79b0e6994632a97c43853389fea37",
+         sha = "afd9d01966c509879b40c446f70a41f57827c1054cad3a943d1d3ca36f0422b3"),
     list(file = phc$repo_path, commit = phc$freeze_commit, sha = phc$sha256),
     list(file = pmf$repo_path, commit = pmf$freeze_commit, sha = pmf$sha256),
-    list(file = prs$repo_path, commit = prs$freeze_commit, sha = prs$sha256))
+    list(file = prs$repo_path, commit = prs$freeze_commit, sha = prs$sha256),
+    list(file = ppl$repo_path, commit = ppl$freeze_commit, sha = ppl$sha256),
+    list(file = pcs$repo_path, commit = pcs$freeze_commit, sha = pcs$sha256))
   for (r in regs[vapply(regs, function(r) identical(r$sha, PENDING), TRUE)]) note_pending(paste("registry", basename(r$file)))
   regs <- regs[!vapply(regs, function(r) identical(r$sha, PENDING), TRUE)]
   for (r in regs) {
