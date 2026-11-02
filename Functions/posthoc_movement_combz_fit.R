@@ -29,13 +29,13 @@
 # v1.3 (run v1.3_68a2879 on ebb_v104_20261026_4b651ac, outcome version ov4): registry sha256
 # eb452dfff7dbe8688b2e821b05baa5bbe8af51c22e9c806ac3778ac5679bae46, freeze commit bc3fd8dd5662fd1fb4da788e8ca0dfe7f63dae18,
 # frozen 2026-10-26T20:54:12+0100, ebb_v104 manifest 9fe3c1a6..., A2 e4c0fbcb...
-# The PHASE-B values are set when v1.4 is frozen and ebb_v105 exists; until then every REAL-run gate fails closed.
+# v1.4: frozen 2026-11-02 (1438b0b) on ebb_v105_20261102_5f0403e.
 PMF_VERSION <- "1.4"
 PMF_REGISTRY <- list(
   version = "1.4", file = "POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.4.md", repo_path = "docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.4.md",
-  sha256 = "PHASE-B",
+  sha256 = "ed927735115d3fc7d1f85b86b542a2d67547554c4ce86f2f598005ad626455ef",
   canonical_rel = file.path("canonical", "posthoc_movement_combz_fit_registry", "v1.4"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+  freeze_commit = "1438b0b9176576ae9b72d6084348d32ded847004", frozen_at = "2026-11-02T19:41:19+0100")
 PMF_STAGE29 <- list(bundle_id = "ebb_v105_20261102_5f0403e",
                     manifest_sha256 = "4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce",
                     a2_file = "A2_prediction_animals.csv", a2_sha256 = "8e931c2c8cf938657e30c0f074c2474b019c9218b68e1192eebd6098f43c927f")

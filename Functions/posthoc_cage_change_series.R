@@ -18,22 +18,22 @@
 # v1.0 (run v1.0_ff01791 on ebb_v104_20261026_4b651ac, outcome version ov4): registry sha256
 # afd9d01966c509879b40c446f70a41f57827c1054cad3a943d1d3ca36f0422b3, freeze commit a0aaf569a0b79b0e6994632a97c43853389fea37,
 # frozen 2026-10-30T00:15:38+0100, ebb_v104 manifest 9fe3c1a6..., Stage 01 10 min 1c434ba2..., 1 min 594163d3...
-# The PHASE-B values are set when v1.1 is frozen and ebb_v105 and the Stage 01 rerun exist; until then every REAL-run gate fails closed.
+# v1.1: frozen 2026-11-02 (34c921e) on ebb_v105_20261102_5f0403e.
 PCS_VERSION <- "1.1"
 PCS_REGISTRY <- list(
   version = "1.1", file = "POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.1.md", repo_path = "docs/POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.1.md",
-  sha256 = "PHASE-B",
+  sha256 = "5a6c2fc363b73dd33aefd3860cd9923926c1534ca0cea53642cf6ac95c8e1b4c",
   canonical_rel = file.path("canonical", "posthoc_cage_change_series_registry", "v1.1"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+  freeze_commit = "34c921e2924a2fd527a97ec947b2d2222d5c2e9d", frozen_at = "2026-11-02T19:41:25+0100")
 PCS_STAGE29 <- list(bundle_id = "ebb_v105_20261102_5f0403e",
                     manifest_sha256 = "4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce",
                     files = c(A4 = "A4_combz_animals.csv", A2 = "A2_prediction_animals.csv", B1 = "B1_animal_longitudinal.csv",
                               P = "P_primary_results.csv", C3 = "C3_joint_tests.csv", E0 = "E0_family_registry.csv"))
 PCS_STAGE01 <- list(root_rel = "foundations/behavior_metrics",
                     min10 = list(file = "10min_based/all_behavior_metrics.csv",
-                                 sha256 = "PHASE-B"),
+                                 sha256 = "1fa6f1136592f3902051990e95342bdd4379afda64d891cc59c8bf36624bd8ca"),
                     min1 = list(file = "1min_based/all_behavior_metrics.csv",
-                                sha256 = "PHASE-B"))
+                                sha256 = "7673a30a050faaea54482ede0f5f50e049f09b33c0d702cd5b529f23de64805d"))
 PCS_STAGE_DIR <- "29f_posthoc_cage_change_series"
 PCS_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.1_"
 PCS_OPTIN_ENV <- "MMM_POSTHOC29F_REAL_RUN"
