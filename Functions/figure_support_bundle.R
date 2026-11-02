@@ -47,8 +47,8 @@ FSB_BUNDLE_PREFIX <- "fsb_v11"   # v1 (fsb_v1_20260930_f06552c), v2 (fsb_v2_2026
 # v5 = v4 on the corrected outcome (config v1.0.2, outcome version ov2); v6 = v5 on outcome version ov3 (config v1.0.3, narrowed organ
 # exclusions); v8 = v7 on outcome version ov4 (config v1.0.4, novel object scored with fixed objects), with the pins of the ov4 runs;
 # v9 = v8 (every pin unchanged) plus E5-E8; v10 = v9 (every pin unchanged) plus S1-S6; v11 = v10 on outcome version ov5 (config
-# v1.0.5, batch 1 corticosterone of OQ754 and OQ764 paired as recorded; OQ764 SUS -> RES), with the pins of the ov5 runs (PHASE-B
-# until they exist); the v10 values are in git history (b74873b), the v7 values at daafa7a, the v5 values at 8212df4
+# v1.0.5, batch 1 corticosterone of OQ754 and OQ764 paired as recorded; OQ764 SUS -> RES), with the pins of the ov5 runs;
+# the v10 values are in git history (b74873b), the v7 values at daafa7a, the v5 values at 8212df4
 FSB_STATUS_REAL <- "FROZEN"
 FSB_STATUS_DRY <- "DRY_RUN_NOT_FOR_USE"
 FSB_TOL <- 1e-12
