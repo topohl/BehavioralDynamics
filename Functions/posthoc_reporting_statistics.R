@@ -27,8 +27,8 @@ PRS_REGISTRY <- list(
   sha256 = "PHASE-B",
   canonical_rel = file.path("canonical", "posthoc_reporting_statistics_registry", "v1.2"), sha_file = "REGISTRY_SHA256.txt",
   freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
-PRS_STAGE29 <- list(bundle_id = "ebb_v105_PHASE-B",
-                    manifest_sha256 = "PHASE-B",
+PRS_STAGE29 <- list(bundle_id = "ebb_v105_20261102_5f0403e",
+                    manifest_sha256 = "4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce",
                     files = c(C2 = "C2_estimates.csv", E = "E_multiplicity.csv", R = "R_robustness.csv"))
 PRS_STAGE09 <- list(root_rel = "pipeline/09_early_prediction/10min",
                     input_file = "tables/model_ladder_input.csv",

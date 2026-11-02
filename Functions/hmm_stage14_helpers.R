@@ -790,13 +790,13 @@ dhm_resolution <- function(variant, component) {
 # 65821453..., CombZ 5acb9a25...; the 2026-10-06c promotion used ebb_v101_20260929_b2ce507, manifest ec59aa33..., release
 # v101_dv2_b2ce507 with canonical_window_metrics fc053468..., sus list dea3804b..., CombZ 1f6a2a69....
 # The Stage 30 v1.0 features stay the source of the group-blind inactivity values (v1.1 recomputes the same features).
-MMM_DHM_EBB_ID <- "ebb_v105_PHASE-B"
+MMM_DHM_EBB_ID <- "ebb_v105_20261102_5f0403e"
 MMM_DHM_S29_RELEASE <- "v105_dv2_968b595"
 MMM_DHM_INPUT_SHA256 <- c(
   sus_animals = "fa7b6e91cf08c339f50ea57c39d467ec22a338cc2fe4c78cf08156bd7c466ac0",
   con_animals = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
   later_outcome_combz = "150181b62af13584f7fb47addaf60b72867176d67e3a3c31a48f0eb8abcb4a61",
-  ebb_manifest = "PHASE-B",
+  ebb_manifest = "4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce",
   stage29_canonical_window_metrics = "f447bbb6431565868816b4bf2259b40084d031a0cf1ad38976f64a2e345c597f",
   stage30_features_full_precision = "5d196b218ea6e441bc346a2f3d494fa5419742199e2d367b664ec8e7e599bb83"
 )

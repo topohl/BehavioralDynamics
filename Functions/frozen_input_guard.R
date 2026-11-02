@@ -40,12 +40,10 @@
 # ov3 from 2026-10-22). Outcome version ov5 (2026-11-02): the Stage 29 v104, 29d v1.1, 29e v1.0, 29f v1.0, Stage 30 v1.3 and
 # Stage 32 v1.4 lists left the guard before Stage 09 was rerun (they pin the ov4 CombZ table, the Stage 01 tables or the Stage 09
 # outputs, which the ov5 reruns of the producer and Stages 01, 08 and 09 replace); 29b / 29c v1.3 leave when ebb_v105 rewrites
-# the bundle registry; each ov5 run is added after it runs.
+# the bundle registry (they left at ebb_v105); each ov5 run is added after it runs.
 # Earlier registered runs and their input lists are retained; replacement
 # receipts preserve the former producer outputs under _migration_control.
 MMM_FROZEN_PIN_LISTS <- c(
-  stage29b_v13 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.3_68a2879/audit/input_hashes.csv",
-  stage29c_v13 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.3_68a2879/audit/input_hashes.csv",
   stage29_v105 = "analysis_ready/pipeline/29_canonical_behavior_releases/v105_dv2_968b595/audit/run_inputs.csv")
 # Same format (input = absolute path on the recorded root, sha256), read from the repository: always present, so the
 # protection cannot be lost with a file on the data drive. Like every pin list, they apply only on the recorded root.
