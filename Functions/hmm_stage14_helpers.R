@@ -781,21 +781,23 @@ dhm_resolution <- function(variant, component) {
 # input is hash-gated and the A1 / L1 values are gated against the frozen
 # registered tables (1e-9). Returns list(blocks, gates, inputs); stops if any
 # gate fails.
-# The bundle and the Stage 29 release of config v1.0.4 (outcome version ov4; promotion of 2026-10-26). The 2026-10-22 promotion
+# The bundle and the Stage 29 release of config v1.0.5 (outcome version ov5; PHASE-B until they exist). The 2026-10-26 promotion
+# used ebb_v104_20261026_4b651ac (manifest 9fe3c1a6...), release v104_dv2_6d81c73 (canonical_window_metrics f1dd449f...), sus list
+# 83e097e9..., CombZ 25672ebd...; the 2026-10-22 promotion
 # used ebb_v103_20261022_26de745 (manifest c82a3957...), release v103_dv2_78a6c60 (canonical_window_metrics 232446be...), sus list
 # 83e097e9..., CombZ ac6d6693...; the 2026-10-19 promotion
 # used ebb_v102_20261019_677ed97 (manifest 41b8ce81...), release v102_dv2_a46be6a (canonical_window_metrics 0e8b4498...), sus list
 # 65821453..., CombZ 5acb9a25...; the 2026-10-06c promotion used ebb_v101_20260929_b2ce507, manifest ec59aa33..., release
 # v101_dv2_b2ce507 with canonical_window_metrics fc053468..., sus list dea3804b..., CombZ 1f6a2a69....
 # The Stage 30 v1.0 features stay the source of the group-blind inactivity values (v1.1 recomputes the same features).
-MMM_DHM_EBB_ID <- "ebb_v104_20261026_4b651ac"
-MMM_DHM_S29_RELEASE <- "v104_dv2_6d81c73"
+MMM_DHM_EBB_ID <- "ebb_v105_PHASE-B"
+MMM_DHM_S29_RELEASE <- "v105_dv2_PHASE-B"
 MMM_DHM_INPUT_SHA256 <- c(
-  sus_animals = "83e097e9146dcfb95b135862fc47d2420d1c271513b64f60b23a7e1198b30fb4",
+  sus_animals = "fa7b6e91cf08c339f50ea57c39d467ec22a338cc2fe4c78cf08156bd7c466ac0",
   con_animals = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
-  later_outcome_combz = "25672ebd419419bc3842d2a7ca04301a1bed2494fb8c7994ad34b729da42f848",
-  ebb_manifest = "9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42",
-  stage29_canonical_window_metrics = "f1dd449f652715a0f357dc14591e90b6e3b0ed685b76df38c583f768d120d33c",
+  later_outcome_combz = "150181b62af13584f7fb47addaf60b72867176d67e3a3c31a48f0eb8abcb4a61",
+  ebb_manifest = "PHASE-B",
+  stage29_canonical_window_metrics = "PHASE-B",
   stage30_features_full_precision = "5d196b218ea6e441bc346a2f3d494fa5419742199e2d367b664ec8e7e599bb83"
 )
 
