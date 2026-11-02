@@ -8,7 +8,7 @@ This folder is organized as a staged, reviewer-safe pipeline. The scripts remain
 
 | Layer | Scripts | How they run |
 |---|---|---|
-| Frozen lineage | 29 (release v104_dv2_6d81c73), 29b, 29c, 30, 32, the bundle writers 16b, 16c and 30b, the CombZ producer, the configuration freezer | once each, into new run or bundle folders, behind identity gates; their code sets are checked by `Testing/tests/test_frozen_code_identity.R` |
+| Frozen lineage | 29 (release v105_dv2_968b595), 29b, 29c, 30, 32, the bundle writers 16b, 16c and 30b, the CombZ producer, the configuration freezer | once each, into new run or bundle folders, behind identity gates; their code sets are checked by `Testing/tests/test_frozen_code_identity.R` |
 | Inputs the frozen runs pinned | 01, 09, 28 | they rewrite pinned files in place, so the frozen-input guard refuses them on the live root |
 | Systems dashboard and heatmaps | 14, with inputs 04-09, 11-13 and supporting 13/14 | guarded sandbox, then promotion with a producer-rerun record |
 | CC4 candidates | 31, 31b, 31c, 31d | manually, into new run-id folders |

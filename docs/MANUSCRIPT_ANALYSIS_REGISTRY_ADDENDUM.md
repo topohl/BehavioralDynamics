@@ -6,8 +6,8 @@ as Stage 09's registry entry, "unchanged". Editing it would contradict them, and
 a missing path.
 
 Several rows describe the state before the 2026-09-20 CombZ correction, the 2026-09-22 leading-bin fix and the
-2026-10-05 retirements. Read these rows through the table below. Current values are those of outcome version ov4
-(2026-10-26): the frozen Stage 29 v104 bundle (`canonical/behavior_bundle/ebb_v104_20261026_4b651ac/`) and the live
+2026-10-05 retirements. Read these rows through the table below. Current values are those of outcome version ov5
+(2026-11-02): the frozen Stage 29 v105 bundle (`canonical/behavior_bundle/ebb_v105_20261102_5f0403e/`) and the live
 Stage 09 tables, which agree; the values in brackets marked v101 are those of the 2026-09-29 release.
 
 | Registry row | What the row says | What holds now |

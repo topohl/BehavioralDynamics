@@ -1588,3 +1588,24 @@ tables byte for byte with the v1.0.4 code).
   heatmap values and HMM tables unchanged), promoted with backup `_migration_control/stage14_before_rerun_20261026` (record
   `stage14_20261026.csv`); then `fsb_v8_20261026_f78472f` (174/174 gates).
 Earlier runs and bundles stay. Protection: `docs/PROTECTED_OUTPUTS.md`.
+
+## 2026-11-02 outcome version ov5: batch 1 corticosterone of OQ754 and OQ764 paired as recorded (erratum E16)
+
+By user decision (2026-11-02) the batch 1 corticosterone values of OQ754 and OQ764 are paired as the ELISA records pair them
+(SISanalyzer workbook corrections 26-28, workbook `e1ea1f49...`): only the corticosterone component and CombZ of the two change;
+OQ764 moves from SUS to RES (CON 24 / RES 56 / SUS 37; RFID cohort 24 / 53 / 34). Every registered analysis was rerun on this
+outcome under configuration v1.0.5, with no analytic change (the CONTROL rehearsal reproduced all 23 v104 tables byte for byte).
+- CombZ producer version 2 live on the new workbook: table `150181b6...`; the ov4 tables are archived with a receipt under
+  `analysis_ready/history/retired/later_outcome_combz_v4_25672ebd/`.
+- Stage 01 rerun (only OQ764's Group changes); Stage 08 rerun (group-blind HMM, identical apart from Group; pin list
+  `stage08_hmm_states_20261102`); Stage 09 (both resolutions) after the ov4 lists that pin its outputs left the guard; the ov4
+  Stage 09 output is kept in `_migration_control/stage09_before_b1_cort_pairing_20261102/`.
+- Stage 29 release `v105_dv2_968b595` and bundle `ebb_v105_20261102_5f0403e`; post hoc 29b and 29c `v1.4_9b7298b`, 29d `v1.2_9b7298b`,
+  29f `v1.1_9b7298b`, 29e `v1.1_d4498e0` (after Stage 14); Stage 30 `v1.4_b6209bc` (OK=48) and `s30b_v14_20261102_49cfac4`.
+- Stage 32 `v1.5_d156a8c` under addendum A5 (frozen at ddaa868): H01-H13 fitted, none rejected (smallest adjusted P 0.168); all 54 fits OK.
+- Stage 33 `v1.0_ABCDE_41165a0` under addendum 4 (frozen at 1d1b8b2): 108 of 108 hard gates; GB-14b, GA-11 and GA-15 recorded
+  as not held, as before.
+- Stage 14 sandbox (independent validation 32/32; 2,655 fixed feature columns identical; only OQ764's group and the CombZ and
+  corticosterone component of OQ754 and OQ764 change), promoted with backup `_migration_control/stage14_before_rerun_20261102`
+  (record `stage14_20261102.csv`); then `fsb_v11_20261102_e9bb0f0` (242/242 gates).
+Earlier runs and bundles stay. Protection: `docs/PROTECTED_OUTPUTS.md`.
