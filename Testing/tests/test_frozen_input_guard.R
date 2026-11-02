@@ -13,7 +13,7 @@ check <- function(cond, msg) if (!isTRUE(cond)) fail(msg) else invisible(TRUE)
 ok <- function(msg) cat("  ok  ", msg, "\n")
 
 source("Functions/frozen_input_guard.R")
-check("stage29_v104" %in% names(MMM_FROZEN_PIN_LISTS), "current release inputs are registered")   # v103 until 2026-10-26, v102 until 2026-10-22
+check(!"stage29_v104" %in% names(MMM_FROZEN_PIN_LISTS), "the superseded ov4 release inputs left the guard (stage29_v105 is added after its run)")   # v104 until 2026-11-02, v103 until 2026-10-26, v102 until 2026-10-22
 # Synthetic IDs keep fixture coverage independent of released run versions.
 MMM_FROZEN_PIN_LISTS <- c(fixture_release = "analysis_ready/pipeline/fixture_release/inputs.csv",
                           fixture_followup = "analysis_ready/pipeline/fixture_followup/inputs.csv",
