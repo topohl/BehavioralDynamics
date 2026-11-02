@@ -94,7 +94,7 @@ sh14 <- if (file.exists(file.path(S14, PPL_STAGE14$scores_file))) s30fb_sha(file
 gate("2-inputs", paste0(PPL_STAGE14$scores_file, ": SHA-256 = pinned"), identical(sh14, PPL_STAGE14$scores_sha256), sh14)
 inp(file.path(S14, PPL_STAGE14$scores_file), "stage14 domain heatmap animal scores", sh14)
 REC <- file.path(MMM_REPO_ROOT, PPL_STAGE14$record_repo_path); shr <- phc_sha_lf(REC)
-gate("2-inputs", "Stage 14 promotion record stage14_20261026: SHA-256 (LF form) = pinned", identical(shr, PPL_STAGE14$record_sha256), shr)
+gate("2-inputs", paste0("Stage 14 promotion record ", sub("[.]csv$", "", basename(PPL_STAGE14$record_repo_path)), ": SHA-256 (LF form) = pinned"), identical(shr, PPL_STAGE14$record_sha256), shr)
 rec <- fread(REC, colClasses = "character"); rr <- rec[target_root_rel == PPL_STAGE14$root_rel & target_file == PPL_STAGE14$scores_file]
 gate("2-inputs", "the promotion record lists the scores file with the pinned SHA-256", nrow(rr) == 1L && identical(rr$sha256, PPL_STAGE14$scores_sha256), paste(rr$sha256))
 inp(REC, "stage14 promotion record (repository)", shr)

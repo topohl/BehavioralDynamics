@@ -36,7 +36,7 @@ PPL_STAGE14 <- list(root_rel = "analyses/systems_dashboard/5min",
                     scores_file = "tables/systems_sis_domain_heatmap_animal_scores.csv",
                     scores_sha256 = "be33cfb904a865f91e06844dd1999508fa435e626532c531814bdf1ec3bebf91",
                     record_repo_path = "docs/behavior_output_producer_reruns/stage14_20261102.csv",
-                    record_sha256 = "920d1e2111ac822a61356bc4d186ee89a0a7cbcfae12b3130e5cfb831927a2e6",
+                    record_sha256 = "6462e90f31a119272071da27026a857938aa15bb3be804769cccb6d4eef1cb83",  # LF form
                     heatmap_id = "cc1_a1", variant = "picked")
 PPL_STAGE_DIR <- "29e_posthoc_prediction_ladder"
 PPL_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.1_"
