@@ -1,0 +1,27 @@
+{
+  "vpo_run": "vpo_t1_20261102_2117_a1d32eb",
+  "baseline": "vpo_t1_20261102_1832_a62d1d1",
+  "baseline_diff_rows": 739,
+  "failed_paths": 705,
+  "out_of_scope": 0,
+  "by_scope": {
+    "config v1.0.5 R file (B3, frozen 53b9cc1)": 1,
+    "Stage 08 HMM states (B6) + its pin list": 65,
+    "Stage 33 rerun (B14)": 77,
+    "ebb_v105 (B10)": 25,
+    "config v1.0.5 frozen copy + config registry row (B3)": 7,
+    "fsb_v11 (B16)": 44,
+    "canonical CombZ tables (producer live on ov5, B2)": 7,
+    "29b / 29c v1.4, 29d v1.2, 29f v1.1 registries + runs (B11)": 45,
+    "29e v1.1 registry + run (B15)": 15,
+    "s30b_v14 (B12)": 22,
+    "Stage 30 registry v1.4 + run (B12)": 32,
+    "Stage 32 addendum A5 copy + run v1.5 (B13)": 30,
+    "Stage 01 behaviour metrics, Group of OQ764 (B5)": 29,
+    "Stage 09 early prediction (B7)": 170,
+    "Stage 29 v105 release (B9)": 28,
+    "Exp9_manuscript: ebb_v105 / fsb_v11 / s30b_v14 imports, Figure 1 + ED1-4 + ED10 promotion, s30 receipt (..54254aa)": 92,
+    "Exp9_manuscript: ctp_v15 import (ED1-3)": 16
+  },
+  "note": "Every failed baseline_diff path is a change of the authorized ov5 rerun (B1 corticosterone of OQ754/OQ764 paired as recorded, OQ764 SUS -> RES, 2026-11-02); the raw audit stays FAIL; the next round starts from the closing run."
+}
