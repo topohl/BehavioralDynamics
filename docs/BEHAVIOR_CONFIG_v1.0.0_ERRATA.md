@@ -278,3 +278,11 @@ The tracked object keypoints of the novel-object videos could jump onto the othe
 The NOR component and CombZ of almost every animal change (median 0.0066, max 0.263, OR419); the thresholds move to -0.430645863 (male) and -0.324382285 (female). No RES/SUS label changes (38 SUS; lists byte-identical); the components present are unchanged. The producer is unchanged (version 2; `docs/COMBZ_CANONICAL_DEFINITION.md` section 4f).
 
 An outcome version is immutable, so config v1.0.4 adds `ov4_fixed_objects` (release; CombZ table `25672ebd...`, list `83e097e9...`, workbook `74136467...`) and marks `ov3_organ_exclusions` superseded, with its table archived. No numeric or logical leaf changes. Release record: `docs/STAGE29_RELEASE_v1.0.4_ov4.md`.
+
+## E16. Batch 1 corticosterone of OQ754 and OQ764 paired as recorded; outcome version ov5 and config v1.0.5 (2026-11-02)
+
+`Data_Cort.xlsx`, the source of the batch 1 corticosterone values, paired animal 754 with code R803 and 764 with R8K7. The Timeline code key (OQ754 = R8K7, OQ764 = R8O3, written R803 on the plate) and the ELISA plate plans (R8K7 / 754 in wells D4-D6 and R803 / 764 in wells H4-H6 of both plates) pair them the other way; the other 18 batch 1 animals agree with these records exactly (Planning issue ISS017). After the ELISA QC, SISanalyzer `workbook_corrections` 26-28 pair them as recorded in the workbook (`e1ea1f49...`): OQ754 4.087 / 487.69 ng/ml, OQ764 23.45 / 213.33.
+
+Both are batch 1 SIS males, so no CON reference and no threshold changes; only the corticosterone component and CombZ of the two change. OQ764 moves from SUS to RES (CombZ -0.875 to -0.142; RFID-tracked, CC1); OQ754 stays SUS (-0.910 to -1.642); 37 SUS. The producer is unchanged (version 2; `docs/COMBZ_CANONICAL_DEFINITION.md` section 4g).
+
+An outcome version is immutable, so config v1.0.5 adds `ov5_b1_cort_pairing` (release; CombZ table `150181b6...`, list `fa7b6e91...`, workbook `e1ea1f49...`) and marks `ov4_fixed_objects` superseded, with its table archived. No numeric or logical leaf changes. Release record: `docs/STAGE29_RELEASE_v1.0.5_ov5.md`.
