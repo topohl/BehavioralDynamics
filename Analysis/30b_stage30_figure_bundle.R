@@ -4,8 +4,8 @@
 # ================================================================
 # The ONLY writer of the Stage 30 figure bundle that Exp9_manuscript imports (record: docs/STAGE30_FIGURE_BUNDLE_v1.md).
 # It fits, tests and refits nothing and produces no p or q value. It copies frozen values from the Stage 30 REAL run
-# pipeline/30_exploratory_screen/<S30FB_STAGE30$run_name> (registry v1.3 on outcome version ov4; s30b_v10 was built from
-# v1.0_be71e2f, s30b_v11 from v1.1_8f47527, s30b_v12 from v1.2_30c7000) and adds only descriptive summaries (counts, medians, quartiles, centroid
+# pipeline/30_exploratory_screen/<S30FB_STAGE30$run_name> (registry v1.4 on outcome version ov5; s30b_v10 was built from
+# v1.0_be71e2f, s30b_v11 from v1.1_8f47527, s30b_v12 from v1.2_30c7000, s30b_v13 from v1.3_0baf369) and adds only descriptive summaries (counts, medians, quartiles, centroid
 # means) and the unit rescaling of stored CIs (Functions/stage30_figure_bundle.R). Every input is hash-gated first:
 #   * the frozen Stage 30 run: audit/output_manifest.csv (pinned SHA-256) and its 27 files, README commit / registry lines;
 #   * the Stage 30 registry JSON of S30FB_STAGE30$registry_version;

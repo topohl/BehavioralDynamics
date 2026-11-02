@@ -22,6 +22,9 @@ docs/stage30/STAGE30_REGISTRY_v1.2.md eol=crlf
 # Stage 30 registry v1.3 (built in the ov4 Phase B by Analysis/_supporting/stage30_registry_v1_3.R --build, which writes CRLF).
 docs/stage30/stage30_registry_v1.3.json eol=crlf
 docs/stage30/STAGE30_REGISTRY_v1.3.md eol=crlf
+# Stage 30 registry v1.4 (built in the ov5 Phase B by Analysis/_supporting/stage30_registry_v1_4.R --build, which writes CRLF).
+docs/stage30/stage30_registry_v1.4.json eol=crlf
+docs/stage30/STAGE30_REGISTRY_v1.4.md eol=crlf
 # Frozen configuration (v1.0.2 from 2026-10-19: R file sha256 491d4146..., docs/STAGE29_RELEASE_v1.0.2_ov2.md; v1.0.3 from its
 # Phase B' freeze, docs/STAGE29_RELEASE_v1.0.3_ov3.md).
 Functions/behavior_analysis_config.R eol=lf
