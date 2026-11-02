@@ -31,7 +31,7 @@ PPL_STAGE29 <- list(bundle_id = "ebb_v105_PHASE-B",
                     files = c(C2 = "C2_estimates.csv", E = "E_multiplicity.csv", A2 = "A2_prediction_animals.csv", A3 = "A3_permutation_draws.csv"))
 PPL_STAGE09 <- list(root_rel = "pipeline/09_early_prediction/10min",
                     input_file = "tables/model_ladder_input.csv",
-                    input_sha256 = "PHASE-B")
+                    input_sha256 = "e85671a8e2f5bb3c99eecb807eafef77142c9a8339763b92361018e3ac95930b")
 PPL_STAGE14 <- list(root_rel = "analyses/systems_dashboard/5min",
                     scores_file = "tables/systems_sis_domain_heatmap_animal_scores.csv",
                     scores_sha256 = "PHASE-B",
