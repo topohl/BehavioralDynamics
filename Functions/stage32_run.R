@@ -109,7 +109,7 @@ S32_RUN_MODE <- "REAL_POST_HOC_CONTEXT"
 # frozen inputs (registry sections 1, 5, 8; addendum A5 item 1); relative to the RFID project root unless absolute.
 # v1.4 (outcome version ov4): ebb_v104_20261026_4b651ac (manifest 9fe3c1a6..., B1 b2fc9e5e...), combz 25672ebd..., sus 83e097e9...,
 # stage09_input e064eb70..., Stage 29 v104_dv2_6d81c73 exposure a34a064b..., stage09_cv 3804497a..., continuous f12f31c0....
-# The PHASE-B values are set from the config v1.0.5 runs (Stage 09, Stage 29 v105, ebb_v105) before the A5 freeze.
+# The v1.5 values below are from the config v1.0.5 runs (Stage 09 2026-11-02, Stage 29 v105_dv2_968b595, ebb_v105_20261102_5f0403e).
 # v1.3 (outcome version ov3): ebb_v103_20261022_26de745 (manifest c82a3957..., B1 d24ff505...), combz ac6d6693..., sus 83e097e9...,
 # stage09_input 2735a940..., Stage 29 v103_dv2_78a6c60 exposure a34a064b..., stage09_cv 986c640d..., continuous dbdd6486....
 # v1.2 (outcome version ov2): ebb_v102_20261019_677ed97 (manifest 41b8ce81..., B1 56ac6608...), combz 5acb9a25..., sus 65821453...,
