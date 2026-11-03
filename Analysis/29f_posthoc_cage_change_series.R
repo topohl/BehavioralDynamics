@@ -1,10 +1,11 @@
 # ================================================================
-# Stage 29f - post hoc cage-change series: early movement after each cage change, and the home-cage series (registry v1.1)
+# Stage 29f - post hoc cage-change series: early movement after each cage change, and the home-cage series (registry v1.2)
 # MMMSociability -- Analysis/29f_posthoc_cage_change_series.R
 # ================================================================
 # POST HOC (decision basis USER_REQUEST, 2026-10-30, figure review proposals A and D). Implements exactly
-# docs/POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.1.md (registry v1.0 on outcome version ov5; FROZEN before any computation; read-only
-# copy on S: at analysis_ready/canonical/posthoc_cage_change_series_registry/v1.1/; v1.0 ran once as v1.0_ff01791 on ebb_v104, ov4): A the Spearman association of first-night movement
+# docs/POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.2.md (registry v1.0 on outcome version ov6; FROZEN before any computation; read-only
+# copy on S: at analysis_ready/canonical/posthoc_cage_change_series_registry/v1.2/; v1.0 ran once as v1.0_ff01791 on ebb_v104 (ov4),
+# v1.1 once as v1.1_9b7298b on ebb_v105 (ov5)): A the Spearman association of first-night movement
 # after each cage change with the later outcome, SIS and CON, with stratified bootstrap intervals and three paired
 # contrasts; B rank stability across cage changes; C the display tables of a home-cage Extended Data page. NOT BLIND: the
 # registry discloses an unregistered look of 2026-10-29. All code is in Functions/posthoc_cage_change_series.R.

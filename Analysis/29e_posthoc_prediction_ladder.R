@@ -1,10 +1,11 @@
 # ================================================================
-# Stage 29e - post hoc prediction ladder: the Stage 09 ladder completed and extended (registry v1.1)
+# Stage 29e - post hoc prediction ladder: the Stage 09 ladder completed and extended (registry v1.2)
 # MMMSociability -- Analysis/29e_posthoc_prediction_ladder.R
 # ================================================================
 # POST HOC (decision basis USER_REQUEST, 2026-10-29, Extended Data 4 rework). Implements exactly
-# docs/POSTHOC_PREDICTION_LADDER_REGISTRY_v1.1.md (registry v1.0 on outcome version ov5; FROZEN before any computation; read-only
-# copy on S: at analysis_ready/canonical/posthoc_prediction_ladder_registry/v1.1/; v1.0 ran once as v1.0_b7e1de8 on ebb_v104, ov4): A the within-sex permutation P of the two sex-adjusted
+# docs/POSTHOC_PREDICTION_LADDER_REGISTRY_v1.2.md (registry v1.0 on outcome version ov6; FROZEN before any computation; read-only
+# copy on S: at analysis_ready/canonical/posthoc_prediction_ladder_registry/v1.2/; v1.0 ran once as v1.0_b7e1de8 on ebb_v104 (ov4),
+# v1.1 once as v1.1_d4498e0 on ebb_v105 (ov5)): A the within-sex permutation P of the two sex-adjusted
 # registered models (Stage 09's PR2 unchanged); B the first-night Figure 1c domains alone and added to mean movement
 # (exploratory; Freedman-Lane for the increments); C-E descriptive feature correlations, per-animal values, display lines
 # and the interactions per SD. All code is in Functions/posthoc_prediction_ladder.R.

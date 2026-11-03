@@ -1,9 +1,9 @@
 # ================================================================
-# Post hoc prediction ladder (registry v1.1): helpers
+# Post hoc prediction ladder (registry v1.2): helpers
 # MMMSociability -- Functions/posthoc_prediction_ladder.R
 # ================================================================
 # Pure constants and functions for Analysis/29e_posthoc_prediction_ladder.R. Sourcing this file reads and writes nothing.
-# Implements docs/POSTHOC_PREDICTION_LADDER_REGISTRY_v1.1.md (registry v1.0 on outcome version ov5, config v1.0.5) and nothing else:
+# Implements docs/POSTHOC_PREDICTION_LADDER_REGISTRY_v1.2.md (registry v1.0 on outcome version ov6, config v1.0.6) and nothing else:
 #   A  the registered Stage 09 ladder completed: the five models reproduced, a within-sex outcome permutation for the two
 #      sex-adjusted models (Holm over the two; Stage 09's PR2 unchanged), the behaviour-only null draws re-exported;
 #   B  beyond movement (exploratory): each first-night Figure 1c domain alone and added to mean movement, and all
@@ -19,19 +19,22 @@
 # v1.0 (run v1.0_b7e1de8 on ebb_v104_20261026_4b651ac, outcome version ov4): registry sha256
 # d1621461c74eeb2f50abdfd625107a7fb1949858b82babe10a644d4a1a79c20d, freeze commit 8cfced38dbac606379b75428a53d182c4da6013e,
 # frozen 2026-10-29T18:30:49+0100, ebb_v104 manifest 9fe3c1a6..., Stage 09 input e064eb70..., Stage 14 scores 4176382f... (stage14_20261026)
-# v1.1: frozen 2026-11-02 (836a28f) on ebb_v105_20261102_5f0403e.
-PPL_VERSION <- "1.1"
+# v1.1 (run v1.1_d4498e0 on ebb_v105_20261102_5f0403e, outcome version ov5): registry sha256
+# 806b76f010ed8ab9820c7141c51ced8b79827d21cb77b7ba16bb7665948decde, freeze commit 836a28f39373bdf52f268cef6a1f0e954a285f01,
+# frozen 2026-11-02T20:48:12+0100, ebb_v105 manifest 4f777f6d..., Stage 09 input e85671a8..., Stage 14 scores be33cfb9... (stage14_20261102)
+# The PHASE-B values are set when v1.2 is frozen and ebb_v106 exists; until then every REAL-run gate fails closed.
+PPL_VERSION <- "1.2"
 PPL_REGISTRY <- list(
-  version = "1.1", file = "POSTHOC_PREDICTION_LADDER_REGISTRY_v1.1.md", repo_path = "docs/POSTHOC_PREDICTION_LADDER_REGISTRY_v1.1.md",
-  sha256 = "806b76f010ed8ab9820c7141c51ced8b79827d21cb77b7ba16bb7665948decde",
-  canonical_rel = file.path("canonical", "posthoc_prediction_ladder_registry", "v1.1"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "836a28f39373bdf52f268cef6a1f0e954a285f01", frozen_at = "2026-11-02T20:48:12+0100")
-PPL_STAGE29 <- list(bundle_id = "ebb_v105_20261102_5f0403e",
-                    manifest_sha256 = "4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce",
+  version = "1.2", file = "POSTHOC_PREDICTION_LADDER_REGISTRY_v1.2.md", repo_path = "docs/POSTHOC_PREDICTION_LADDER_REGISTRY_v1.2.md",
+  sha256 = "PHASE-B",
+  canonical_rel = file.path("canonical", "posthoc_prediction_ladder_registry", "v1.2"), sha_file = "REGISTRY_SHA256.txt",
+  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+PPL_STAGE29 <- list(bundle_id = "ebb_v106_PHASE-B",
+                    manifest_sha256 = "PHASE-B",
                     files = c(C2 = "C2_estimates.csv", E = "E_multiplicity.csv", A2 = "A2_prediction_animals.csv", A3 = "A3_permutation_draws.csv"))
 PPL_STAGE09 <- list(root_rel = "pipeline/09_early_prediction/10min",
                     input_file = "tables/model_ladder_input.csv",
-                    input_sha256 = "e85671a8e2f5bb3c99eecb807eafef77142c9a8339763b92361018e3ac95930b")
+                    input_sha256 = "PHASE-B")
 PPL_STAGE14 <- list(root_rel = "analyses/systems_dashboard/5min",
                     scores_file = "tables/systems_sis_domain_heatmap_animal_scores.csv",
                     scores_sha256 = "be33cfb904a865f91e06844dd1999508fa435e626532c531814bdf1ec3bebf91",
@@ -39,7 +42,7 @@ PPL_STAGE14 <- list(root_rel = "analyses/systems_dashboard/5min",
                     record_sha256 = "6462e90f31a119272071da27026a857938aa15bb3be804769cccb6d4eef1cb83",  # LF form
                     heatmap_id = "cc1_a1", variant = "picked")
 PPL_STAGE_DIR <- "29e_posthoc_prediction_ladder"
-PPL_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.1_"
+PPL_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.2_"
 PPL_OPTIN_ENV <- "MMM_POSTHOC29E_REAL_RUN"
 
 PPL_FEATURES <- c("Movement_mean", "Movement_rmssd", "Entropy_acf1")

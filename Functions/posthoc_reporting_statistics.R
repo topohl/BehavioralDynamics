@@ -1,9 +1,9 @@
 # ================================================================
-# Post hoc reporting statistics of the Stage 09 associations (registry v1.2): helpers
+# Post hoc reporting statistics of the Stage 09 associations (registry v1.3): helpers
 # MMMSociability -- Functions/posthoc_reporting_statistics.R
 # ================================================================
 # Pure constants and functions for Analysis/29d_posthoc_reporting_statistics.R. Sourcing this file reads and writes nothing.
-# Implements docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.2.md (registry v1.0 on outcome version ov5, config v1.0.5) and nothing else:
+# Implements docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.3.md (registry v1.0 on outcome version ov6, config v1.0.6) and nothing else:
 #   * t and df behind every stored Stage 09 P that lacks them: the Spearman associations (all animals and per sex; the t
 #     approximation of cor.test, exact = FALSE: t = rho sqrt((n - 2) / (1 - rho^2)), df = n - 2), the feature x sex terms
 #     (estimate / SE, df = n - 4) and the batch-adjusted feature x sex differences (estimate / SE, stored df);
@@ -20,23 +20,26 @@
 # v1.1 (run v1.1_68a2879 on ebb_v104_20261026_4b651ac, outcome version ov4): registry sha256
 # 3fd1a4cf3aff7ad6f525527ab41077f927b27f680cbcae44be093028bcbd725b, freeze commit 4a6ad207cf98f7408e543bf9857efa9d044b175f,
 # frozen 2026-10-26T20:54:28+0100, ebb_v104 manifest 9fe3c1a6..., Stage 09 input e064eb70..., by sex 8ff5063d...
-# v1.2: frozen 2026-11-02 (e58dd62) on ebb_v105_20261102_5f0403e.
-PRS_VERSION <- "1.2"
+# v1.2 (run v1.2_9b7298b on ebb_v105_20261102_5f0403e, outcome version ov5): registry sha256
+# 2b91320a275fd29093a828182d5b1dcfc4a7c88d60a224f095ff30a6859fc8c8, freeze commit e58dd6246a21fbbb4d8ebca726a40fe972aa863f,
+# frozen 2026-11-02T19:41:22+0100, ebb_v105 manifest 4f777f6d..., Stage 09 input e85671a8..., by sex 9fa32add...
+# The PHASE-B values are set when v1.3 is frozen and ebb_v106 exists; until then every REAL-run gate fails closed.
+PRS_VERSION <- "1.3"
 PRS_REGISTRY <- list(
-  version = "1.2", file = "POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.2.md", repo_path = "docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.2.md",
-  sha256 = "2b91320a275fd29093a828182d5b1dcfc4a7c88d60a224f095ff30a6859fc8c8",
-  canonical_rel = file.path("canonical", "posthoc_reporting_statistics_registry", "v1.2"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "e58dd6246a21fbbb4d8ebca726a40fe972aa863f", frozen_at = "2026-11-02T19:41:22+0100")
-PRS_STAGE29 <- list(bundle_id = "ebb_v105_20261102_5f0403e",
-                    manifest_sha256 = "4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce",
+  version = "1.3", file = "POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.3.md", repo_path = "docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.3.md",
+  sha256 = "PHASE-B",
+  canonical_rel = file.path("canonical", "posthoc_reporting_statistics_registry", "v1.3"), sha_file = "REGISTRY_SHA256.txt",
+  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+PRS_STAGE29 <- list(bundle_id = "ebb_v106_PHASE-B",
+                    manifest_sha256 = "PHASE-B",
                     files = c(C2 = "C2_estimates.csv", E = "E_multiplicity.csv", R = "R_robustness.csv"))
 PRS_STAGE09 <- list(root_rel = "pipeline/09_early_prediction/10min",
                     input_file = "tables/model_ladder_input.csv",
-                    input_sha256 = "e85671a8e2f5bb3c99eecb807eafef77142c9a8339763b92361018e3ac95930b",
+                    input_sha256 = "PHASE-B",
                     by_sex_file = "tables/primary_movement_entropyacf1_correlations_by_sex.csv",
-                    by_sex_sha256 = "9fa32addb16ae046140eec2d02121bbaa6cbbc753a561ef99bfd7445610f47fa")
+                    by_sex_sha256 = "PHASE-B")
 PRS_STAGE_DIR <- "29d_posthoc_reporting_statistics"
-PRS_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.2_"
+PRS_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.3_"
 PRS_OPTIN_ENV <- "MMM_POSTHOC29D_REAL_RUN"
 PRS_FEATURES <- c("Movement_mean", "Movement_rmssd", "Entropy_acf1")
 PRS_SEXES <- c("Female", "Male")

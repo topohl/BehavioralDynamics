@@ -1,10 +1,10 @@
 # ================================================================
-# Post hoc per-sex least-squares display line, CombZ on early movement (registry v1.4): helpers
+# Post hoc per-sex least-squares display line, CombZ on early movement (registry v1.5): helpers
 # MMMSociability -- Functions/posthoc_movement_combz_fit.R
 # ================================================================
 # Pure constants and functions for Analysis/29c_posthoc_movement_combz_fit.R. Sourcing this file reads and writes nothing.
-# Implements docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.4.md: registry v1.0 (FROZEN 2026-10-12T11:30:00+0200, commit 2be501d,
-# sha256 a617bb5b...; run v1.0_fd61cd9) on outcome version ov5 (config v1.0.5, batch 1 corticosterone of OQ754 and OQ764 paired as recorded)
+# Implements docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.5.md: registry v1.0 (FROZEN 2026-10-12T11:30:00+0200, commit 2be501d,
+# sha256 a617bb5b...; run v1.0_fd61cd9) on outcome version ov6 (config v1.0.6, ISS input audit fixes)
 # and nothing else:
 #   * data: A2_prediction_animals of the Stage 29 bundle in PMF_STAGE29, y = observed_CombZ, x = Movement_mean; per sex every animal with finite x and y;
 #   * one stats::lm(y ~ x) per sex; the fitted line on 101 equally spaced x from that sex's minimum to its maximum x;
@@ -29,19 +29,22 @@
 # v1.3 (run v1.3_68a2879 on ebb_v104_20261026_4b651ac, outcome version ov4): registry sha256
 # eb452dfff7dbe8688b2e821b05baa5bbe8af51c22e9c806ac3778ac5679bae46, freeze commit bc3fd8dd5662fd1fb4da788e8ca0dfe7f63dae18,
 # frozen 2026-10-26T20:54:12+0100, ebb_v104 manifest 9fe3c1a6..., A2 e4c0fbcb...
-# v1.4: frozen 2026-11-02 (1438b0b) on ebb_v105_20261102_5f0403e.
-PMF_VERSION <- "1.4"
+# v1.4 (run v1.4_9b7298b on ebb_v105_20261102_5f0403e, outcome version ov5): registry sha256
+# ed927735115d3fc7d1f85b86b542a2d67547554c4ce86f2f598005ad626455ef, freeze commit 1438b0b9176576ae9b72d6084348d32ded847004,
+# frozen 2026-11-02T19:41:19+0100, ebb_v105 manifest 4f777f6d..., A2 8e931c2c...
+# The PHASE-B values are set when v1.5 is frozen and ebb_v106 exists; until then every REAL-run gate fails closed.
+PMF_VERSION <- "1.5"
 PMF_REGISTRY <- list(
-  version = "1.4", file = "POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.4.md", repo_path = "docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.4.md",
-  sha256 = "ed927735115d3fc7d1f85b86b542a2d67547554c4ce86f2f598005ad626455ef",
-  canonical_rel = file.path("canonical", "posthoc_movement_combz_fit_registry", "v1.4"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "1438b0b9176576ae9b72d6084348d32ded847004", frozen_at = "2026-11-02T19:41:19+0100")
-PMF_STAGE29 <- list(bundle_id = "ebb_v105_20261102_5f0403e",
-                    manifest_sha256 = "4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce",
-                    a2_file = "A2_prediction_animals.csv", a2_sha256 = "8e931c2c8cf938657e30c0f074c2474b019c9218b68e1192eebd6098f43c927f")
+  version = "1.5", file = "POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.5.md", repo_path = "docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.5.md",
+  sha256 = "PHASE-B",
+  canonical_rel = file.path("canonical", "posthoc_movement_combz_fit_registry", "v1.5"), sha_file = "REGISTRY_SHA256.txt",
+  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+PMF_STAGE29 <- list(bundle_id = "ebb_v106_PHASE-B",
+                    manifest_sha256 = "PHASE-B",
+                    a2_file = "A2_prediction_animals.csv", a2_sha256 = "PHASE-B")
 PMF_STAGE_DIR <- "29c_posthoc_movement_combz_fit"
 # any earlier REAL output or staging folder (at any commit) blocks a REAL run: the registry allows exactly one
-PMF_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.4_"
+PMF_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.5_"
 PMF_OPTIN_ENV <- "MMM_POSTHOC29C_REAL_RUN"
 
 PMF_X <- "Movement_mean"

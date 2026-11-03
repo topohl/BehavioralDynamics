@@ -1,4 +1,4 @@
-# Contract test for the post hoc movement-CombZ display-line helpers (Functions/posthoc_movement_combz_fit.R; registry v1.4).
+# Contract test for the post hoc movement-CombZ display-line helpers (Functions/posthoc_movement_combz_fit.R; registry v1.5).
 #
 # Synthetic data in memory / tempdir() only: nothing here reads project data, the S: registry, a bundle or any S: path,
 # and no Analysis/ runner is sourced or executed (the runner is only read as text / parsed).
@@ -6,12 +6,12 @@
 #   1. static: the runner has one mode (--real) parsed before any read, an explicit commit opt-in, sources no Analysis/
 #      file other than _pipeline_setup.R and writes nothing itself; the helper holds no S: path; this test sources only
 #      Analysis/_pipeline_setup.R;
-#   2. mode and run name v1.4_<commit7>; registry gates on a synthetic frozen copy;
+#   2. mode and run name v1.5_<commit7>; registry gates on a synthetic frozen copy;
 #   3. population gates (counts per sex, one row per animal, finite values) and their failures;
 #   4. fits = a direct stats::lm + predict(interval = "confidence", level = 0.95) on the 101-point grid over the observed
 #      range; coefficients = coef / SE / sigma / R squared; no t or P column; output gates;
 #   5. failure rule: fewer than 10 animals or a rank-deficient fit -> FAILED, no line; the output gate then fails;
-#   6. writer: manifest, read-only files, README, refusal of a second run (any v1.4_* or .tmp_v1.4_* entry), post-write check.
+#   6. writer: manifest, read-only files, README, refusal of a second run (any v1.5_* or .tmp_v1.5_* entry), post-write check.
 #
 # Portable-suite idiom: plain Rscript, fail()/check()/ok(), no testthat. Run from the repo root:
 #   Rscript Testing/tests/test_posthoc_movement_combz_fit.R
@@ -50,7 +50,7 @@ ok("static: mode first, opt-in, sources, no writes, no S: path, model code in th
 # ---------------------------------------------------------------- 2. mode, run name, registry gates
 check(identical(pmf_parse_mode("--real"), "REAL"), "--real accepted")
 for (a in list(character(), "--dry-run", c("--real", "x"), "real")) check(!is.na(errmsg(pmf_parse_mode(a))), paste("mode refused:", paste(a, collapse = " ")))
-check(identical(pmf_run_name(strrep("a", 40)), "v1.4_aaaaaaa"), "run name v1.4_<commit7>")
+check(identical(pmf_run_name(strrep("a", 40)), "v1.5_aaaaaaa"), "run name v1.5_<commit7>")
 check(!is.na(errmsg(pmf_run_name("abc1234"))), "run name needs a full hash")
 rdir <- file.path(TMP, "reg"); dir.create(rdir)
 body <- c("# synthetic registry", "", "**Status.** FROZEN 2026-01-01T00:00:00+0100, test copy.", "")
@@ -68,8 +68,9 @@ check(!any(rg2$passed[1:3]), "registry gates fail on a different frozen sha256")
 # v1.1: sha256 66471dd86456a8ca352c181c0430911989e5fd09f536e3576d9f395fee12c03c, freeze commit 953d52d2ef1be47ada8be9f1df3cbfcf7385dde4
 # v1.2: sha256 168a01a7e148b981a969258803ddf79c567b00da4776c07e71dc158b578d0c72, freeze commit 82dfabf220ee0282e3374f160e4480b1d9b63195
 # v1.3: sha256 eb452dfff7dbe8688b2e821b05baa5bbe8af51c22e9c806ac3778ac5679bae46, freeze commit bc3fd8dd5662fd1fb4da788e8ca0dfe7f63dae18
-check(identical(PMF_REGISTRY$version, "1.4") && (identical(PMF_REGISTRY$sha256, "PHASE-B") || grepl("^[0-9a-f]{64}$", PMF_REGISTRY$sha256)),
-      "registry v1.4 identity: PHASE-B until frozen, then the frozen sha256")
+# v1.4: sha256 ed927735115d3fc7d1f85b86b542a2d67547554c4ce86f2f598005ad626455ef, freeze commit 1438b0b9176576ae9b72d6084348d32ded847004
+check(identical(PMF_REGISTRY$version, "1.5") && (identical(PMF_REGISTRY$sha256, "PHASE-B") || grepl("^[0-9a-f]{64}$", PMF_REGISTRY$sha256)),
+      "registry v1.5 identity: PHASE-B until frozen, then the frozen sha256")
 ok("mode, run name, registry gates")
 
 # ---------------------------------------------------------------- 3. population gates

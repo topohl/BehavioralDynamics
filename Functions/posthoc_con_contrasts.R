@@ -1,10 +1,10 @@
 # ================================================================
-# Post hoc CON / RES / SUS contrasts, first active phase after CC1 (registry v1.4): helpers
+# Post hoc CON / RES / SUS contrasts, first active phase after CC1 (registry v1.5): helpers
 # MMMSociability -- Functions/posthoc_con_contrasts.R
 # ================================================================
 # Pure constants and functions for Analysis/29b_posthoc_con_contrasts.R. Sourcing this file reads and writes nothing.
-# Implements docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.4.md: registry v1.0 (FROZEN 2026-09-30T15:40:15+0200, commit 322be31,
-# sha256 a6435d8d...; run v1.0_7f1da1f) on outcome version ov5 (config v1.0.5, batch 1 corticosterone of OQ754 and OQ764 paired as recorded), and nothing else:
+# Implements docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.5.md: registry v1.0 (FROZEN 2026-09-30T15:40:15+0200, commit 322be31,
+# sha256 a6435d8d...; run v1.0_7f1da1f) on outcome version ov6 (config v1.0.6, ISS input audit fixes), and nothing else:
 #   * data: A1_animal_cc1 of the Stage 29 bundle in PHC_STAGE29 (first full active phase after CC1), crossing_rate and shared_zone_use; rows with a
 #     non-finite value are excluded (as Stage 29: OQ770 / OQ771 for shared_zone_use);
 #   * one fit per measure x sex (4 fits): y ~ Batch + group + (0 + conCage | CageEpisodeID) + (0 + sisCage | CageEpisodeID),
@@ -33,22 +33,25 @@
 # v1.3 (run v1.3_68a2879 on ebb_v104_20261026_4b651ac, outcome version ov4): registry sha256
 # c594d4e84b3fc81d3a3f3c5aaab932191949a1c1b162c7e62bf871f8f7e26c0d, freeze commit 2b9de5cefa055acd602c1eea8aa450febfd00f1d,
 # frozen 2026-10-26T20:54:00+0100, ebb_v104 manifest 9fe3c1a6..., A1 767bcd7d...
-# v1.4: frozen 2026-11-02 (3d77716) on ebb_v105_20261102_5f0403e.
-PHC_VERSION <- "1.4"
+# v1.4 (run v1.4_9b7298b on ebb_v105_20261102_5f0403e, outcome version ov5): registry sha256
+# f0f5c0ad1a04b3f7be18a84c17c84289d1d10b467993060e186a3df11592674e, freeze commit 3d7771699946f1f4f4ad6284e048f6747e6879a1,
+# frozen 2026-11-02T19:41:16+0100, ebb_v105 manifest 4f777f6d..., A1 72b0eafb...
+# The PHASE-B values are set when v1.5 is frozen and ebb_v106 exists; until then every REAL-run gate fails closed.
+PHC_VERSION <- "1.5"
 PHC_REGISTRY <- list(
-  version = "1.4", file = "POSTHOC_CON_CONTRASTS_REGISTRY_v1.4.md", repo_path = "docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.4.md",
-  sha256 = "f0f5c0ad1a04b3f7be18a84c17c84289d1d10b467993060e186a3df11592674e",
-  canonical_rel = file.path("canonical", "posthoc_con_contrasts_registry", "v1.4"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "3d7771699946f1f4f4ad6284e048f6747e6879a1", frozen_at = "2026-11-02T19:41:16+0100")
-PHC_STAGE29 <- list(bundle_id = "ebb_v105_20261102_5f0403e",
-                    manifest_sha256 = "4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce",
-                    a1_file = "A1_animal_cc1.csv", a1_sha256 = "72b0eafb014da7e9e4ba4be2cb1acdedd85948127791bd94e34afd43660e81e9",
+  version = "1.5", file = "POSTHOC_CON_CONTRASTS_REGISTRY_v1.5.md", repo_path = "docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.5.md",
+  sha256 = "PHASE-B",
+  canonical_rel = file.path("canonical", "posthoc_con_contrasts_registry", "v1.5"), sha_file = "REGISTRY_SHA256.txt",
+  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+PHC_STAGE29 <- list(bundle_id = "ebb_v106_PHASE-B",
+                    manifest_sha256 = "PHASE-B",
+                    a1_file = "A1_animal_cc1.csv", a1_sha256 = "PHASE-B",
                     config_file = "I_analysis_config.json")
 # the frozen engine versions (Stage 29 v1.0.1 / Stage 30 package gate)
 PHC_PACKAGES <- c(lme4 = "2.0.1", lmerTest = "3.2.1", pbkrtest = "0.5.5")
 PHC_STAGE_DIR <- "29b_posthoc_con_contrasts"
 # any earlier REAL output or staging folder (at any commit) blocks a REAL run: the registry allows exactly one
-PHC_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.4_"
+PHC_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.5_"
 PHC_KR_FALLBACK_PATTERN <- "Unable to compute Kenward-Roger"
 PHC_OPTIN_ENV <- "MMM_POSTHOC29B_REAL_RUN"
 
