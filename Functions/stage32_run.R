@@ -138,12 +138,12 @@ S32_INPUT_SHA256 <- c(
   sus_list = "fa7b6e91cf08c339f50ea57c39d467ec22a338cc2fe4c78cf08156bd7c466ac0",
   con_list = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
   stage09_input = "50c3bc73529cfd7ee6692e765570d2616c2202463996ae282300888a8138839c",
-  stage29_exposure_estimates = "PHASE-B",
-  stage29_stage09_cv_sensitivities = "PHASE-B",
-  stage29_continuous_estimates = "PHASE-B")   # addendum A1: H13 comparator only
+  stage29_exposure_estimates = "f49763e8bd2d52fb331757cf4b394f67c942693bbf6c1f39f8a38058a5f8ee08",
+  stage29_stage09_cv_sensitivities = "700a1827f639f13d54e41790e1db11ff3d9986935a0a99587f5a3426f7bd7f95",
+  stage29_continuous_estimates = "41b7d32197469571d837d2948a62c6c8c774c6712965bbba33277567d9601172")   # addendum A1: H13 comparator only
 S32_EBB <- list(bundle_id = "ebb_v106_PHASE-B", manifest_sha256 = S32_INPUT_SHA256[["ebb_manifest"]],
                 b1_file = "B1_animal_longitudinal.csv", b1_sha256 = "PHASE-B")
-S32_S29_RELEASE <- "v106_dv2_PHASE-B"
+S32_S29_RELEASE <- "v106_dv2_8a776b9"
 S32_V2_DIR <- "v2_cage_label_correction_2026-09-28"
 S32_V2_N_FILES <- 24L
 # raw_data AnimalPos files: the canonical seed source and the raw records of the board observation interval
