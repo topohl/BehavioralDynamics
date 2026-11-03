@@ -1,0 +1,24 @@
+{
+  "vpo_run": "vpo_t1_20261103_1917_66bf8b2",
+  "baseline": "vpo_t1_20261103_1648_87eb6c0",
+  "baseline_diff_rows": 663,
+  "failed_paths": 611,
+  "out_of_scope": 0,
+  "by_scope": {
+    "config v1.0.6 R file (B3, frozen acc1e7b)": 1,
+    "Stage 33 rerun (B14)": 77,
+    "ebb_v106 (B10)": 25,
+    "config v1.0.6 frozen copy + config registry row (B3)": 7,
+    "fsb_v12 (B16)": 44,
+    "canonical CombZ tables (producer live on ov6, B2)": 7,
+    "29b / 29c v1.5, 29d v1.3, 29e v1.2, 29f v1.2 registries + runs (B11)": 60,
+    "s30b_v15 (B12)": 22,
+    "Stage 30 registry v1.5 + run (B12)": 32,
+    "Stage 32 addendum A6 copy + run v1.6 (B13)": 30,
+    "Stage 09 early prediction (B7)": 170,
+    "Stage 29 v106 release (B9)": 28,
+    "Exp9_manuscript: ebb_v106 / fsb_v12 / s30b_v15 imports, Figure 1 + ED1-4 + ED10 promotion, s30 receipt (5d93c4f..e419ead)": 92,
+    "Exp9_manuscript: ctp_v16 import (ED1-3)": 16
+  },
+  "note": "Every failed baseline_diff path is a change of the authorized ov6 rerun (ISS input audit: batch 3 baseline corticosterone, weighings, OQ751 novel object; no label changes, 2026-11-03); the raw audit stays FAIL; the next round starts from the closing run."
+}
