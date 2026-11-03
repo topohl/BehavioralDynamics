@@ -72,12 +72,12 @@ S32_ADDENDUM5 <- list(
   sha_file = "ADDENDUM_A5_SHA256.txt",
   sha256 = "77c8fe469a6355656f0a4ee91a767a94c1db885a905750d1ab3c7ecf56e29d53", freeze_commit = "0770cd81dc793f01c2dd7da09ca2385c86d9b8b2",
   frozen_at = "2026-11-02T19:54:06+0100")
-# registry addendum A6 (FROZEN before the v1.6 execution; committed alone, S: copy read-only next to the registry). The PHASE-B
-# values are set at the A6 freeze; until then every A6 gate fails closed.
+# registry addendum A6 (FROZEN before the v1.6 execution; committed alone, S: copy read-only next to the registry)
 S32_ADDENDUM6 <- list(
   id = "A6", file = "STAGE32_REGISTRY_v1.0_ADDENDUM_A6.md", repo_path = "docs/STAGE32_REGISTRY_v1.0_ADDENDUM_A6.md",
   sha_file = "ADDENDUM_A6_SHA256.txt",
-  sha256 = "PHASE-B", freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+  sha256 = "7687c0d7b3f8010e92aff70556e499414c4ea7cf53d9e13b323c2bd7ff33613c", freeze_commit = "c2258ac3017d02732cf83083a9f8a8037c7f3479",
+  frozen_at = "2026-11-03T17:56:34+0100")
 # the registered second execution (addendum A1): allowed in the stage folder; its tables were the recorded comparison of A2
 S32_V11_RUN <- list(name = "v1.1_f4c7a31", commit = "f4c7a31dfa76486b5af2fdc5024b0c023f0e1921",
                     output_manifest_sha256 = "454a794460cdcac34fedf3adace59961c9da17f5247606dcb65a8e7fe78dfc68")
@@ -122,7 +122,7 @@ S32_RUN_MODE <- "REAL_POST_HOC_CONTEXT"
 # frozen inputs (registry sections 1, 5, 8; addendum A6 item 1); relative to the RFID project root unless absolute.
 # v1.5 (outcome version ov5): ebb_v105_20261102_5f0403e (manifest 4f777f6d..., B1 3ae95089...), combz 150181b6..., sus fa7b6e91...,
 # stage09_input e85671a8..., Stage 29 v105_dv2_968b595 exposure f49763e8..., stage09_cv ae19dc1a..., continuous 4d9a4b31....
-# The PHASE-B values are set from the config v1.0.6 runs (Stage 09, Stage 29 v106, ebb_v106) before the A6 freeze.
+# v1.6 (outcome version ov6): the values below, from ebb_v106_20261103_d4f3b7c, Stage 29 v106_dv2_8a776b9 and the Stage 09 rerun of 2026-11-03.
 # v1.4 (outcome version ov4): ebb_v104_20261026_4b651ac (manifest 9fe3c1a6..., B1 b2fc9e5e...), combz 25672ebd..., sus 83e097e9...,
 # stage09_input e064eb70..., Stage 29 v104_dv2_6d81c73 exposure a34a064b..., stage09_cv 3804497a..., continuous f12f31c0....
 # v1.3 (outcome version ov3): ebb_v103_20261022_26de745 (manifest c82a3957..., B1 d24ff505...), combz ac6d6693..., sus 83e097e9...,
@@ -179,7 +179,7 @@ S32_FROZEN_CODE_SHA256 <- c(
   "Functions/rfid_canonical_inference.R" = "886d8bc06807b5958482a31449d0b8e5886db106cc7d02f63863d535dc78b92c",
   "Functions/rfid_event_stream.R" = "3fda3d40f154d2423c1a2e16b687a14369ac9f8c070d883534a713d9a5dceb68",
   "Functions/rfid_binfree_metrics.R" = "ffc1235dbef6b05e63ee6dee7b7b22f3e7107157be2c0a3ff491706079e0d8d0",
-  "Functions/stage30_figure_bundle.R" = "PHASE-B")  # addendum A6 item 5: re-pinned at the A6 freeze (the file with the s30b_v15 constants); A5: f43416ed..., the file at e9df1a2 (s30b_v14 constants); A4: 39ca0ed3..., the file at dab983e (s30b_v13 constants); A3: 6bb4ce9e..., the file at 660e2f6 (s30b_v12 constants; constants only changed since A2: 15509cb1..., the file at 5482c43; v1.1: db396fcd..., the file at 5394f2f)
+  "Functions/stage30_figure_bundle.R" = "13ce197ff619f9184296111ffaa4bbd964ee21f738817e4e13ccfcc88faf212c")  # addendum A6 item 5: the file with the s30b_v15 constants; A5: f43416ed..., the file at e9df1a2 (s30b_v14 constants); A4: 39ca0ed3..., the file at dab983e (s30b_v13 constants); A3: 6bb4ce9e..., the file at 660e2f6 (s30b_v12 constants; constants only changed since A2: 15509cb1..., the file at 5482c43; v1.1: db396fcd..., the file at 5394f2f)
 S32_BOUT_CRITERION_S <- 39.3970988275363
 S32_PACKAGES <- c(lme4 = "2.0.1", lmerTest = "3.2.1", pbkrtest = "0.5.5", clubSandwich = "0.7.0", Matrix = "1.7.5", reformulas = "0.4.4")
 S32_R_VERSION <- "R version 4.5.1 (2025-06-13 ucrt)"
