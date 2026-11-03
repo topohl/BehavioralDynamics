@@ -117,7 +117,7 @@ analysis_ready/canonical/behavior_bundle/ebb_v106_20261103_d4f3b7c/
 ```
 
 The recommended entry point for anyone reading the results is the frozen Stage 29
-bundle of outcome version ov4 (`docs/STAGE29_RELEASE_v1.0.4_ov4.md`), which Exp9_manuscript imports; `canonical/figure_support_bundle/`
+bundle of outcome version ov6 (`docs/STAGE29_RELEASE_v1.0.6_ov6.md`), which Exp9_manuscript imports; `canonical/figure_support_bundle/`
 and `canonical/stage30_figure_bundle/` hold the other imported bundles. The
 2026-09-22 Stage 16 package (`Behavioral_Source_Data.xlsx` and its CSV
 companions) was retired on 2026-10-05 and is under

@@ -23,8 +23,8 @@ Under `analysis_ready/canonical/` on the project root:
 
 - `behavior_bundle/ebb_v106_20261103_d4f3b7c/`: the Stage 29 release bundle of outcome version ov6 (writer: Stage 16b).
   Figure 1, ED5 and ED9 are rendered from it.
-- `figure_support_bundle/` (writer: Stage 16c) and `stage30_figure_bundle/` (writer: Stage 30b); current `fsb_v8_20261026_f78472f` and
-  `s30b_v13_20261026_dab983e`. Since v3 (`docs/FIGURE_SUPPORT_BUNDLE_v3.md`) the figure-support bundle also carries the Stage 14
+- `figure_support_bundle/` (writer: Stage 16c) and `stage30_figure_bundle/` (writer: Stage 30b); current `fsb_v12_20261103_4a73168` and
+  `s30b_v15_20261103_8618eeb`. Since v3 (`docs/FIGURE_SUPPORT_BUNDLE_v3.md`) the figure-support bundle also carries the Stage 14
   domain-heatmap source table and the HMM figure tables, for manuscript candidates.
 - `later_outcome_combz/tables/`: the later outcome CombZ and the CON/RES/SUS classification
   (`Analysis/build_later_outcome_combz.R`, `docs/COMBZ_CANONICAL_DEFINITION.md`).
@@ -33,14 +33,14 @@ Under `analysis_ready/canonical/` on the project root:
 
 Each ran once, behind identity gates, into its own run folder:
 
-- Stage 29 v104 (`docs/STAGE29_RELEASE_v1.0.4_ov4.md`; outcome version ov4 of 2026-10-26), with Stage 09 as its prospective prediction input: the
+- Stage 29 v106 (`docs/STAGE29_RELEASE_v1.0.6_ov6.md`; outcome version ov6 of 2026-11-03), with Stage 09 as its prospective prediction input: the
   fixed a priori features `Movement_mean`, `Movement_rmssd` and `Entropy_acf1` in the first active 12 h after the first
   cage change; `Group` is endpoint-derived and excluded from every prediction model.
-- Stage 29b, post hoc CON contrasts, and 29c, the Figure 1d display line (registries v1.3:
-  `docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.3.md`, `docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.3.md`), and 29d, the reporting
-  statistics of Stage 09 (`docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.1.md`).
-- Stage 30, the exploratory screen (`docs/stage30/STAGE30_REGISTRY_v1.3.md`).
-- Stage 32, exposure and adaptation (`docs/STAGE32_REGISTRY_v1.0.md` and addenda A1 to A4).
+- Stage 29b, post hoc CON contrasts, and 29c, the Figure 1d display line (registries v1.5:
+  `docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.5.md`, `docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.5.md`), and 29d, the reporting
+  statistics of Stage 09 (`docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.3.md`).
+- Stage 30, the exploratory screen (`docs/stage30/STAGE30_REGISTRY_v1.5.md`).
+- Stage 32, exposure and adaptation (`docs/STAGE32_REGISTRY_v1.0.md` and addenda A1 to A6).
 
 Each earlier version (v1.0.1 release, registries v1.0, Stage 32 v1.1) stays as provenance.
 
