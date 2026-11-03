@@ -66,7 +66,7 @@ check(identical(MMM_COMBZ_SOURCE_WORKBOOK_SHA256,
                 "bf257c2c8b77fa35e2a8068ff19e3053b4fe83c61f7c20d5a9434a20f829e33d"),
       "the pinned source-workbook hash changed")
 check(identical(MMM_COMBZ_WORKBOOK_SHA256,
-                "e1ea1f49e3922a2cb9370974c9dd70a89ca33ffb4aeb1ded7cadb8c63c84abf4"),
+                "a233c0031befd9def002f775ad3480f103b9f9206f3c9eea32507c923413df41"),
       "the pinned corrected-workbook hash changed")
 check(any(grepl("wb\\s*<-\\s*mmm_combz_workbook\\(", prod)),
       "the producer must read the corrected workbook through mmm_combz_workbook()")
@@ -245,8 +245,10 @@ if (!have_out) {
   # objects; every NOR component and CombZ moves slightly): Male -0.430645863,
   # Female -0.324382285; no group changes. 2026-11-02 (workbook corrections 26-28:
   # batch 1 corticosterone of OQ754 and OQ764 paired as recorded; two SIS males):
-  # unchanged; OQ764 SUS -> RES.
-  EXPECT <- c(Male = -0.430645862968, Female = -0.324382285103)
+  # unchanged; OQ764 SUS -> RES. 2026-11-03 (workbook corrections 29-37: batch 3 baseline
+  # corticosterone recalculated, four of the twelve female CON in batch 3): Female
+  # -0.344456405; male unchanged; no group changes.
+  EXPECT <- c(Male = -0.430645862968, Female = -0.344456405081)
   for (sx in names(EXPECT)) {
     got <- thr$susceptibility_threshold[thr$Sex == sx]
     check(length(got) == 1L, paste0("no threshold row for Sex=", sx))
@@ -257,7 +259,7 @@ if (!have_out) {
   check(all(thr$n_control == 12L), "each sex must have 12 control reference animals")
   check(all(grepl("population", thr$sd_convention, ignore.case = TRUE)),
         "the recorded SD convention must be population SD")
-  ok("Male -0.430645863 and Female -0.324382285, 12 controls per sex, population SD")
+  ok("Male -0.430645863 and Female -0.344456405, 12 controls per sex, population SD")
 
   # the rule must reproduce the labels from CombZ alone
   pop_sd <- function(v) { v <- v[is.finite(v)]; sqrt(mean((v - mean(v))^2)) }

@@ -91,7 +91,7 @@ COMBZ_COMPONENT_META <- tibble::tribble(
   "sucrose_pref",    "H", "hedonic / anhedonia",            "combined sucrose preference (%)",
   "100 * sucrose intake / total fluid intake, pooled over three tests", FALSE, "less anhedonia",
   "weight_dev",      "I", "somatic growth",                 "body-weight change",
-  "weight gain from weighing 2 to weighing 6 (3 to 6 in batch 6)", FALSE, "better somatic growth",
+  "weight gain from weighing 2 to weighing 6 (3 to 7 in batch 6)", FALSE, "better somatic growth",
   "delta_cort",      "J", "HPA-axis reactivity",            "corticosterone rise",
   "response concentration minus baseline concentration", TRUE,  "smaller stress-induced rise",
   "adrenal_weight",  "K", "endocrine organ load",           "adrenal weight ratio",

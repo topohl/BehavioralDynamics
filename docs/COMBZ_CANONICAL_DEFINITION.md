@@ -86,9 +86,14 @@ the former values as `*_as_recorded` and the §4b corrections applied, rounded t
 **Weighing days of `weight_dev`.** In the workbook's `bodyWeight` sheet, column Q
 (`weightChange`) is `J − F` in every B1–B5 row (final weighing minus the CC1-day
 weighing, about 17 days) and `J − G` in every B6 row (final weighing minus the
-CC2-day weighing, 16 days; B6's final weighing came 8 days after CC4 instead of 5,
-so `J − F` would span 20 days). This is intended (confirmed 2026-10-04), and the
-canonical table reproduces it exactly. In B6 the growth interval therefore starts
+CC2-day weighing, 16 days). This is intended (confirmed 2026-10-04), and the
+canonical table reproduces it exactly. In the raw file
+(`Raw Data/Physiology/bodyweight.xlsx`) these are weighing 2 to 6 in B1–B5 and
+weighing 3 to 7 in B6 (2024-04-11 to 2024-04-27): B6's weighing on the first
+sucrose-test day (weighing 6, 2024-04-24, 5 days after CC4 as in B1–B5) exists, but
+the original lab sheet had no column for it. It was added to `bodyWeight_long` on
+2026-11-03 (with batch 3's weighing 8); the window was kept (Tobias, 2026-11-03), so
+no `weight_dev` value changes. In B6 the growth interval therefore starts
 after the CC1 episode; keep this in mind when `weight_dev` is related to
 first-night behaviour.
 
@@ -278,6 +283,20 @@ threshold changes; only the corticosterone component and CombZ of the two move.
 OQ764 moves from SUS to RES (CombZ −0.875 → −0.142); OQ754 stays SUS (−0.910 →
 −1.642); 37 SUS (list `fa7b6e91…`). The producer (version 2) is unchanged; its pin
 moved to `e1ea1f49…` (outcome version ov5, configuration v1.0.5).
+
+### 4h. Version 2 on the workbook of 2026-11-03 (ISS input audit)
+
+Three corrections from the ISS input audit (SISanalyzer `workbook_corrections` 29-37):
+(1) the batch 3 baseline corticosterone plate had been converted with the batch 1
+baseline standard curve (copied formula); it is recalculated with a curve fitted to
+its own standards, which moves every batch 3 corticosterone value, the female CON
+reference and every female CombZ (−0.18 to +0.65); (2) the two missing weighings were
+added and B6's weighings numbered as in the raw file, with the `weight_dev` window kept
+(no value changes); (3) OQ751's novel-object video, scored with OQ771's arena and
+object positions, is scored with its own (CombZ −0.0849 → −0.0905). Cut-offs: male
+unchanged (−0.430646), female −0.324382 → −0.344456. No group changes (37 SUS, list
+`fa7b6e91…`). The producer (version 2) is unchanged; its pin moved to `a233c003…`
+(outcome version ov6, configuration v1.0.6).
 
 ---
 

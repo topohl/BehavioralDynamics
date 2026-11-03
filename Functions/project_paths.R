@@ -1236,7 +1236,10 @@ mmm_combz_source_workbook <- function(root = mmm_project_root()) {
 # objects (outcome version ov4; SISanalyzer workbook_corrections 23-25).
 # Moved 2026-11-02 to the workbook with the batch 1 corticosterone of OQ754 and
 # OQ764 paired as recorded (outcome version ov5; SISanalyzer workbook_corrections 26-28).
-MMM_COMBZ_WORKBOOK_SHA256 <- "e1ea1f49e3922a2cb9370974c9dd70a89ca33ffb4aeb1ded7cadb8c63c84abf4"
+# Moved 2026-11-03 to the workbook with the batch 3 baseline corticosterone recalculated,
+# the missing weighings added and OQ751's novel object scored with its own geometry
+# (outcome version ov6; SISanalyzer workbook_corrections 29-37).
+MMM_COMBZ_WORKBOOK_SHA256 <- "a233c0031befd9def002f775ad3480f103b9f9206f3c9eea32507c923413df41"
 mmm_combz_workbook <- function(root = mmm_project_root()) {
   wb <- mmm_path_get("behavior.combz_upstream_workbook", "workbook", root = root)
   sha <- mmm_file_sha256(wb)
