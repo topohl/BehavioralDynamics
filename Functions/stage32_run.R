@@ -137,7 +137,7 @@ S32_INPUT_SHA256 <- c(
   combz_table = "e93d63837c82d6275f8d662d050c9b552dc8d828b2c8ec7ce0a21f69a55d4bad",
   sus_list = "fa7b6e91cf08c339f50ea57c39d467ec22a338cc2fe4c78cf08156bd7c466ac0",
   con_list = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
-  stage09_input = "PHASE-B",
+  stage09_input = "50c3bc73529cfd7ee6692e765570d2616c2202463996ae282300888a8138839c",
   stage29_exposure_estimates = "PHASE-B",
   stage29_stage09_cv_sensitivities = "PHASE-B",
   stage29_continuous_estimates = "PHASE-B")   # addendum A1: H13 comparator only
