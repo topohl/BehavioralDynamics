@@ -33,8 +33,8 @@ for (f in c("Functions/rfid_canonical_inference.R", "Functions/stage32_inference
             "Functions/stage33_run.R", "Functions/behavior_analysis_config.R", "Functions/stage33_a_components.R")) source(f)
 fx <- file.path(tempdir(), paste0("s33a_", Sys.getpid())); dir.create(fx, recursive = TRUE, showWarnings = FALSE)
 pats <- s33_lint_patterns(MMM_BEHAVIOR_CONFIG)
-# the bound outcome: the real run binds ov5 (addendum 4); the synthetic fixture follows plan v1.0's declared structure (ov1)
-check(identical(S33_OUTCOME$version, "ov5_b1_cort_pairing") && identical(S33_OUTCOME_VERSION, S33_OUTCOME$version), "the run binds ov5 (addendum 4)")
+# the bound outcome: the real run binds ov6 (addendum 5); the synthetic fixture follows plan v1.0's declared structure (ov1)
+check(identical(S33_OUTCOME$version, "ov6_iss_audit_fixes") && identical(S33_OUTCOME_VERSION, S33_OUTCOME$version), "the run binds ov6 (addendum 5)")
 S33_OUTCOME <- S33_OUTCOME_SPECS$ov1_original
 
 # ---------------------------------------------------------------- synthetic design (declared structure, invented values)
@@ -358,8 +358,8 @@ gg <- s33a_gates(s33a_chk("GA-6", "x", TRUE), c("GA-6", "GA-7"))
 check(isTRUE(gg[gate_id == "GA-6", passed]) && !isTRUE(gg[gate_id == "GA-7", passed]) && gg[gate_id == "GA-7", detail] == "no check evaluated", "a gate without checks fails")
 gr <- s33a_gates(rbind(s33a_chk("GA-11", "x", FALSE), s33a_chk("GA-6", "y", FALSE)), c("GA-6", "GA-11"), recorded = c("GA-11", "GA-15"))
 check(identical(gr$hard, c(TRUE, FALSE)) && !isTRUE(gr[gate_id == "GA-11", passed]) && grepl("^pre-correction target; not held", gr[gate_id == "GA-11", detail]),
-      "a recorded gate (addenda 1 to 4: GA-11, GA-15) keeps its result but cannot stop the run; the others stay hard")
-for (ov in c("ov2_corrected_workbook", "ov3_organ_exclusions", "ov4_fixed_objects", "ov5_b1_cort_pairing")) { o2 <- S33_OUTCOME_SPECS[[ov]]
+      "a recorded gate (addenda 1 to 5: GA-11, GA-15) keeps its result but cannot stop the run; the others stay hard")
+for (ov in c("ov2_corrected_workbook", "ov3_organ_exclusions", "ov4_fixed_objects", "ov5_b1_cort_pairing", "ov6_iss_audit_fixes")) { o2 <- S33_OUTCOME_SPECS[[ov]]
 check(setequal(names(o2$missing), S33_COMPONENTS) && setequal(names(S33_OUTCOME_SPECS$ov1_original$missing), S33_COMPONENTS) &&
         identical(o2$recorded_gates, c("GA-11", "GA-15")) && !length(S33_OUTCOME_SPECS$ov1_original$recorded_gates) &&
         sum(o2$canonical) == 117L && sum(o2$tracked) == 111L && sum(o2$sis_87) == 87L && sum(o2$focal_85) == 85L &&
@@ -385,6 +385,20 @@ check(identical(o5[same5], o4[same5]) && identical(o5$version, "ov5_b1_cort_pair
         identical(s33a_reference(o5)$value[1:7], S33A_REFERENCE_OV4$value[1:7]) &&
         (all(is.na(s33a_reference(o5)$value[-(1:7)])) || !anyNA(s33a_reference(o5)$value)),
       "ov5: one SIS animal (OQ764) SUS -> RES in every count, missingness and references as ov4; GA-T8 H01 as before, the other rows NA until the addendum 4 freeze, then all filled")
+o6 <- S33_OUTCOME_SPECS$ov6_iss_audit_fixes
+same6 <- setdiff(names(o5), c("version", "dcort_map"))
+check(identical(o6[same6], o5[same6]) && identical(o6$version, "ov6_iss_audit_fixes") &&
+        identical(o6$dcort_map$slope, c(Male = o5$dcort_map$slope[["Male"]], Female = -0.0252819)) && identical(o6$dcort_map$resid_tol, o5$dcort_map$resid_tol) &&
+        identical(o6$bw_tp6_weighing, c(B6 = 7L)) && is.null(o5$bw_tp6_weighing) &&
+        identical(s33a_reference(o6)$value[1:7], S33A_REFERENCE_OV5$value[1:7]) &&
+        (all(is.na(s33a_reference(o6)$value[-(1:7)])) || !anyNA(s33a_reference(o6)$value)),
+      "ov6: every count, list and missingness as ov5; female delta_cort map slope of the new CON reference; batch 6 tp6 = weighing 7; GA-T8 H01 as before, the rest NA until the addendum 5 freeze")
+bwt <- data.table(AnimalNum = rep(c("x", "y"), each = 6L), Batch = rep(c("B1", "B6"), each = 6L), timepoint = as.numeric(rep(3:8, 2L)),
+                  body_weight_g = c(13:18, 23:28) + 0.5)
+r5 <- s33_bw_timepoints(bwt, o5); r6 <- s33_bw_timepoints(bwt, o6)
+check(identical(r5[order(AnimalNum, timepoint), body_weight_g], c(13:16, 23:26) + 0.5) && identical(r6[order(AnimalNum, timepoint), body_weight_g], c(13:16, 23:25, 27) + 0.5) &&
+        identical(r6[order(AnimalNum, timepoint), timepoint], rep(3:6, 2L)) && identical(bwt$timepoint, as.numeric(rep(3:8, 2L))),
+      "body-weight reader: tp3-tp6 = weighings 3-6; under ov6 batch 6 tp6 = weighing 7 (its weighing 6 dropped); input unchanged")
 tz <- data.table(AnimalNum = c("a", "b", "c"), NOR = c(1, NA, 2), delta_cort = c(NA, 1, 1))
 check(identical(unname(s33_outcome_missing_ok(tz, tz$AnimalNum, c("NOR", "delta_cort"), list(missing = list(NOR = "b", delta_cort = "a")))), c(TRUE, TRUE)) &&
         identical(unname(s33_outcome_missing_ok(tz, tz$AnimalNum, c("NOR", "delta_cort"), list(missing = list(NOR = character(), delta_cort = "a")))), c(FALSE, TRUE)),

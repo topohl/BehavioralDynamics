@@ -1,0 +1,26 @@
+# Stage 33 estimation plan v1.0, addendum 5: the rerun on outcome version ov6 (ISS input audit fixes)
+
+**Status.** DRAFT. It is frozen before the rerun: committed alone in MMMSociability after the code that implements it (which binds the values below); its freeze commit, LF sha256 and blob are pinned in `S33_ADDENDA` of `Functions/stage33_run.R` by the next commit. GC-2 refuses the run if the file or its blob differ from the freeze, or if the latest addendum's outcome version is not the one the code binds.
+
+**What this addendum is.** A re-execution record for plan v1.0 (`docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_PLAN_v1.0.md`, frozen at d914f10; reference run `v1.0_ABCDE_6b50c1f`) after addendum 1 (frozen at 548097b; run `v1.0_ABCDE_3f99d4b` on outcome version ov2), addendum 2 (frozen at 8360749; run `v1.0_ABCDE_3bafe26` on ov3), addendum 3 (frozen at 24eb6b5; run `v1.0_ABCDE_f7bffd0` on ov4) and addendum 4 (frozen at 1d1b8b2; run `v1.0_ABCDE_41165a0` on ov5). It follows user decisions of 2026-11-03 after the ISS input audit, which corrected three inputs of the endpoint workbook: the batch 3 baseline corticosterone, now recalculated with its plate's own standard curve; the missing weighings, now added with the weight-gain window kept; and OQ751's novel object, now scored with its own geometry. Every registered or planned analysis is rerun on the resulting outcome (outcome version `ov6_iss_audit_fixes`, erratum E17 of `docs/BEHAVIOR_CONFIG_v1.0.0_ERRATA.md`).
+- It changes **no estimand, model, bootstrap, window, module or display rule** of plan v1.0. Tier unchanged: POST HOC, descriptive, estimation only; no p-value is reported.
+- The results of the reference run (ov1) and of the addendum 1 to 4 reruns (ov2 to ov5) have been seen.
+
+## Changes (exhaustive; each relative to addendum 4)
+
+1. **Inputs (plan section 4).** Re-pinned to outcome version ov6:
+   - the bundle `ebb_v106_<date>_<commit7>` (manifest, A1, B1, A2, A4, G, H);
+   - the canonical CombZ tables: animal level `e93d6383...`, component definition `a0025d54...`, thresholds `62edce01...` (the female cut-off moves);
+   - the Stage 29 release `v106_dv2_<commit7>` (continuous estimates, output manifest);
+   - the Stage 32 run `v1.6_<commit7>` (window metrics, coverage, diagnostics, estimates, multiplicity, output manifest);
+   - the endpoint workbook (`a233c003...`).
+   Unchanged: the sus list (`fa7b6e91...`, 37 SUS), the con list, the timeline workbook (47e9d9ea), the planning files and the raw and v2 RFID files.
+2. **Code pins (GC-1).** `S33_CODE_PINS` take the sha256 of `Functions/stage30_figure_bundle.R` (the file with the `s30b_v15` constants) and of the configuration R file (v1.0.6). As `blob_commit` they take the commit at which Stage 32 v1.6 ran with the final Stage 30 and Stage 32 pins. These are filled in before the freeze (addendum 4: f43416ed, 424c4092, d156a8c). The blob globs are unchanged.
+3. **Gates that restate the outcome** take their expected values from the bound outcome version (`S33_OUTCOME`, `Functions/stage33_common.R`; ov6 = this addendum's).
+   - GC-6a list sizes, GC-7a and GA-4b group counts, Module E (GE-05) RES / SUS counts, GC-7c and GA-7 missingness: unchanged from addendum 4 (no label changes; no component value is added or removed).
+   - GA-8, the pooled same-sex CON reference: unchanged in form (SD 1 on 12 animals per sex and component). The female delta_cort reference moves because the batch 3 CON baselines are recalculated.
+   - GA-10, the delta_cort map slopes: male -0.0149566 (unchanged); female -0.0252819 (addendum 4: -0.0293084), as the new female CON reference implies. The maps stay exact (residual 1e-9).
+   - GA-T8, the reference values: the rows of the bound runs (Stage 32 v1.6 estimates, Stage 29 v106 continuous estimates). They are read as the plan reads them and rounded as the plan rounds (tolerances unchanged), and filled in before the freeze. H01 is -0.6394 (-9.0234, 7.7446; df 4.0), and in rate units -0.1066 (-1.5039, 1.2908). Both are unchanged because H01 does not use the outcome. The verbatim-copy checks are unchanged.
+4. **Body-weight timepoints.** The corrected workbook adds the batch 6 weighing of the first sucrose-test day as weighing 6, so the earlier batch 6 weighings 6 and 7 are now weighings 7 and 8. Stage 33's tp3 to tp6 keep their meaning: tp6 is 5 d after CC4 in batches 1 to 5 and 8 d after CC4 in batch 6, the day after its test. Batch 6 tp6 is therefore read from workbook weighing 7 (`bw_tp6_weighing`; `s33_bw_timepoints`). Every tp3 to tp6 value and date of the 117 animals equals that of addendum 4, and the GA-9b date gates check this. The added batch 3 weighing 8 is not read.
+5. **Continuity and planning targets (GA-11, GA-15)** stay recorded, not hard, as in addendum 1 item 4.
+6. **Run id and rerun rule.** Run id `v1.0_<modules>_<commit7>` as in plan section 6, with `MMM_S33_RERUN_REASON = "addendum 5: ISS input audit fixes (erratum E17)"`. The reference run, `v1.0_D_fb52ad9` and the addendum 1 to 4 runs `v1.0_ABCDE_3f99d4b`, `v1.0_ABCDE_3bafe26`, `v1.0_ABCDE_f7bffd0` and `v1.0_ABCDE_41165a0` stay as provenance. The README states that the run reruns plan v1.0 on outcome version ov6 under this addendum.

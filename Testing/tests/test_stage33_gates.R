@@ -193,12 +193,13 @@ ok("NA, empty, not evaluated")
 
 cat("\nGC-2: plan and addenda\n")
 g2 <- s33_plan_gates(getwd())
-a4_frozen <- grepl("^[0-9a-f]{40}$", S33_ADDENDA[[4]]$freeze_commit)
-check(g2$n_checked == 29L && identical(isTRUE(g2$passed), a4_frozen),
-      if (a4_frozen) "GC-2: the plan and the frozen addenda 1 to 4 pass" else "GC-2 fails closed while addendum 4 is a draft (PHASE-B)")
+a5_frozen <- grepl("^[0-9a-f]{40}$", S33_ADDENDA[[5]]$freeze_commit)
+check(g2$n_checked == 35L && identical(isTRUE(g2$passed), a5_frozen),
+      if (a5_frozen) "GC-2: the plan and the frozen addenda 1 to 5 pass" else "GC-2 fails closed while addendum 5 is a draft (PHASE-B)")
 check(identical(S33_ADDENDA[[length(S33_ADDENDA)]]$outcome_version, S33_OUTCOME_VERSION) && identical(S33_ADDENDA[[1]]$outcome_version, "ov2_corrected_workbook") &&
-        identical(S33_ADDENDA[[2]]$outcome_version, "ov3_organ_exclusions") && identical(S33_ADDENDA[[3]]$outcome_version, "ov4_fixed_objects"),
-      "the latest addendum binds the outcome version the code binds; addenda 1 to 3 stay bound to ov2, ov3 and ov4")
+        identical(S33_ADDENDA[[2]]$outcome_version, "ov3_organ_exclusions") && identical(S33_ADDENDA[[3]]$outcome_version, "ov4_fixed_objects") &&
+        identical(S33_ADDENDA[[4]]$outcome_version, "ov5_b1_cort_pairing"),
+      "the latest addendum binds the outcome version the code binds; addenda 1 to 4 stay bound to ov2, ov3, ov4 and ov5")
 ok("GC-2 covers the addenda")
 
 unlink(fx, recursive = TRUE)

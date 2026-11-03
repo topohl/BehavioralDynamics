@@ -64,7 +64,7 @@ S33_UNITS <- list(rate = "position changes/hour", ru = "per 6 position changes/h
                   per_sd_occ = "per frozen SD (0.0607 shared occupancy)")
 S33_LEVELS <- c("cohort", "cage_within_cohort", "source_cage_within_cohort", "animal_within_cohort", "within_animal",
                 "descriptive_record")
-# ---------------------------------------------------------------- the bound outcome version (plan v1.0, addenda 1 to 4)
+# ---------------------------------------------------------------- the bound outcome version (plan v1.0, addenda 1 to 5)
 # The expected values that restate the outcome. ov1_original: plan v1.0 as run (v1.0_ABCDE_6b50c1f; canonical CombZ
 # 1f6a2a69, sus list dea3804b). ov2_corrected_workbook: addendum 1 (docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_1.md,
 # erratum E13): the corrected workbook. ov3_organ_exclusions: addendum 2 (docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_2.md,
@@ -72,7 +72,11 @@ S33_LEVELS <- c("cohort", "cage_within_cohort", "source_cage_within_cohort", "an
 # erratum E15): the novel object scored with fixed objects; NOR and CombZ values move, every count and missingness is that of
 # ov3. ov5_b1_cort_pairing: addendum 4 (docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_4.md, erratum E16): the batch 1
 # corticosterone of OQ754 and OQ764 paired as recorded; OQ764 (tracked, SIS, focal) moves from SUS to RES, every missingness and
-# CON reference is that of ov4. Every gate that restates the outcome reads S33_OUTCOME when it runs. Defaults:
+# CON reference is that of ov4. ov6_iss_audit_fixes: addendum 5 (docs/STAGE33_POSTHOC_COHORT_FOLLOWUPS_ADDENDUM_5.md, erratum E17):
+# batch 3 baseline corticosterone on its plate's own standard curve, the missing weighings added, OQ751's novel object on its own
+# geometry; every count, list and missingness is that of ov5; the female CON delta_cort reference (and so its map slope) moves;
+# the workbook now holds batch 6's sucrose-day weighing as weighing 6, so batch 6 tp6 (8 d after CC4) is read from weighing 7
+# (bw_tp6_weighing). Every gate that restates the outcome reads S33_OUTCOME when it runs. Defaults:
 # a CON reference has SD 1 (tolerance 1e-9) on 12 animals per sex and component; a component map is exact (residual 1e-9).
 # IDs as in the canonical table (canonical_animal_id). The synthetic tests bind ov1, whose structure their fixtures follow.
 S33_OUTCOME_SPECS <- list(
@@ -109,10 +113,21 @@ S33_OUTCOME_SPECS$ov5_b1_cort_pairing <- utils::modifyList(S33_OUTCOME_SPECS$ov4
   version = "ov5_b1_cort_pairing", lists = c(sus = 37L, con = 24L, excluded = 8L),
   canonical = c(CON = 24L, RES = 56L, SUS = 37L), tracked = c(CON = 24L, RES = 53L, SUS = 34L),
   sis_87 = c(RES = 53L, SUS = 34L), focal_85 = c(RES = 53L, SUS = 32L)))
-S33_OUTCOME_VERSION <- "ov5_b1_cort_pairing"   # addendum 4 (addendum 3: ov4_fixed_objects; addendum 2: ov3_organ_exclusions; addendum 1: ov2_corrected_workbook)
+S33_OUTCOME_SPECS$ov6_iss_audit_fixes <- utils::modifyList(S33_OUTCOME_SPECS$ov5_b1_cort_pairing, list(
+  version = "ov6_iss_audit_fixes", dcort_map = list(slope = c(Male = -0.0149566, Female = -0.0252819)),
+  bw_tp6_weighing = c(B6 = 7L)))
+S33_OUTCOME_VERSION <- "ov6_iss_audit_fixes"   # addendum 5 (addendum 4: ov5_b1_cort_pairing; addendum 3: ov4_fixed_objects; addendum 2: ov3_organ_exclusions; addendum 1: ov2_corrected_workbook)
 S33_OUTCOME <- S33_OUTCOME_SPECS[[S33_OUTCOME_VERSION]]
 #' The outcome value of one sex x component cell (key "<Sex>.<component>"), else the default.
 s33_outcome_cell <- function(x, key, default) if (key %in% names(x)) x[[key]] else default
+#' Stage 33 tp3-tp6 from the workbook weighings (bodyWeight_long rows with Batch): tp<k> = weighing k, except that tp6 is the
+#' weighing named in S33_OUTCOME$bw_tp6_weighing for the batches listed there (ov6: batch 6 weighing 7). Other rows are dropped.
+s33_bw_timepoints <- function(bw, outcome = S33_OUTCOME) {
+  m <- outcome$bw_tp6_weighing %s33or% integer()
+  six <- rep(6L, nrow(bw)); i <- bw$Batch %in% names(m); six[i] <- unname(m[bw$Batch[i]])
+  tp <- ifelse(bw$timepoint %in% 3:5, as.integer(bw$timepoint), NA_integer_); tp[bw$timepoint == six] <- 6L
+  data.table::copy(bw)[, timepoint := tp][!is.na(timepoint)]
+}
 #' TRUE per component when its missing animals are exactly the declared ones.
 s33_outcome_missing_ok <- function(tab, ids, comps = S33_COMPONENTS, outcome = S33_OUTCOME)
   vapply(comps, function(k) setequal(ids[!is.finite(tab[[k]])], outcome$missing[[k]] %s33or% character()), TRUE)
@@ -644,7 +659,8 @@ s33_attach_outcomes <- function(design, paths, canon) {
   gate("GC-7c", sprintf("missingness of each component exactly as declared (%s)", S33_OUTCOME$version), miss,
        detail = paste(names(miss)[!miss], collapse = ","))
   bw <- s33_read_sheet_cols(paths$workbook, "bodyWeight_long", c("animal_id", "timepoint", "weigh_date", "body_weight_g"))
-  bw <- bw[timepoint %in% 3:6][, AnimalNum := canon(animal_id)][AnimalNum %in% design$animals$AnimalNum]
+  bw <- bw[, AnimalNum := canon(animal_id)][AnimalNum %in% design$animals$AnimalNum]
+  bw <- s33_bw_timepoints(merge(bw, design$animals[, .(AnimalNum, Batch)], by = "AnimalNum"))   # tp3-tp6 of the bound outcome version
   w <- data.table::dcast(bw, AnimalNum ~ timepoint, value.var = c("body_weight_g", "weigh_date"))
   data.table::setnames(w, paste0("body_weight_g_", 3:6), paste0("tp", 3:6))
   for (k in 3:6) w[, (paste0("tp", k, "_date")) := as.Date(get(paste0("weigh_date_", k)))]

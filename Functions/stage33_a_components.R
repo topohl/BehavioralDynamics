@@ -114,10 +114,14 @@ S33A_REFERENCE_OV4 <- data.table::copy(S33A_REFERENCE)[, value := c(-0.6394, -9.
 # estimates), read the same way (the same reading reproduces the ov4 values); H01 does not depend on the outcome.
 S33A_REFERENCE_OV5 <- data.table::copy(S33A_REFERENCE)[, value := c(-0.6394, -9.0234, 7.7446, 4.0, -0.1066, -1.5039, 1.2908, -1.3291, -3.2938, 0.6357,
                                                                      -0.0084, -0.0351, 0.0182, -0.0505, -0.356, -0.599, -0.113, 9.4)]
+# Addendum 5: the same rows of the ov6 runs (Stage 32 v1.6, Stage 29 v106), read the same way; H01 does not depend on the
+# outcome (the values above), the other rows are NA (fail closed) until they are read at the addendum 5 freeze.
+S33A_REFERENCE_OV6 <- data.table::copy(S33A_REFERENCE)[, value := c(-0.6394, -9.0234, 7.7446, 4.0, -0.1066, -1.5039, 1.2908, NA, NA, NA,
+                                                                     NA, NA, NA, NA, NA, NA, NA, NA)]
 #' The GA-T8 reference rows of the bound outcome version.
 s33a_reference <- function(outcome = S33_OUTCOME) switch(outcome$version, ov1_original = S33A_REFERENCE, ov2_corrected_workbook = S33A_REFERENCE_OV2,
                                                          ov3_organ_exclusions = S33A_REFERENCE_OV3, ov4_fixed_objects = S33A_REFERENCE_OV4,
-                                                         ov5_b1_cort_pairing = S33A_REFERENCE_OV5,
+                                                         ov5_b1_cort_pairing = S33A_REFERENCE_OV5, ov6_iss_audit_fixes = S33A_REFERENCE_OV6,
                                                          stop("No GA-T8 reference for ", outcome$version, call. = FALSE))
 # GA-9: sucrose test windows (Timeline 'SucPref'), test dates and the tp6 offset after CC4 (source plan G9)
 S33A_DATES <- data.table::data.table(
@@ -173,9 +177,9 @@ S33A_GATE_NAMES <- c(
   "GA-9a" = "dates (outcome-free): tp2 = CC1 A1 date; tp1 2-5 d before; sucrose test windows = S33A_DATES; test start = CC4 + 2 d",
   "GA-9b" = "dates: tp3-tp5 = CC2-CC4 A1 dates; tp6 5 d after CC4 (8 in B6); tp6 = sucrose test day 4 (B6: day after the test)",
   "GA-10" = "component maps: linear maps of the raw measures within sex; delta_cort map slopes of the bound outcome version; copies = canonical",
-  "GA-11" = "continuity with the 2026-10-01 diagnostic (S33A_CONTINUITY; recorded under addenda 1 to 4)",
+  "GA-11" = "continuity with the 2026-10-01 diagnostic (S33A_CONTINUITY; recorded under addenda 1 to 5)",
   "GA-13" = "cohort descriptors = a4 technical fields (method, rack, marking, line counts, CON board, recording start)",
-  "GA-15" = "planning targets of the A plan (S33A_PLANNING_TARGETS; recorded under addenda 1 to 4)",
+  "GA-15" = "planning targets of the A plan (S33A_PLANNING_TARGETS; recorded under addenda 1 to 5)",
   "GA-T8" = "a10/a11 verbatim copies of the registered Stage 32 rows; reference values = those of the bound runs (s33a_reference())")
 S33A_U <- list(
   z = "CON-SD units (pooled same-sex CON reference)", z_ru = "CON-SD units per 6 position changes/hour",
@@ -351,7 +355,7 @@ s33a_target_checks <- function(gate_id, targets, obs) {
 s33a_gates <- function(ck, ids, recorded = character()) {
   data.table::rbindlist(lapply(ids, function(g) { x <- ck[gate_id == g]; rec <- g %in% recorded
     s33_gate_rows(g, S33A_GATE_NAMES[[g]], x$ok, hard = !rec, n_expected = nrow(x),
-                  detail = paste0(if (rec) "pre-correction target; not held (recorded, addenda 1 to 4): " else "",
+                  detail = paste0(if (rec) "pre-correction target; not held (recorded, addenda 1 to 5): " else "",
                                   if (nrow(x)) sprintf("%d of %d checks passed", sum(x$ok %in% TRUE), nrow(x)) else "no check evaluated")) }))
 }
 
