@@ -289,14 +289,17 @@ moved to `e1ea1f49…` (outcome version ov5, configuration v1.0.5).
 Three corrections from the ISS input audit (SISanalyzer `workbook_corrections` 29-37):
 (1) the batch 3 baseline corticosterone plate had been converted with the batch 1
 baseline standard curve (copied formula); it is recalculated with a curve fitted to
-its own standards, which moves every batch 3 corticosterone value, the female CON
-reference and every female CombZ (−0.18 to +0.65); (2) the two missing weighings were
+its own standards, which moves every batch 3 baseline (and so delta_cort) value, the
+female CON reference (and so every female delta_cort component) and every female
+CombZ (−0.18 to +0.65); (2) the two missing weighings were
 added and B6's weighings numbered as in the raw file, with the `weight_dev` window kept
 (no value changes); (3) OQ751's novel-object video, scored with OQ771's arena and
 object positions, is scored with its own (CombZ −0.0849 → −0.0905). Cut-offs: male
 unchanged (−0.430646), female −0.324382 → −0.344456. No group changes (37 SUS, list
-`fa7b6e91…`). The producer (version 2) is unchanged; its pin moved to `a233c003…`
-(outcome version ov6, configuration v1.0.6).
+`fa7b6e91…`). The producer's logic (version 2) is unchanged; only its `weight_dev`
+description now names batch 6 weighing 3 to 7 (git blob 7531c2b6, cc0f539), so the
+component definition table moves (`a3696795…` → `a0025d54…`); its pin moved to
+`a233c003…` (outcome version ov6, configuration v1.0.6).
 
 ---
 

@@ -209,7 +209,7 @@ if (MODE == "--freeze") {
   rel <- Sys.getenv("MMM_STAGE30_S29_RELEASE_DIR"); dec <- Sys.getenv("MMM_STAGE30_DECISIONS_FILE")
   if (!dir.exists(rel) || !file.exists(dec)) stop("Set MMM_STAGE30_S29_RELEASE_DIR and MMM_STAGE30_DECISIONS_FILE.", call. = FALSE)
   v15 <- jsonlite::fromJSON(V15, simplifyVector = FALSE)
-  if (!identical(v15$meta$status, "FROZEN") || !identical(v15$meta$version, "1.5")) stop("The v1.5 JSON is not status FROZEN, version 1.4.", call. = FALSE)
+  if (!identical(v15$meta$status, "FROZEN") || !identical(v15$meta$version, "1.5")) stop("The v1.5 JSON is not status FROZEN, version 1.5.", call. = FALSE)
   commit <- git("rev-parse", "HEAD")[1]
   reg_commit <- git("log", "-1", "--format=%H", "--", "docs/stage30/stage30_registry_v1.5.json")[1]
   dir.create(REG_OUT, recursive = TRUE)

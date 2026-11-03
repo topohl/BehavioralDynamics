@@ -76,7 +76,8 @@ S33_LEVELS <- c("cohort", "cage_within_cohort", "source_cage_within_cohort", "an
 # batch 3 baseline corticosterone on its plate's own standard curve, the missing weighings added, OQ751's novel object on its own
 # geometry; every count, list and missingness is that of ov5; the female CON delta_cort reference (and so its map slope) moves;
 # the workbook now holds batch 6's sucrose-day weighing as weighing 6, so batch 6 tp6 (8 d after CC4) is read from weighing 7
-# (bw_tp6_weighing). Every gate that restates the outcome reads S33_OUTCOME when it runs. Defaults:
+# (bw_tp6_weighing); the batch 3 baselines no longer sit near the assay floor, so the module A notes say so (cort_b3, addendum 5
+# item 5). Every gate that restates the outcome reads S33_OUTCOME when it runs. Defaults:
 # a CON reference has SD 1 (tolerance 1e-9) on 12 animals per sex and component; a component map is exact (residual 1e-9).
 # IDs as in the canonical table (canonical_animal_id). The synthetic tests bind ov1, whose structure their fixtures follow.
 S33_OUTCOME_SPECS <- list(
@@ -115,7 +116,9 @@ S33_OUTCOME_SPECS$ov5_b1_cort_pairing <- utils::modifyList(S33_OUTCOME_SPECS$ov4
   sis_87 = c(RES = 53L, SUS = 34L), focal_85 = c(RES = 53L, SUS = 32L)))
 S33_OUTCOME_SPECS$ov6_iss_audit_fixes <- utils::modifyList(S33_OUTCOME_SPECS$ov5_b1_cort_pairing, list(
   version = "ov6_iss_audit_fixes", dcort_map = list(slope = c(Male = -0.0149566, Female = -0.0252819)),
-  bw_tp6_weighing = c(B6 = 7L)))
+  bw_tp6_weighing = c(B6 = 7L),
+  cort_b3 = c(procedural = "B3 baselines recalculated with their own plate's standard curve (erratum E17)",
+              lab = "B3 baselines recalculated with their own plate's standard curve (erratum E17); omitting B3 (S10) kept as registered")))
 S33_OUTCOME_VERSION <- "ov6_iss_audit_fixes"   # addendum 5 (addendum 4: ov5_b1_cort_pairing; addendum 3: ov4_fixed_objects; addendum 2: ov3_organ_exclusions; addendum 1: ov2_corrected_workbook)
 S33_OUTCOME <- S33_OUTCOME_SPECS[[S33_OUTCOME_VERSION]]
 #' The outcome value of one sex x component cell (key "<Sex>.<component>"), else the default.

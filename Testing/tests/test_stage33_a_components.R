@@ -393,6 +393,10 @@ check(identical(o6[same6], o5[same6]) && identical(o6$version, "ov6_iss_audit_fi
         identical(s33a_reference(o6)$value[1:7], S33A_REFERENCE_OV5$value[1:7]) &&
         (all(is.na(s33a_reference(o6)$value[-(1:7)])) || !anyNA(s33a_reference(o6)$value)),
       "ov6: every count, list and missingness as ov5; female delta_cort map slope of the new CON reference; batch 6 tp6 = weighing 7; GA-T8 H01 as before, the rest NA until the addendum 5 freeze")
+b3txt <- c(S33A_PROCEDURAL[c("delta_cort", "dcort_baseline_part")], S33A_LAB$b3)
+check(is.null(o5$cort_b3) && identical(names(o6$cort_b3), c("procedural", "lab")) && identical(S33A_B3_NOTE, o6$cort_b3) &&
+        !any(grepl("1 ng/ml", b3txt)) && all(grepl("E17", b3txt)),
+      "ov6: the batch 3 corticosterone notes state the recalculation (erratum E17), not the plan v1.0 'about 1 ng/ml' (ov1-ov5 keep it)")
 bwt <- data.table(AnimalNum = rep(c("x", "y"), each = 6L), Batch = rep(c("B1", "B6"), each = 6L), timepoint = as.numeric(rep(3:8, 2L)),
                   body_weight_g = c(13:18, 23:28) + 0.5)
 r5 <- s33_bw_timepoints(bwt, o5); r6 <- s33_bw_timepoints(bwt, o6)

@@ -192,14 +192,17 @@ S33A_U <- list(
   a12_cohort = "per column: n animals; d (age, marking to CC1); g (weights); RU (xbar, 6 position changes/hour); h (lag, placement to 18:30)",
   a12_r = "Pearson r over the six cohort values (all six or within sex)")
 # Procedural alternatives per measure (plan 17.2, module A): listed beside the cohort-level rows, never dismissed
+# the batch 3 corticosterone note of the bound outcome version (plan v1.0 wording up to ov5; addendum 5 item 5 for ov6)
+S33A_B3_NOTE <- S33_OUTCOME$cort_b3 %s33or% c(procedural = "B3 baselines at about 1 ng/ml (assay limit unknown)",
+                                              lab = "B3 baselines cluster at about 1 ng/ml (assay limit unknown)")
 S33A_PROCEDURAL <- c(
   NOR = "NOR and sucrose test schedules relative to CC1 identical in all cohorts",
   sucrose_pref = "NOR and sucrose test schedules relative to CC1 identical in all cohorts",
   weight_dev = paste("test state at the final weighing and interval length; weight_dev is a change score from the CC1-day weight",
                      "(CC2-day weight in B6) to the final weighing, and final weights converge within sex"),
-  delta_cort = "terminal method (changed at B5) and cohort-specific assay runs; B3 baselines at about 1 ng/ml (assay limit unknown)",
+  delta_cort = paste0("terminal method (changed at B5) and cohort-specific assay runs; ", S33A_B3_NOTE[["procedural"]]),
   dcort_response_part = "terminal method (changed at B5) and cohort-specific assay runs",
-  dcort_baseline_part = "terminal method (changed at B5) and cohort-specific assay runs; B3 baselines at about 1 ng/ml (assay limit unknown)",
+  dcort_baseline_part = paste0("terminal method (changed at B5) and cohort-specific assay runs; ", S33A_B3_NOTE[["procedural"]]),
   dcort_residual_part = "terminal method (changed at B5) and cohort-specific assay runs",
   adrenal_weight = "terminal method (changed at B5); organ ratio to body weight",
   spleen_weight = "terminal method (changed at B5); organ ratio to body weight",
@@ -237,7 +240,7 @@ S33A_LAB <- list(
   repair = "range over the 36 within-sex re-pairings of the CON cages with the cohorts (identity included); descriptive reference only",
   e1 = "E1: mean of present values", e2 = "E2: c_k = z_k / n_present, missing counted 0 (sum of c_k = CombZ)",
   con_between = "between the six CON cages: cage and cohort not separable",
-  b3 = "B3 baselines cluster at about 1 ng/ml (assay limit unknown)",
+  b3 = S33A_B3_NOTE[["lab"]],
   a10 = "registered Stage 32 result of the bound run, copied, not recomputed",
   denom = "|V| below a quarter of the all-six V; not interpreted",
   raw = "raw grams, not a component",

@@ -67,7 +67,8 @@ CODE_SHA <- vapply(CODE_FILES, function(f) s30fb_sha(file.path(MMM_REPO_ROOT, f)
 if (!DRY) gate("0-code", "REAL run executes the committed Analysis/30b_stage30_figure_bundle.R",
                identical(s30fb_norm_path(DRIVER), s30fb_norm_path(file.path(MMM_REPO_ROOT, "Analysis", "30b_stage30_figure_bundle.R"))), DRIVER)
 gate("0-code", "pinned registry / x4_01 hashes = the Stage 30 driver constants (Functions/stage30_screen.R)",
-     identical(S30FB_STAGE30$registry_sha256, S30SC_REGISTRY_SHA256) && identical(S30FB_INPUT_SHA256[["registry"]], S30SC_REGISTRY_SHA256) &&
+     grepl("^[0-9a-f]{64}$", S30SC_REGISTRY_SHA256) &&   # a placeholder never passes
+       identical(S30FB_STAGE30$registry_sha256, S30SC_REGISTRY_SHA256) && identical(S30FB_INPUT_SHA256[["registry"]], S30SC_REGISTRY_SHA256) &&
        identical(S30FB_INPUT_SHA256[["inactivity_reference"]], S30SC_X401_SHA256))
 
 ROOT <- mmm_project_root(); AR <- file.path(ROOT, "analysis_ready")
