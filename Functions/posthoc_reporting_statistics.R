@@ -23,13 +23,13 @@
 # v1.2 (run v1.2_9b7298b on ebb_v105_20261102_5f0403e, outcome version ov5): registry sha256
 # 2b91320a275fd29093a828182d5b1dcfc4a7c88d60a224f095ff30a6859fc8c8, freeze commit e58dd6246a21fbbb4d8ebca726a40fe972aa863f,
 # frozen 2026-11-02T19:41:22+0100, ebb_v105 manifest 4f777f6d..., Stage 09 input e85671a8..., by sex 9fa32add...
-# The PHASE-B values are set when v1.3 is frozen and ebb_v106 exists; until then every REAL-run gate fails closed.
+# v1.3: frozen 2026-11-03 (7155ed0) on ebb_v106_20261103_d4f3b7c.
 PRS_VERSION <- "1.3"
 PRS_REGISTRY <- list(
   version = "1.3", file = "POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.3.md", repo_path = "docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.3.md",
-  sha256 = "PHASE-B",
+  sha256 = "a623e6cd8682f301ba728f40625633c5a9719603fdeebce3b233012ed02b4264",
   canonical_rel = file.path("canonical", "posthoc_reporting_statistics_registry", "v1.3"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+  freeze_commit = "7155ed02a7b6a7f8c55dbf0d649a17f9900cf085", frozen_at = "2026-11-03T17:44:15+0100")
 PRS_STAGE29 <- list(bundle_id = "ebb_v106_20261103_d4f3b7c",
                     manifest_sha256 = "046d4622d6212df143ab063f88e48c725251ce85fd5a20bcd8bd9eaf84549196",
                     files = c(C2 = "C2_estimates.csv", E = "E_multiplicity.csv", R = "R_robustness.csv"))
