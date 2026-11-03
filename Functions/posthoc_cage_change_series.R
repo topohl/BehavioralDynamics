@@ -21,13 +21,13 @@
 # v1.1 (run v1.1_9b7298b on ebb_v105_20261102_5f0403e, outcome version ov5): registry sha256
 # 5a6c2fc363b73dd33aefd3860cd9923926c1534ca0cea53642cf6ac95c8e1b4c, freeze commit 34c921e2924a2fd527a97ec947b2d2222d5c2e9d,
 # frozen 2026-11-02T19:41:25+0100, ebb_v105 manifest 4f777f6d..., Stage 01 10 min 1fa6f113..., 1 min 7673a30a...
-# The PHASE-B values are set when v1.2 is frozen and ebb_v106 exists; until then every REAL-run gate fails closed.
+# v1.2: frozen 2026-11-03 (fa93c0c) on ebb_v106_20261103_d4f3b7c.
 PCS_VERSION <- "1.2"
 PCS_REGISTRY <- list(
   version = "1.2", file = "POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.2.md", repo_path = "docs/POSTHOC_CAGE_CHANGE_SERIES_REGISTRY_v1.2.md",
-  sha256 = "PHASE-B",
+  sha256 = "5bfe5926d3c8075a6efc2e38867bca1b299331c85a6508833afab6a55b24daa2",
   canonical_rel = file.path("canonical", "posthoc_cage_change_series_registry", "v1.2"), sha_file = "REGISTRY_SHA256.txt",
-  freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
+  freeze_commit = "fa93c0c20c5267c9dadf757feb7e6bb4d788c22d", frozen_at = "2026-11-03T17:44:21+0100")
 PCS_STAGE29 <- list(bundle_id = "ebb_v106_20261103_d4f3b7c",
                     manifest_sha256 = "046d4622d6212df143ab063f88e48c725251ce85fd5a20bcd8bd9eaf84549196",
                     files = c(A4 = "A4_combz_animals.csv", A2 = "A2_prediction_animals.csv", B1 = "B1_animal_longitudinal.csv",
