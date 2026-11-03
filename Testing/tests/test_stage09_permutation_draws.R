@@ -1,3 +1,13 @@
+# Re-frozen 2026-11-03 after the ov6 rerun (ISS input audit, erratum E17; no group change; config v1.0.6), from the live
+# Stage 09 10-min tables of that rerun (the ov5 rerun of 2026-11-02 had left these at the ov4 values). Expectations replaced
+# (in the order asserted):
+# 0.23315094142091031 -> 0.19833445531590999
+# 0.22913342169874426 -> 0.19371894392938602
+# 0.18835137092850396 -> 0.14872532685208567
+# 0.25556256928164828 -> 0.22315161208752676
+# -0.031841360708567801 -> -0.031639153652266772
+# -0.044269669614501191 -> -0.044313815582007546
+# 0.0058157320290178616 -> 0.0060711631308366541
 # Re-frozen 2026-10-26 after the ov4 rerun (novel object scored with fixed objects, erratum E15; no group change; config v1.0.4),
 # from the live Stage 09 10-min tables of that rerun. Expectations replaced (in the order asserted):
 # 0.22820468174640507 -> 0.23315094142091031
@@ -220,9 +230,9 @@ if (!have) {
   # permutation_p is unchanged across all three: it sits at the 1/1001 floor for
   # 1000 draws, so it cannot move further.
   EXPECT <- list(
-    cv_r2 = 0.23315094142091031, permutation_p = 0.000999000999,
-    repeated_cv_mean_r2 = 0.22913342169874426, cv_r2_q025 = 0.18835137092850396,
-    cv_r2_q975 = 0.25556256928164828)
+    cv_r2 = 0.19833445531590999, permutation_p = 0.000999000999,
+    repeated_cv_mean_r2 = 0.19371894392938602, cv_r2_q025 = 0.14872532685208567,
+    cv_r2_q975 = 0.22315161208752676)
   for (nm in names(EXPECT)) {
     got <- head_perf[[nm]][1]
     check(abs(got - EXPECT[[nm]]) < 1e-8,
@@ -232,8 +242,8 @@ if (!have) {
   # Likewise re-frozen 2026-09-22; previously -0.031582947976 / -0.043790115141 /
   # 0.007011781831, and before that -0.03131646461 / -0.04420903341 /
   # 0.005863676405.
-  EXPECT_NULL <- list(null_median = -0.031841360708567801, null_q025 = -0.044269669614501191,
-                      null_q975 = 0.0058157320290178616)
+  EXPECT_NULL <- list(null_median = -0.031639153652266772, null_q025 = -0.044313815582007546,
+                      null_q975 = 0.0060711631308366541)
   for (nm in names(EXPECT_NULL)) {
     got <- head_perm[[nm]][1]
     check(abs(got - EXPECT_NULL[[nm]]) < 1e-8,
@@ -247,7 +257,7 @@ if (!have) {
   check(head_perf$n_animals[1] == 111L, "the analysed n must remain 111")
   check(!("null_draws" %in% names(pt)),
         "the null_draws list-column leaked into the summary table")
-  ok("CV R2 0.21776, permutation p 1/1001, null summaries and baseline all frozen")
+  ok(paste0("CV R2 ", format(EXPECT$cv_r2, digits = 5), ", permutation p 1/1001, null summaries and baseline all frozen"))
 }
 
 if (length(skipped) > 0L) {

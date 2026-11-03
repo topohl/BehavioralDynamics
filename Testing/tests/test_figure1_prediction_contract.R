@@ -1,3 +1,19 @@
+# Re-frozen 2026-11-03 after the ov6 rerun (ISS input audit, erratum E17; no group change; config v1.0.6), from the live
+# Stage 09 10-min tables of that rerun (the ov5 rerun of 2026-11-02 had left these at the ov4 values). Expectations replaced
+# (in the order asserted):
+# 0.23315094142091031 -> 0.19833445531590999
+# 0.22913342169874426 -> 0.19371894392938602
+# 0.18835137092850396 -> 0.14872532685208567
+# 0.25556256928164828 -> 0.22315161208752676
+# -0.45891482596599786 -> -0.42338146336801485
+# -0.60253783892837653 -> -0.57486850785830657
+# -0.28668248819155423 -> -0.24457495352936548
+# 1.2207186135632683e-06 -> 1.0981801435938561e-05
+# -0.27531272074993302 -> -0.25239668478956867
+# -0.19720954720954723 -> -0.19261144261144261
+# 0.72528466842987582 -> 0.90669445912255064
+# 0.63376297632895218 -> 0.90669445912255064
+# 0.63376297632895218 -> 0.34714604047244213
 # Re-frozen 2026-10-26 after the ov4 rerun (novel object scored with fixed objects, erratum E15; no group change; config v1.0.4),
 # from the live Stage 09 10-min tables of that rerun. Expectations replaced (in the order asserted):
 # 0.22820468174640507 -> 0.23315094142091031
@@ -270,17 +286,17 @@ if (is.null(T10)) {
   # by leave-one-animal-out OLS computed two ways (an explicit n=111 refit loop
   # and the hat-matrix PRESS identity), and the derivation was reproduced a
   # second time from the raw workbook before being written here.
-  check(near(g("movement_mean", "cv_r2"), 0.23315094142091031),
+  check(near(g("movement_mean", "cv_r2"), 0.19833445531590999),
         "LOAO R2 for movement_mean moved")
   # mean_only is deliberately NOT re-frozen: it is the closed form
   # 1 - (111/110)^2 and is invariant to the endpoint.
   check(near(g("mean_only", "cv_r2"), -0.01826446280991756),
         "intercept-only baseline R2 moved")
-  check(near(g("movement_mean", "repeated_cv_mean_r2"), 0.22913342169874426),
+  check(near(g("movement_mean", "repeated_cv_mean_r2"), 0.19371894392938602),
         "repeated grouped CV mean R2 moved")
-  check(near(g("movement_mean", "cv_r2_q025"), 0.18835137092850396),
+  check(near(g("movement_mean", "cv_r2_q025"), 0.14872532685208567),
         "repeated CV lower quantile moved")
-  check(near(g("movement_mean", "cv_r2_q975"), 0.25556256928164828),
+  check(near(g("movement_mean", "cv_r2_q975"), 0.22315161208752676),
         "repeated CV upper quantile moved")
   check(all(perf$n_animals == 111L), "the analysed n must remain 111")
   ok("prediction performance, baseline and CV interval all frozen")
@@ -296,17 +312,17 @@ if (is.null(T10)) {
   as_ <- utils::read.csv(file.path(T10,
     "primary_movement_entropyacf1_associations.csv"), stringsAsFactors = FALSE)
   a <- function(f, col) as_[[col]][as_$feature == f]
-  check(near(a("Movement_mean", "spearman_rho"), -0.45891482596599786),
+  check(near(a("Movement_mean", "spearman_rho"), -0.42338146336801485),
         "Movement_mean rho moved")
-  check(near(a("Movement_mean", "spearman_boot_ci_low"), -0.60253783892837653),
+  check(near(a("Movement_mean", "spearman_boot_ci_low"), -0.57486850785830657),
         "Movement_mean CI lower moved")
-  check(near(a("Movement_mean", "spearman_boot_ci_high"), -0.28668248819155423),
+  check(near(a("Movement_mean", "spearman_boot_ci_high"), -0.24457495352936548),
         "Movement_mean CI upper moved")
-  check(near(a("Movement_mean", "spearman_p_bh"), 1.2207186135632683e-06),
+  check(near(a("Movement_mean", "spearman_p_bh"), 1.0981801435938561e-05),
         "Movement_mean q moved")
-  check(near(a("Movement_rmssd", "spearman_rho"), -0.27531272074993302),
+  check(near(a("Movement_rmssd", "spearman_rho"), -0.25239668478956867),
         "Movement_rmssd rho moved")
-  check(near(a("Entropy_acf1", "spearman_rho"), -0.19720954720954723),
+  check(near(a("Entropy_acf1", "spearman_rho"), -0.19261144261144261),
         "Entropy_acf1 rho moved")
   check(all(as_$n == 111L), "association n must remain 111")
   ok("all three association rho, CI and q values frozen")
@@ -317,14 +333,15 @@ if (is.null(T10)) {
   check(!is.na(qcol), "the sex-interaction BH column is missing")
   # Before the 2026-09-21 endpoint correction all three BH q values tied at
   # 0.8951970487582287, so a single all()-against-one-scalar test expressed the
-  # contract. They are now two distinct values, so each is pinned separately.
+  # contract. They are now pinned separately (which two tie, if any, has changed
+  # with the endpoint across reruns).
   # All three remain far from significance, which is the property that matters.
   sxq <- function(f) sx[[qcol]][sx$feature == f]
-  check(near(sxq("Movement_mean"),  0.72528466842987582),
+  check(near(sxq("Movement_mean"),  0.90669445912255064),
         "the Movement_mean-by-sex interaction q moved")
-  check(near(sxq("Movement_rmssd"), 0.63376297632895218),
+  check(near(sxq("Movement_rmssd"), 0.90669445912255064),
         "the Movement_rmssd-by-sex interaction q moved")
-  check(near(sxq("Entropy_acf1"),   0.63376297632895218),
+  check(near(sxq("Entropy_acf1"),   0.34714604047244213),
         "the Entropy_acf1-by-sex interaction q moved")
   ok("sex-interaction q values frozen; all three remain non-significant")
 }
