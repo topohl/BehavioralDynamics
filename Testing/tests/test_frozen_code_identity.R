@@ -56,9 +56,8 @@ note_pending <- function(what) { pending <<- c(pending, what); cat("  pending:",
 # commit in section 3. v1.0.3: ab322542... (frozen_on 2026-10-22, commit 494e877; docs/STAGE29_RELEASE_v1.0.3_ov3.md), checked at
 # its release commit in section 3. v1.0.4: aef46fe5... (frozen_on 2026-10-26, commit 2d0c525; docs/STAGE29_RELEASE_v1.0.4_ov4.md), checked
 # at its release commit in section 3. v1.0.5: 424c4092... (frozen_on 2026-11-02; docs/STAGE29_RELEASE_v1.0.5_ov5.md), checked at its
-# release commit in section 3. v1.0.6: the draft (frozen_on PHASE-B) until the freeze writes the frozen file
-# (docs/STAGE29_RELEASE_v1.0.6_ov6.md).
-CONFIG_R <- list(version = "1.0.6", sha256 = "c36c324346f4731e6562b3a949e34c31f1fad6157b8abd1ed7c3769543b9ab30")
+# release commit in section 3. v1.0.6: the frozen file (frozen_on 2026-11-03; docs/STAGE29_RELEASE_v1.0.6_ov6.md).
+CONFIG_R <- list(version = "1.0.6", sha256 = "7d9a011288592dee48d09520650e86487731b15195301a6afb93c42bfd7740b9")
 CONFIG_R_V105 <- list(commit = "6bdcd3b7f6b413a97e21080975101c50e940a7ac", sha256 = "424c4092314f549a5dcce3f61cb16de0865af2ad2fb3486f675059d82c5530a2")
 CONFIG_R_V104 <- list(commit = "6d81c73dc6f3681b8cb582bd0afb7b647c756fa6", sha256 = "aef46fe5a3298984463c3064a0b2bfec540efa0c98dc4801f470ef9e73148b34")
 CONFIG_R_V103 <- list(commit = "78a6c60b60654a14af2cee70acee714bf99bea06", sha256 = "ab322542446b7b66040f80f3f6499164b2c34048a04b0e4d36f8686d689c0dfd")
@@ -95,7 +94,7 @@ byte_pins <- c(s32$S32_FROZEN_CODE_SHA256,
                "docs/stage30/stage30_registry_v1.5.json" = s30$S30SC_REGISTRY_SHA256,
                "docs/stage30/STAGE30_REGISTRY_v1.5.md" = s30$S30SC_REGISTRY_MD_SHA256,
                # a literal: Testing/audits/verify_protected_outputs.R reads this pin by regular expression
-               "Functions/behavior_analysis_config.R" = "c36c324346f4731e6562b3a949e34c31f1fad6157b8abd1ed7c3769543b9ab30")
+               "Functions/behavior_analysis_config.R" = "7d9a011288592dee48d09520650e86487731b15195301a6afb93c42bfd7740b9")
 check(identical(unname(byte_pins[["Functions/behavior_analysis_config.R"]]), CONFIG_R$sha256), "the configuration byte pin must equal CONFIG_R")
 for (f in names(byte_pins)[byte_pins == PENDING]) note_pending(paste("byte pin of", f))
 byte_pins <- byte_pins[byte_pins != PENDING]
