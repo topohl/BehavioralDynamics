@@ -21,7 +21,7 @@ because the frozen configurations cite it; read it with `docs/MANUSCRIPT_ANALYSI
 
 Under `analysis_ready/canonical/` on the project root:
 
-- `behavior_bundle/ebb_v105_20261102_5f0403e/`: the Stage 29 release bundle of outcome version ov5 (writer: Stage 16b).
+- `behavior_bundle/ebb_v106_20261103_d4f3b7c/`: the Stage 29 release bundle of outcome version ov6 (writer: Stage 16b).
   Figure 1, ED5 and ED9 are rendered from it.
 - `figure_support_bundle/` (writer: Stage 16c) and `stage30_figure_bundle/` (writer: Stage 30b); current `fsb_v8_20261026_f78472f` and
   `s30b_v13_20261026_dab983e`. Since v3 (`docs/FIGURE_SUPPORT_BUNDLE_v3.md`) the figure-support bundle also carries the Stage 14

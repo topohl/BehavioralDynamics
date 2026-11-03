@@ -113,7 +113,7 @@ Migrated trees use `tables/`, `figures/` and `audit/` rather than the older
 ### Manuscript bundles
 
 ```text
-analysis_ready/canonical/behavior_bundle/ebb_v105_20261102_5f0403e/
+analysis_ready/canonical/behavior_bundle/ebb_v106_20261103_d4f3b7c/
 ```
 
 The recommended entry point for anyone reading the results is the frozen Stage 29

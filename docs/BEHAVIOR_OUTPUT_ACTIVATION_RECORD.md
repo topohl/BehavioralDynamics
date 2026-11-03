@@ -1609,3 +1609,26 @@ outcome under configuration v1.0.5, with no analytic change (the CONTROL rehears
   corticosterone component of OQ754 and OQ764 change), promoted with backup `_migration_control/stage14_before_rerun_20261102`
   (record `stage14_20261102.csv`); then `fsb_v11_20261102_e9bb0f0` (242/242 gates).
 Earlier runs and bundles stay. Protection: `docs/PROTECTED_OUTPUTS.md`.
+
+## 2026-11-03 outcome version ov6: ISS input audit fixes (erratum E17)
+
+By user decisions (2026-11-03) three inputs of the endpoint workbook are corrected (SISanalyzer workbook corrections 29-37,
+workbook `a233c003...`): the batch 3 baseline corticosterone is recalculated with its own plate's standard curve, the missing
+weighings are added with the `weight_dev` window kept, and OQ751's novel object is scored with its own geometry. Every female
+CombZ and the female threshold move; no label changes (CON 24 / RES 56 / SUS 37; RFID cohort 24 / 53 / 34). Every registered
+analysis that uses CombZ values was rerun under configuration v1.0.6, with no analytic change (the CONTROL rehearsal reproduced
+all 23 v105 tables byte for byte).
+- CombZ producer version 2 live on the new workbook: table `e93d6383...`; the ov5 tables are archived with a receipt under
+  `analysis_ready/history/retired/later_outcome_combz_v5_150181b6/`.
+- Stages 01, 08 and 14 are not rerun (their used outputs depend on the labels only). Stage 09 (both resolutions) after the ov5
+  lists that pin its outputs left the guard; the ov5 Stage 09 output is kept in
+  `_migration_control/stage09_before_iss_fixes_20261103/`. Mean-movement LOAO R2 0.216 -> 0.198, Spearman rho -0.445 -> -0.423.
+- Stage 29 release `v106_dv2_8a776b9` (only the 4 CombZ-valued tables change) and bundle `ebb_v106_20261103_d4f3b7c`; post hoc
+  29b and 29c `v1.5_2a55a3d`, 29d `v1.3_2a55a3d`, 29e `v1.2_2a55a3d`, 29f `v1.2_2a55a3d`; Stage 30 `v1.5_a37ecc3` (OK=48) and
+  `s30b_v15_20261103_8618eeb`.
+- Stage 32 `v1.6_213f4f0` under addendum A6 (frozen at 061e266): H01-H13 fitted, none rejected (smallest adjusted P 0.226); all
+  54 fits OK.
+- Stage 33 `v1.0_ABCDE_7d2741a` under addendum 5 (frozen at 0e3e160): 108 of 108 hard gates; GB-14b, GA-11 and GA-15 recorded
+  as not held, as before; the batch 3 corticosterone notes state the recalculation (addendum 5 item 5).
+- `fsb_v12_20261103_4a73168` (242/242 gates).
+Earlier runs and bundles stay. Protection: `docs/PROTECTED_OUTPUTS.md`.
