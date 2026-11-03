@@ -68,13 +68,22 @@
 #     outcome_versions gains ov5_b1_cort_pairing (release); ov4 is superseded and archived. The CombZ producer is unchanged (version 2).
 #   * Analytic parent unchanged: v1.0.0; the identity gate proves no numeric or logical leaf changed.
 #   * Changed AFTER outcome inspection (meta$change_log). User approval: 2026-11-02 (ELISA QC; "Yes, full ov5 rerun").
+#
+# VERSION 1.0.6 (a further outcome version; NO analytic change).
+#   * The endpoint workbook was corrected upstream on 2026-11-03 after the ISS input audit (SISanalyzer workbook_corrections 29-37;
+#     erratum E17): the batch 3 baseline corticosterone plate recalculated with its own standard curve (it had the batch 1 formula),
+#     which moves every female CombZ and the female threshold; the missing weighings added with the weight_dev window kept (no value
+#     changes); OQ751's novel object scored with its own arena and object positions. No group changes. outcome_versions gains
+#     ov6_iss_audit_fixes (release); ov5 is superseded and archived. The CombZ producer is unchanged (version 2).
+#   * Analytic parent unchanged: v1.0.0; the identity gate proves no numeric or logical leaf changed.
+#   * Changed AFTER outcome inspection (meta$change_log). User approval: 2026-11-03 (ISS input audit; "yes", "Run now").
 # ================================================================
 
 MMM_BEHAVIOR_CONFIG <- list(
   meta = list(
     config_id = "E9_SIS_RFID_BEHAVIOR_CANONICAL",
-    config_version = "1.0.5",
-    frozen_on = "2026-11-02",
+    config_version = "1.0.6",
+    frozen_on = "PHASE-B",  # the freeze date (Phase B step 3)
     frozen_before_res_sus_outcome_models = FALSE,
     alpha = 0.05, sidedness = "two-sided for every t and z test; F and chi-square tests are omnibus",
     ci_level = 0.95,
@@ -148,7 +157,19 @@ MMM_BEHAVIOR_CONFIG <- list(
            design_choices_changed = "none: models, endpoints, contrasts, multiplicity, inference, sensitivities, thresholds, constants and RNG are those of v1.0.0 (analytic_parent identity gate)",
            allowed_triggers_invoked = "none (this is not a respecification; change_rule$allowed_triggers concern analytic changes)",
            approval = "user decisions 2026-11-02 (pair the batch 1 corticosterone as recorded after the ELISA QC; 'Yes, full ov5 rerun': every registered analysis on the new outcome)",
-           errata = "docs/BEHAVIOR_CONFIG_v1.0.0_ERRATA.md E16", release_record = "docs/STAGE29_RELEASE_v1.0.5_ov5.md")),
+           errata = "docs/BEHAVIOR_CONFIG_v1.0.0_ERRATA.md E16", release_record = "docs/STAGE29_RELEASE_v1.0.5_ov5.md"),
+      list(version = "1.0.6", date = "2026-11-03", label = "changed after outcome inspection",
+           summary = "v1.0.6: outcome version ov6 (ISS input audit: batch 3 baseline corticosterone, weighings, OQ751 novel object); no analytic change; changed after outcome inspection (erratum E17)",
+           technical_reason = paste("E17: the endpoint workbook was corrected upstream on 2026-11-03 (SIS_Analysis/WORKBOOK_LOG.csv; SISanalyzer",
+                                    "workbook_corrections 29-37): the batch 3 baseline corticosterone plate had been converted with the batch 1",
+                                    "baseline standard curve and is recalculated with its own; the missing weighings are added (weight_dev",
+                                    "unchanged); OQ751's novel-object video is scored with its own geometry. Every female CombZ and the female",
+                                    "threshold move; no group changes. A new outcome version is bound because the CombZ table changes (an",
+                                    "outcome version is immutable)."),
+           design_choices_changed = "none: models, endpoints, contrasts, multiplicity, inference, sensitivities, thresholds, constants and RNG are those of v1.0.0 (analytic_parent identity gate)",
+           allowed_triggers_invoked = "none (this is not a respecification; change_rule$allowed_triggers concern analytic changes)",
+           approval = "user decisions 2026-11-03 (ISS input audit: recalculate the batch 3 baselines, add the weighings, rescore OQ751; 'Run now': every registered analysis on the new outcome)",
+           errata = "docs/BEHAVIOR_CONFIG_v1.0.0_ERRATA.md E17", release_record = "docs/STAGE29_RELEASE_v1.0.6_ov6.md")),
     analytic_parent = list(
       config_version = "1.0.0", config_sha256 = "33d22430b0e6d3a45a28bea8546a185c523aedf72055ddf5ae208cff51f8950e",
       frozen_commit = "a9b7a2c01972145d33eeeb28f42a65c0f02ec0e0", data_version = "v1_original", outcome_version = "ov1_original",
@@ -159,15 +180,16 @@ MMM_BEHAVIOR_CONFIG <- list(
     release = list(
       stage29_release_root = "analysis_ready/pipeline/29_canonical_behavior_releases",
       stage29_run_folder_rule = "v<config_version without dots>_<data_versions[[release]]$tag>_<commit7>; immutable; never overwritten",
-      supersedes_bundle = "ebb_v104_20261026_4b651ac",
+      supersedes_bundle = "ebb_v105_20261102_5f0403e",
       superseded_stage29_runs = I(c("v100_dv1_0555c90 (archived read-only snapshot of the run behind ebb_v100_20260927_95e5dc8)",
                                     "pipeline/29_canonical_behavior (f3a25da re-run, config v1.0.0, data version v1; never written again)",
                                     "v101_dv2_b2ce507 (config v1.0.1, data version v2, outcome version ov1; behind ebb_v101_20260929_b2ce507)",
                                     "v102_dv2_a46be6a (config v1.0.2, data version v2, outcome version ov2; behind ebb_v102_20261019_677ed97)",
                                     "v103_dv2_78a6c60 (config v1.0.3, data version v2, outcome version ov3; behind ebb_v103_20261022_26de745)",
-                                    "v104_dv2_6d81c73 (config v1.0.4, data version v2, outcome version ov4; behind ebb_v104_20261026_4b651ac)")),
+                                    "v104_dv2_6d81c73 (config v1.0.4, data version v2, outcome version ov4; behind ebb_v104_20261026_4b651ac)",
+                                    "v105_dv2_968b595 (config v1.0.5, data version v2, outcome version ov5; behind ebb_v105_20261102_5f0403e)")),
       manuscript_facing = TRUE,
-      preserved = paste("configs v1.0.0 to v1.0.4, bundles ebb_v100_20260927_95e5dc8, ebb_v101_20260929_b2ce507, ebb_v102_20261019_677ed97, ebb_v103_20261022_26de745 and ebb_v104_20261026_4b651ac and every earlier",
+      preserved = paste("configs v1.0.0 to v1.0.5, bundles ebb_v100_20260927_95e5dc8, ebb_v101_20260929_b2ce507, ebb_v102_20261019_677ed97, ebb_v103_20261022_26de745, ebb_v104_20261026_4b651ac and ebb_v105_20261102_5f0403e and every earlier",
                         "Stage 29 run stay unchanged as provenance")),
     errata_applied = list(
       E1_E1b = I(c("/event_stream/seed")), E2 = I(c("/sensitivities/SHARED_ZONE/D1/longitudinal")),
@@ -744,11 +766,11 @@ MMM_BEHAVIOR_CONFIG <- list(
       d2 = list(cc1_cage_epochs = 22, cc1_dyads = 123, tr_cage_epochs = 94, tr_dyads = 480, tr_rank = 102))
   ),
 
-  # ---------------------------------------------------------------- outcome versions (v1.0.2 on; errata E13, E14, E15, E16)
+  # ---------------------------------------------------------------- outcome versions (v1.0.2 on; errata E13, E14, E15, E16, E17)
   # Binding of the Stage 29 outcome (CombZ and the RES/SUS labels) to a hashed CombZ table. Every entry is an outcome-version
   # FACT (upstream workbook, classification lists, table hash and the counts the frozen models must see), never a design choice.
   outcome_versions = list(
-    release = "ov5_b1_cort_pairing",
+    release = "ov6_iss_audit_fixes",
     rule = paste("A RELEASE run reads analysis_ready/canonical/later_outcome_combz/tables/later_outcome_combz_animal_level.csv and stops",
                  "before any model unless the file hashes to combz_table_sha256 of outcome_versions[[release]] and the CC1 RES/SUS counts of",
                  "the SIS animals equal its expected_by_sex_group; a CONTROL or DRY run may bind another declared outcome version",
@@ -816,7 +838,7 @@ MMM_BEHAVIOR_CONFIG <- list(
       expected_by_sex_group = list(Female = list(RES = 27, SUS = 19), Male = list(RES = 25, SUS = 16))),
     ov5_b1_cort_pairing = list(
       tag = "ov5",
-      status = "release: manuscript-facing Stage 29 outcome from config v1.0.5 (user decisions 2026-11-02)",
+      status = "superseded by ov6 (the outcome of config v1.0.5; Stage 29 run v105_dv2_968b595; bundle ebb_v105_20261102_5f0403e)",
       producer = paste("Analysis/build_later_outcome_combz.R version 2 (git blob 3303304e, unchanged): sheet combz_canonical of the",
                        "corrected E9_Behavior_Data.xlsx, no correction applied in the producer"),
       workbook_sha256 = "e1ea1f49e3922a2cb9370974c9dd70a89ca33ffb4aeb1ded7cadb8c63c84abf4",
@@ -827,6 +849,22 @@ MMM_BEHAVIOR_CONFIG <- list(
                           "OQ764 paired as the ELISA records pair them (OQ754 = R8K7, wells D; OQ764 = R8O3, wells H); their corticosterone",
                           "component and CombZ recomputed; no reference or threshold changes"),
       changed_groups_rfid = "OQ764 SUS -> RES (the only group change)",
+      archived_table = "analysis_ready/history/retired/later_outcome_combz_v5_150181b6/tables/later_outcome_combz_animal_level.csv",
+      n_sus_listed = 37,
+      expected_by_sex_group = list(Female = list(RES = 27, SUS = 19), Male = list(RES = 26, SUS = 15))),
+    ov6_iss_audit_fixes = list(
+      tag = "ov6",
+      status = "release: manuscript-facing Stage 29 outcome from config v1.0.6 (user decisions 2026-11-03)",
+      producer = paste("Analysis/build_later_outcome_combz.R version 2 (unchanged code; the weight_dev window text restated): sheet",
+                       "combz_canonical of the corrected E9_Behavior_Data.xlsx, no correction applied in the producer"),
+      workbook_sha256 = "a233c0031befd9def002f775ad3480f103b9f9206f3c9eea32507c923413df41",
+      combz_table_sha256 = "e93d63837c82d6275f8d662d050c9b552dc8d828b2c8ec7ce0a21f69a55d4bad",
+      sus_list_sha256 = "fa7b6e91cf08c339f50ea57c39d467ec22a338cc2fe4c78cf08156bd7c466ac0",
+      con_list_sha256 = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
+      corrections = paste("SIS_Analysis/WORKBOOK_LOG.csv: the ov5 corrections, and on 2026-11-03 the batch 3 baseline corticosterone",
+                          "recalculated with its plate's own standard curve, the missing weighings added (weight_dev window kept) and",
+                          "OQ751's novel object scored with its own geometry; cort z-scores, CombZ and the female threshold recomputed"),
+      changed_groups_rfid = "none (no RES/SUS label changes; female CombZ values and the female threshold move)",
       n_sus_listed = 37,
       expected_by_sex_group = list(Female = list(RES = 27, SUS = 19), Male = list(RES = 26, SUS = 15)))
   )
