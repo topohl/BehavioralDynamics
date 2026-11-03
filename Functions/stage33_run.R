@@ -120,9 +120,14 @@ S33_CODE_PINS <- list(
 # B2 Cage (replaced here by the B2 planning sheet), B1 OlfHab dates, stimulus Method and one Notes cell; Group_Composition derived
 # sheets Animals/Cages only (planning sheets B2-B6 identical). For the 117 animals every column read here is unchanged.
 S33_A1_INPUTS <- list(
-  bundle_id = "ebb_v106_PHASE-B", s32_run = "v1.6_PHASE-B", s29_run = "v106_dv2_8a776b9",
-  sha256 = c(bundle_manifest = "PHASE-B", bundle_a1 = "PHASE-B", bundle_b1 = "PHASE-B", bundle_a2 = "PHASE-B", bundle_a4 = "PHASE-B",
-             bundle_g = "PHASE-B", bundle_h = "PHASE-B",
+  bundle_id = "ebb_v106_20261103_d4f3b7c", s32_run = "v1.6_PHASE-B", s29_run = "v106_dv2_8a776b9",
+  sha256 = c(bundle_manifest = "046d4622d6212df143ab063f88e48c725251ce85fd5a20bcd8bd9eaf84549196",
+             bundle_a1 = "0506f372d47d28e877bc0bdfef0cfaa93704e432b8c8dfa291591f38e2f045c3",
+             bundle_b1 = "c8ccd6e70e299afe1a5e11c1ee78f7789545d5e5968b268773e4fea5a291e937",
+             bundle_a2 = "d2d1dbd64476ed108751397b21fd5b18a80593bf3cbd6f0676c441f22c78e275",
+             bundle_a4 = "55fcdbaffc89698b782ab1bb8cf44975004757a4dca7ddcda5561f7d1f4daa0d",
+             bundle_g = "95cd7dc616aeaad3b3700697e3e344eb9e321bf4707ec8f3a3589074568765c5",
+             bundle_h = "8ec1216a242fc9af90ace346a7ebf1d32a63f265954602bdb869f87d2a64dfbf",
              combz_table = "e93d63837c82d6275f8d662d050c9b552dc8d828b2c8ec7ce0a21f69a55d4bad",
              combz_components = "a0025d54caad747202dcda2a50ba9f155fb5863d635375b22fd12594d3bec9c4",
              combz_thresholds = "62edce0152f1694e8623e79e492b99cf854364c93decb4a8a3c9af076c848219",

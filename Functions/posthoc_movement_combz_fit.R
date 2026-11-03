@@ -39,9 +39,9 @@ PMF_REGISTRY <- list(
   sha256 = "PHASE-B",
   canonical_rel = file.path("canonical", "posthoc_movement_combz_fit_registry", "v1.5"), sha_file = "REGISTRY_SHA256.txt",
   freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
-PMF_STAGE29 <- list(bundle_id = "ebb_v106_PHASE-B",
-                    manifest_sha256 = "PHASE-B",
-                    a2_file = "A2_prediction_animals.csv", a2_sha256 = "PHASE-B")
+PMF_STAGE29 <- list(bundle_id = "ebb_v106_20261103_d4f3b7c",
+                    manifest_sha256 = "046d4622d6212df143ab063f88e48c725251ce85fd5a20bcd8bd9eaf84549196",
+                    a2_file = "A2_prediction_animals.csv", a2_sha256 = "d2d1dbd64476ed108751397b21fd5b18a80593bf3cbd6f0676c441f22c78e275")
 PMF_STAGE_DIR <- "29c_posthoc_movement_combz_fit"
 # any earlier REAL output or staging folder (at any commit) blocks a REAL run: the registry allows exactly one
 PMF_REAL_OUT_PATTERN <- "^(\\.tmp_)?v1\\.5_"

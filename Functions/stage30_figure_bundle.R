@@ -42,8 +42,8 @@ S30FB_STAGE30 <- list(
   output_manifest_n = 27L,
   status_counts = "OK=48")  # check after the v1.5 run
 S30FB_STAGE29 <- list(
-  bundle_id = "ebb_v106_PHASE-B",
-  manifest_sha256 = "PHASE-B")
+  bundle_id = "ebb_v106_20261103_d4f3b7c",
+  manifest_sha256 = "046d4622d6212df143ab063f88e48c725251ce85fd5a20bcd8bd9eaf84549196")
 # role in Stage 30 audit/input_hashes.csv -> pinned SHA-256 (the recorded and the on-disk hash must both equal it)
 S30FB_INPUT_SHA256 <- c(
   "freeze_record:sus_list" = "fa7b6e91cf08c339f50ea57c39d467ec22a338cc2fe4c78cf08156bd7c466ac0",

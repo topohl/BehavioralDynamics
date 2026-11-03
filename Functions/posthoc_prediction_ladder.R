@@ -29,8 +29,8 @@ PPL_REGISTRY <- list(
   sha256 = "PHASE-B",
   canonical_rel = file.path("canonical", "posthoc_prediction_ladder_registry", "v1.2"), sha_file = "REGISTRY_SHA256.txt",
   freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
-PPL_STAGE29 <- list(bundle_id = "ebb_v106_PHASE-B",
-                    manifest_sha256 = "PHASE-B",
+PPL_STAGE29 <- list(bundle_id = "ebb_v106_20261103_d4f3b7c",
+                    manifest_sha256 = "046d4622d6212df143ab063f88e48c725251ce85fd5a20bcd8bd9eaf84549196",
                     files = c(C2 = "C2_estimates.csv", E = "E_multiplicity.csv", A2 = "A2_prediction_animals.csv", A3 = "A3_permutation_draws.csv"))
 PPL_STAGE09 <- list(root_rel = "pipeline/09_early_prediction/10min",
                     input_file = "tables/model_ladder_input.csv",

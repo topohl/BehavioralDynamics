@@ -133,7 +133,7 @@ S32_RUN_MODE <- "REAL_POST_HOC_CONTEXT"
 # stage09_input da78f80e..., Stage 29 v101_dv2_b2ce507 exposure 33d91929..., stage09_cv 6cc3027e..., continuous cc549c24....
 S32_INPUT_SHA256 <- c(
   v2_manifest = "bb33a111980913f4ddf97c40872ccdd96dd73accdbdc5c5867954b51aad2c571",
-  ebb_manifest = "PHASE-B",
+  ebb_manifest = "046d4622d6212df143ab063f88e48c725251ce85fd5a20bcd8bd9eaf84549196",
   combz_table = "e93d63837c82d6275f8d662d050c9b552dc8d828b2c8ec7ce0a21f69a55d4bad",
   sus_list = "fa7b6e91cf08c339f50ea57c39d467ec22a338cc2fe4c78cf08156bd7c466ac0",
   con_list = "eddd2ee9c3a182f98211b4cbba689e2bb5f72985aeb178f72b25b7d25db1b75d",
@@ -141,8 +141,8 @@ S32_INPUT_SHA256 <- c(
   stage29_exposure_estimates = "f49763e8bd2d52fb331757cf4b394f67c942693bbf6c1f39f8a38058a5f8ee08",
   stage29_stage09_cv_sensitivities = "700a1827f639f13d54e41790e1db11ff3d9986935a0a99587f5a3426f7bd7f95",
   stage29_continuous_estimates = "41b7d32197469571d837d2948a62c6c8c774c6712965bbba33277567d9601172")   # addendum A1: H13 comparator only
-S32_EBB <- list(bundle_id = "ebb_v106_PHASE-B", manifest_sha256 = S32_INPUT_SHA256[["ebb_manifest"]],
-                b1_file = "B1_animal_longitudinal.csv", b1_sha256 = "PHASE-B")
+S32_EBB <- list(bundle_id = "ebb_v106_20261103_d4f3b7c", manifest_sha256 = S32_INPUT_SHA256[["ebb_manifest"]],
+                b1_file = "B1_animal_longitudinal.csv", b1_sha256 = "c8ccd6e70e299afe1a5e11c1ee78f7789545d5e5968b268773e4fea5a291e937")
 S32_S29_RELEASE <- "v106_dv2_8a776b9"
 S32_V2_DIR <- "v2_cage_label_correction_2026-09-28"
 S32_V2_N_FILES <- 24L

@@ -28,8 +28,8 @@ PCS_REGISTRY <- list(
   sha256 = "PHASE-B",
   canonical_rel = file.path("canonical", "posthoc_cage_change_series_registry", "v1.2"), sha_file = "REGISTRY_SHA256.txt",
   freeze_commit = "PHASE-B", frozen_at = "PHASE-B")
-PCS_STAGE29 <- list(bundle_id = "ebb_v106_PHASE-B",
-                    manifest_sha256 = "PHASE-B",
+PCS_STAGE29 <- list(bundle_id = "ebb_v106_20261103_d4f3b7c",
+                    manifest_sha256 = "046d4622d6212df143ab063f88e48c725251ce85fd5a20bcd8bd9eaf84549196",
                     files = c(A4 = "A4_combz_animals.csv", A2 = "A2_prediction_animals.csv", B1 = "B1_animal_longitudinal.csv",
                               P = "P_primary_results.csv", C3 = "C3_joint_tests.csv", E0 = "E0_family_registry.csv"))
 PCS_STAGE01 <- list(root_rel = "foundations/behavior_metrics",
