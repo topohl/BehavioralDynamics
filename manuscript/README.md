@@ -23,7 +23,7 @@ Under `analysis_ready/canonical/` on the project root:
 
 - `behavior_bundle/ebb_v106_20261103_d4f3b7c/`: the Stage 29 release bundle of outcome version ov6 (writer: Stage 16b).
   Figure 1, ED5 and ED9 are rendered from it.
-- `figure_support_bundle/` (writer: Stage 16c) and `stage30_figure_bundle/` (writer: Stage 30b); current `fsb_v12_20261103_4a73168` and
+- `figure_support_bundle/` (writer: Stage 16c) and `stage30_figure_bundle/` (writer: Stage 30b); current `fsb_v13_20261104_cac8b03` and
   `s30b_v15_20261103_8618eeb`. Since v3 (`docs/FIGURE_SUPPORT_BUNDLE_v3.md`) the figure-support bundle also carries the Stage 14
   domain-heatmap source table and the HMM figure tables, for manuscript candidates.
 - `later_outcome_combz/tables/`: the later outcome CombZ and the CON/RES/SUS classification
@@ -38,7 +38,7 @@ Each ran once, behind identity gates, into its own run folder:
   cage change; `Group` is endpoint-derived and excluded from every prediction model.
 - Stage 29b, post hoc CON contrasts, and 29c, the Figure 1d display line (registries v1.5:
   `docs/POSTHOC_CON_CONTRASTS_REGISTRY_v1.5.md`, `docs/POSTHOC_MOVEMENT_COMBZ_FIT_REGISTRY_v1.5.md`), and 29d, the reporting
-  statistics of Stage 09 (`docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.3.md`).
+  statistics of Stage 09, the registered ladder increments and the bin-free agreement (`docs/POSTHOC_REPORTING_STATISTICS_REGISTRY_v1.4.md`).
 - Stage 30, the exploratory screen (`docs/stage30/STAGE30_REGISTRY_v1.5.md`).
 - Stage 32, exposure and adaptation (`docs/STAGE32_REGISTRY_v1.0.md` and addenda A1 to A6).
 

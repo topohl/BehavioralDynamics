@@ -1632,3 +1632,15 @@ all 23 v105 tables byte for byte).
   as not held, as before; the batch 3 corticosterone notes state the recalculation (addendum 5 item 5).
 - `fsb_v12_20261103_4a73168` (242/242 gates).
 Earlier runs and bundles stay. Protection: `docs/PROTECTED_OUTPUTS.md`.
+
+## 2026-11-04: reporting statistics for the manuscript statistics table (29d v1.4, fsb_v13)
+
+By user request (2026-11-04: the statistics table must hold every quantity the text and legends quote, computed in the
+producing repository), with no rerun of a registered analysis and no new P:
+- 29d registry v1.4 (frozen at 9a1acac, sha256 `8b63720b...`) and run `v1.4_ae47cec` (48 gates): items 1-4 equal the v1.3 run;
+  item 5, the increments of the registered ladder over mean movement (29e functions and folds; the registered R2 and a stored
+  increment reproduced within 1e-12); item 6, the agreement of the plotted first-night movement with the bin-free B1 rate per
+  cage change (= the values 29f recorded).
+- `fsb_v13_20261104_cac8b03` (247/247 gates): v12 plus E4c / E4d and the large-sample Hedges g interval appended to every D1 cell
+  (every stored cell unchanged).
+Earlier runs and bundles stay. Protection: `docs/PROTECTED_OUTPUTS.md`.
