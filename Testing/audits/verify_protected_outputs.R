@@ -74,7 +74,7 @@ VPO_CHECKS <- c(
 # Row statuses that pass; every other status fails its check.
 VPO_OK <- c("ok", "partial_run", "baseline_only", "recorded", "prefix_ok", "expected_addition", "expected_removal", "identical_bytes",
             "first_run")
-VPO_EXPECTED_FROZEN_PINS <- 146L   # 2026-11-03: the ov6 pin lists (Stage 29 v106, 29b/29c v1.5, 29d v1.3, 29e v1.2, 29f v1.2, 30 v1.5, 32 v1.6, which adds the addendum A6 copy and its sha file; the ov5 lists left the guard); 2026-11-02: 144, the ov5 pin lists (Stage 29 v105, 29b/29c v1.4, 29d v1.2, 29e v1.1, 29f v1.1, 30 v1.4, 32 v1.5; the ov4 lists left the guard); 2026-10-30: 142, +7 inputs of 29f v1.0_ff01791 (registry copy and sha file, ebb A4, B1, P and E0, the 1-min behaviour metrics); 2026-10-29: 135, +4 inputs of 29e v1.0_b7e1de8 (registry copy and sha file, ebb A3, Stage 14 animal scores); 2026-10-26: 131, the ov4 pin lists (Stage 29 v104, 29b/29c v1.3, 29d v1.1, 30 v1.3, 32 v1.4); 2026-10-25: 129 (+6 inputs of 29d v1.0_6c87c58)
+VPO_EXPECTED_FROZEN_PINS <- 154L   # 2026-11-04: +8, the 29d v1.4 list (its registry copy and sha file, the 29e / 29f / v1.3 run tables it reads); 2026-11-03: 146, the ov6 pin lists (Stage 29 v106, 29b/29c v1.5, 29d v1.3, 29e v1.2, 29f v1.2, 30 v1.5, 32 v1.6, which adds the addendum A6 copy and its sha file; the ov5 lists left the guard); 2026-11-02: 144, the ov5 pin lists (Stage 29 v105, 29b/29c v1.4, 29d v1.2, 29e v1.1, 29f v1.1, 30 v1.4, 32 v1.5; the ov4 lists left the guard); 2026-10-30: 142, +7 inputs of 29f v1.0_ff01791 (registry copy and sha file, ebb A4, B1, P and E0, the 1-min behaviour metrics); 2026-10-29: 135, +4 inputs of 29e v1.0_b7e1de8 (registry copy and sha file, ebb A3, Stage 14 animal scores); 2026-10-26: 131, the ov4 pin lists (Stage 29 v104, 29b/29c v1.3, 29d v1.1, 30 v1.3, 32 v1.4); 2026-10-25: 129 (+6 inputs of 29d v1.0_6c87c58)
 VPO_STAGE29_V101 <- "analysis_ready/pipeline/29_canonical_behavior_releases/v101_dv2_b2ce507"
 # Present in a Stage 29 release folder without being in its output manifest: the audit files, and the archive note and
 # receipt added when v1.0.0 was superseded (2026-09-29). They are covered by the baseline snapshot.
@@ -131,7 +131,9 @@ VPO_REGISTERED_RUNS <- c(
                          "analysis_ready/pipeline/29f_posthoc_cage_change_series/v1.2_2a55a3d",
                          "analysis_ready/pipeline/30_exploratory_screen/v1.5_a37ecc3",
                          "analysis_ready/pipeline/32_behavior_exposure_adaptation/v1.6_213f4f0",
-                         "analysis_ready/analyses/posthoc_cohort_followups/v1.0_ABCDE_7d2741a")
+                         "analysis_ready/analyses/posthoc_cohort_followups/v1.0_ABCDE_7d2741a",
+                         # reporting statistics for the manuscript statistics table (2026-11-04)
+                         "analysis_ready/pipeline/29d_posthoc_reporting_statistics/v1.4_ae47cec")
 VPO_STAGE19_RECORDS <- c("docs/behavior_output_producer_reruns/stage19_20261012.csv",
                          "docs/behavior_output_producer_reruns/stage19_20261012b.csv",
                          "docs/behavior_output_producer_reruns/stage19_20261025.csv")   # rerun on outcome version ov3

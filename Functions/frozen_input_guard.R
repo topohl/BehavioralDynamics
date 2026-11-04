@@ -52,6 +52,7 @@ MMM_FROZEN_PIN_LISTS <- c(
   stage29b_v15 = "analysis_ready/pipeline/29b_posthoc_con_contrasts/v1.5_2a55a3d/audit/input_hashes.csv",
   stage29c_v15 = "analysis_ready/pipeline/29c_posthoc_movement_combz_fit/v1.5_2a55a3d/audit/input_hashes.csv",
   stage29d_v13 = "analysis_ready/pipeline/29d_posthoc_reporting_statistics/v1.3_2a55a3d/audit/input_hashes.csv",
+  stage29d_v14 = "analysis_ready/pipeline/29d_posthoc_reporting_statistics/v1.4_ae47cec/audit/input_hashes.csv",   # 2026-11-04: same data as v1.3 plus the 29e / 29f / v1.3 run tables it reads
   stage29f_v12 = "analysis_ready/pipeline/29f_posthoc_cage_change_series/v1.2_2a55a3d/audit/input_hashes.csv",
   stage29e_v12 = "analysis_ready/pipeline/29e_posthoc_prediction_ladder/v1.2_2a55a3d/audit/input_hashes.csv",
   stage30_v15 = "analysis_ready/pipeline/30_exploratory_screen/v1.5_a37ecc3/audit/input_hashes.csv",
