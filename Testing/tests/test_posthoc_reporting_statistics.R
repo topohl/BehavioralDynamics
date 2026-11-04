@@ -1,18 +1,21 @@
-# Contract test for the post hoc reporting-statistics helpers (Functions/posthoc_reporting_statistics.R; registry v1.3).
+# Contract test for the post hoc reporting-statistics helpers (Functions/posthoc_reporting_statistics.R; registry v1.4).
 #
 # Synthetic data in memory / tempdir() only: nothing here reads project data, the S: registry, a bundle or any S: path,
 # and no Analysis/ runner is sourced or executed (the runner is only read as text / parsed).
 # Checks:
 #   1. static: the runner parses its one mode (--real) before any read and requires the commit7 opt-in; the helper holds no
 #      S: path; the copied Stage 09 functions have the bodies of Analysis/09_early_prediction_model_ladder.R;
-#   2. run name v1.3_<commit7>;
+#   2. run name v1.4_<commit7>;
 #   3. t / df reproduce cor.test and lm P exactly on synthetic data; the output gates pass, and fail when a stored P is changed;
+#   3b. (v1.4) the ladder increments are the differences of the models' own LOAO and per-repeat R2; the bin-free agreement is the
+#       Spearman rho per cage change; the v1.4 gates pass on consistent tables and fail when a stored value is changed;
 #   4. writer: manifest, read-only files, refusal of a second run.
 # Plain Rscript, fail()/check()/ok(), no testthat. Run from the repo root:  Rscript Testing/tests/test_posthoc_reporting_statistics.R
 
-suppressPackageStartupMessages({ library(data.table); library(dplyr); library(tibble) })
+suppressPackageStartupMessages({ library(data.table); library(dplyr); library(purrr); library(tibble) })
 source("Analysis/_pipeline_setup.R")
-source_mmm_helper("stage30_figure_bundle.R"); source_mmm_helper("posthoc_con_contrasts.R"); source_mmm_helper("posthoc_reporting_statistics.R")
+source_mmm_helper("stage30_figure_bundle.R"); source_mmm_helper("posthoc_con_contrasts.R"); source_mmm_helper("posthoc_prediction_ladder.R")
+source_mmm_helper("posthoc_reporting_statistics.R")
 
 fail  <- function(msg) stop("FAIL: ", msg, call. = FALSE)
 check <- function(cond, msg) if (!isTRUE(cond)) fail(msg) else invisible(TRUE)
@@ -42,7 +45,7 @@ check(identical(b09, body_txt(prs_bootstrap_correlation_ci)), "prs_bootstrap_cor
 ok("the Stage 09 functions are copied unchanged")
 
 # ---------------------------------------------------------------- 2. run name
-check(identical(prs_run_name(strrep("a", 40)), "v1.3_aaaaaaa"), "run name v1.3_<commit7>")
+check(identical(prs_run_name(strrep("a", 40)), "v1.4_aaaaaaa"), "run name v1.4_<commit7>")
 check(inherits(try(prs_parse_mode(character()), silent = TRUE), "try-error"), "no mode other than --real")
 ok("run name and mode")
 
@@ -75,13 +78,45 @@ c2_bad <- copy(c2); c2_bad[model_id == "stage09_association", ci_low := ci_low +
 check(!all(prs_output_gates(R, c2_bad, mli, bys)$passed), "an interval that does not reproduce fails the gate")
 ok("statistics and gates")
 
+# ---------------------------------------------------------------- 3b. v1.4 items on synthetic data
+md <- as.data.frame(copy(mli)); md$Group <- rep(c("CON", "RES", "SUS"), length.out = nrow(md)); md$BinLevel <- "10min"; md$ProximityInput <- "synthetic"
+md$rest_like_posinact40 <- -md$Movement_mean + rnorm(nrow(md), sd = 0.3); md$rest_like_posinact40[c(3, 40)] <- NA
+L <- prs_ladder_increments(md, cv = list(k = 5L, repeats = 20L, seed = 521L))
+lr <- setNames(L$registered$loao_r2, L$registered$model_id)
+check(nrow(L$increments) == 3L && setequal(L$increments$model_id, PRS_INCREMENT_MODELS) && all(L$increments$compared_with == "movement_mean"), "three increments over movement_mean")
+check(max(abs(L$increments$delta_loao_r2 - (lr[L$increments$model_id] - lr[["movement_mean"]]))) <= PRS_TOL, "LOAO increment = difference of the two LOAO R2")
+check(all(L$increments$delta_cv_q025 <= L$increments$delta_cv_mean & L$increments$delta_cv_mean <= L$increments$delta_cv_q975), "the repeated-CV increment lies in its range")
+p1 <- ppl_loo_lm_predict(md, PPL_REGISTERED[["movement_mean"]], "movement_mean", collect_coefficients = FALSE)$predictions
+check(abs(ppl_prediction_metrics(p1$observed, p1$predicted)$cv_r2_vs_mean - lr[["movement_mean"]]) <= PRS_TOL, "the LOAO R2 is 29e's")
+ser <- rbindlist(lapply(PRS_CAGE_CHANGES, function(cc) data.table(AnimalNum = mli$AnimalNum, CageChange = cc, movement = rnorm(111))))
+ser$crossing_rate_b1 <- ser$movement * 6 + rnorm(nrow(ser), sd = 0.05)
+B <- prs_binfree_agreement(ser)
+check(nrow(B) == 4L && all(B$n == 111L), "one agreement row per cage change, 111 animals")
+check(max(abs(B$spearman_rho - vapply(PRS_CAGE_CHANGES, function(cc) cor(ser[CageChange == cc]$movement, ser[CageChange == cc]$crossing_rate_b1, method = "spearman"), 0))) <= PRS_TOL,
+      "agreement = Spearman rho per cage change")
+reg <- copy(L$registered); bey <- copy(L$check); bey$model_id <- PRS_INCREMENT_CHECK
+g29f <- data.table(stage = "4-reproduction", gate = PRS_29F$gate_name, passed = TRUE, hard = TRUE,
+                   detail = paste(PRS_CAGE_CHANGES, sprintf("%.5f", round(B$spearman_rho, 5)), collapse = " "))
+G4 <- prs_v14_gates(L, reg, bey, B, ser, g29f, R, R$test_statistics, R$spearman_by_sex_ci)
+check(all(G4$passed), "v1.4 gates pass on consistent tables")
+reg_bad <- copy(reg); reg_bad$cv_r2_q975[2] <- reg_bad$cv_r2_q975[2] + 1e-9
+check(!all(prs_v14_gates(L, reg_bad, bey, B, ser, g29f, R, R$test_statistics, R$spearman_by_sex_ci)$passed), "a stored registered R2 that does not reproduce fails")
+bey_bad <- copy(bey); bey_bad$delta_cv_mean <- bey_bad$delta_cv_mean + 1e-9
+check(!all(prs_v14_gates(L, reg, bey_bad, B, ser, g29f, R, R$test_statistics, R$spearman_by_sex_ci)$passed), "a stored increment that does not reproduce fails")
+g_bad <- copy(g29f); g_bad$detail <- sub("CC2 [0-9.]+", "CC2 0.12345", g_bad$detail)
+check(!all(prs_v14_gates(L, reg, bey, B, ser, g_bad, R, R$test_statistics, R$spearman_by_sex_ci)$passed), "a recorded rho that differs fails")
+ts_bad <- copy(R$test_statistics); ts_bad$t[1] <- ts_bad$t[1] + 1e-9
+check(!all(prs_v14_gates(L, reg, bey, B, ser, g29f, R, ts_bad, R$spearman_by_sex_ci)$passed), "items 1-4 that differ from the v1.3 tables fail")
+ok("v1.4 items and gates")
+
 # ---------------------------------------------------------------- 4. writer
 aud <- list(gates = G, inputs = data.table(input = "x", bytes = 1, sha256 = "y", role = "z"), run = data.table(mode = "TEST"))
-dir.create(file.path(TMP, "v1.0_6c87c58"), recursive = TRUE); dir.create(file.path(TMP, "v1.1_68a2879"), recursive = TRUE); dir.create(file.path(TMP, "v1.2_9b7298b"), recursive = TRUE)  # the v1.0 to v1.2 runs do not block v1.3
-W <- prs_write_run(TMP, "v1.3_aaaaaaa", list(test_statistics = R$test_statistics, spearman_by_sex_ci = R$spearman_by_sex_ci), aud, "readme")
+dir.create(file.path(TMP, "v1.0_6c87c58"), recursive = TRUE); dir.create(file.path(TMP, "v1.1_68a2879"), recursive = TRUE); dir.create(file.path(TMP, "v1.2_9b7298b"), recursive = TRUE); dir.create(file.path(TMP, "v1.3_2a55a3d"), recursive = TRUE)  # the v1.0 to v1.2 runs do not block v1.3
+TB <- list(test_statistics = R$test_statistics, spearman_by_sex_ci = R$spearman_by_sex_ci, ladder_increments = L$increments, binfree_agreement = B)
+W <- prs_write_run(TMP, "v1.4_aaaaaaa", TB, aud, "readme")
 check(all(W$post_gates$passed), "post-write verification passes")
 check(all(file.access(list.files(W$dir, recursive = TRUE, full.names = TRUE), 2L) != 0L), "files are read-only")
-check(inherits(try(prs_write_run(TMP, "v1.3_bbbbbbb", list(test_statistics = R$test_statistics, spearman_by_sex_ci = R$spearman_by_sex_ci), aud, "readme"), silent = TRUE), "try-error"),
+check(inherits(try(prs_write_run(TMP, "v1.4_bbbbbbb", TB, aud, "readme"), silent = TRUE), "try-error"),
       "a second run is refused")
 ok("writer")
 wipe(TMP)
