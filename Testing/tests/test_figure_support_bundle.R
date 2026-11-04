@@ -6,7 +6,7 @@
 #   1. static: no model / test / adjustment call in the helper or the runner; the runner parses its mode before any read,
 #      sources no Analysis/ file other than _pipeline_setup.R and never sources or evaluates the CombZ producer file; the
 #      helper parses (never sources) it; this test sources only Analysis/_pipeline_setup.R;
-#   2. run mode and bundle id fsb_v12_<YYYYMMDD>_<commit7>;
+#   2. run mode and bundle id fsb_v13_<YYYYMMDD>_<commit7>;
 #   3. frozen CombZ definition parser: constants and composite rule read without executing the file; refusal of a missing,
 #      duplicated or non-literal constant and of a missing / non-consecutive rule; the real producer source yields the
 #      six components and three inversions;
@@ -74,7 +74,7 @@ check(grepl("Both", errmsg(fsb_parse_mode(c("--dry-run", "--real")))), "both mod
 check(identical(fsb_parse_mode("--dry-run"), "DRY") && identical(fsb_parse_mode("--real"), "REAL"), "modes parse")
 cm <- "0123456789abcdef0123456789abcdef01234567"
 bid <- fsb_bundle_id(as.Date("2026-09-30"), cm)
-check(identical(bid, "fsb_v12_20260930_0123456") && grepl("^fsb_v[0-9]+_[0-9]{8}_[0-9a-f]{7}$", bid), "bundle id fsb_v12_<YYYYMMDD>_<commit7>")
+check(identical(bid, "fsb_v13_20260930_0123456") && grepl("^fsb_v[0-9]+_[0-9]{8}_[0-9a-f]{7}$", bid), "bundle id fsb_v13_<YYYYMMDD>_<commit7>")
 check(grepl("full git commit", errmsg(fsb_bundle_id(Sys.Date(), "abc1234"))), "a short commit is refused")
 ok("run mode and bundle id")
 
@@ -407,9 +407,23 @@ t4 <- regd(data.table(item = rep(c("1 Spearman association, all animals", "2 Spe
 t4b <- regd(data.table(Sex = e1d$Sex, feature = e1d$feature, n = e1d$n, rho = e1d$spearman_rho, ci_low = -1, ci_high = 1,
                        interval = "95% percentile bootstrap interval (post hoc)"))
 s30fb_write_csv(t4, file.path(P29D, FSB_POSTHOC29D_TABLES[["E4_stage09_test_statistics"]])); s30fb_write_csv(t4b, file.path(P29D, FSB_POSTHOC29D_TABLES[["E4b_spearman_by_sex_ci"]]))
+t4c <- regd(data.table(model_id = c("primary_behavior_family", "movement_mean_sex", "primary_behavior_family_sex"), compared_with = "movement_mean", n = 111L,
+                       delta_loao_r2 = c(-0.008, -0.010, -0.020), delta_cv_mean = c(-0.009, -0.012, -0.022), delta_cv_q025 = -0.06, delta_cv_q975 = 0.01,
+                       k = 5L, repeats = 100L, seed = 521L, label = "post hoc, descriptive"))
+t4d <- regd(data.table(CageChange = paste0("CC", 1:4), n = 111L, spearman_rho = 0.9999, measure = "movement: mean position changes per 10 min, 18:30-06:30 (plotted)",
+                       reference = "Stage 29 B1 rate", label = "post hoc, descriptive"))
+s30fb_write_csv(t4c, file.path(P29D, FSB_POSTHOC29D_TABLES[["E4c_ladder_increments"]])); s30fb_write_csv(t4d, file.path(P29D, FSB_POSTHOC29D_TABLES[["E4d_binfree_agreement"]]))
 P29Ds <- lapply(FSB_POSTHOC29D_TABLES, function(rel) fsb_posthoc_copy(P29D, rel, s30fb_sha(file.path(P29D, rel)), "pipeline/29d/v1.0_x"))
 g4 <- fsb_posthoc29d_gates(P29Ds, P29D, E1s)
-check(all(g4$passed), "E4 / E4b: verbatim copies, registry identity and the per-sex rho / n = E1 gates pass")
+check(all(g4$passed), "E4-E4d: verbatim copies, registry identity and the per-sex rho / n = E1 gates pass")
+P29Dshort <- copy(P29Ds); P29Dshort$E4d_binfree_agreement <- P29Ds$E4d_binfree_agreement[1:3]
+check(!all(fsb_posthoc29d_gates(P29Dshort, P29D, E1s)$passed), "E4d: a missing cage change fails the row-count gate")
+# D1 (v13): the large-sample Hedges g interval
+d1g <- fsb_d1_g_interval(data.table(hedges_g = c("0.8", NA, "-1.2"), n_comp_animals = c("19", "19", "26"), n_ref_animals = c("12", "12", "12"), other = "x"))
+se1 <- sqrt((19 + 12) / (19 * 12) + 0.8^2 / (2 * 31))
+check(abs(d1g$hedges_g_ci_low[1] - (0.8 - 1.96 * se1)) < 1e-12 && abs(d1g$hedges_g_ci_high[1] - (0.8 + 1.96 * se1)) < 1e-12 && is.na(d1g$hedges_g_ci_low[2]) &&
+        identical(d1g$other, rep("x", 3)) && d1g$hedges_g_ci_low[3] < -1.2 && d1g$hedges_g_ci_high[3] > -1.2 && is.na(d1g$hedges_g_ci_rule[2]),
+      "D1: the interval is g -/+ 1.96 x the large-sample SE; NA without g; the stored cells unchanged")
 P29Dbad <- copy(P29Ds); P29Dbad$E4b_spearman_by_sex_ci <- copy(P29Ds$E4b_spearman_by_sex_ci)[1, rho := "0.123"]
 check(!all(fsb_posthoc29d_gates(P29Dbad, P29D, E1s)$passed), "E4b: a rho that differs from E1 fails")
 # E5-E8 (v9): a synthetic post hoc run 29e with the declared row counts, copied verbatim and gated against A2 / C2 / E
@@ -504,8 +518,8 @@ check(nrow(reg) == 1L && identical(names(reg), FSB_REGISTRY_COLS) && identical(r
 f2back <- fread(file.path(w$dir, "F2_combz_components.csv"))
 check(nrow(f2back) == nrow(F2) && isTRUE(all(f2back$signed_z == F2$signed_z, na.rm = TRUE)) && identical(is.na(f2back$signed_z), is.na(F2$signed_z)), "F2 written at full precision")
 lg <- fread(w$log, colClasses = "character")
-check(nrow(lg) == 2L + 33L && identical(lg$stage[3:35], c(rep("7-write", 32), "8-register")) && all(lg$passed[3:35] == "TRUE") && sum(grepl("the source line", lg$gate)) == 28L,
-      "gate log = pre-write + post-write (incl. 19 line-level verbatim gates: P1-P1c, D1, E1, E2-E2c, E3, E4-E4b, E5-E8) + registration")
+check(nrow(lg) == 2L + 35L && identical(lg$stage[3:37], c(rep("7-write", 34), "8-register")) && all(lg$passed[3:37] == "TRUE") && sum(grepl("the source line", lg$gate)) == 30L,
+      "gate log = pre-write + post-write (incl. 21 line-level verbatim gates: P1-P1c, D1, E1, E2-E2c, E3, E4-E4d, E5-E8) + registration")
 p1w <- readLines(file.path(w$dir, "P1_posthoc_con_contrasts.csv"), encoding = "UTF-8"); p1s <- readLines(VB[["P1_posthoc_con_contrasts"]], encoding = "UTF-8")
 check(length(p1w) == 25L && all(startsWith(p1w, paste0(p1s, ","))) && grepl(paste("SUS", mn, "RES"), p1w[7], fixed = TRUE), "written P1 lines = the source lines + provenance cells (UTF-8 labels kept)")
 OUT5 <- file.path(TMP, "o5"); tb5 <- tabs; tb5$P1b_posthoc_sensitivity <- copy(tb5$P1b_posthoc_sensitivity)[2, estimate := "9"]

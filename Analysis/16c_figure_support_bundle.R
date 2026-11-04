@@ -21,7 +21,9 @@
 #   E3  (v5) a verbatim copy of Stage 09's early-window coverage summary (same folder; pinned SHA-256; group-blind),
 #   E2-E2c (v4) verbatim copies of the post hoc run 29c (registry POSTHOC_MOVEMENT_COMBZ_FIT, fitted there once): the
 #       Figure 1d least-squares display line with its 95% band, its coefficients (no t, no P) and diagnostics;
-#   E4 / E4b (v7) verbatim copies of the post hoc run 29d (reporting statistics of the Stage 09 associations);
+#   E4 / E4b (v7) verbatim copies of the post hoc run 29d (reporting statistics of the Stage 09 associations); E4c / E4d (v13) the same
+#      run (registry v1.4): the registered ladder increments over mean movement and the bin-free agreement per cage change;
+#   D1 (v13) also carries a large-sample interval of each stored Hedges g, appended after its provenance cells;
 #   E5-E8 (v9) verbatim copies of the post hoc run 29e (registry POSTHOC_PREDICTION_LADDER, computed there once): the Stage 09
 #       ladder with the within-sex permutation of the sex-adjusted models, the exploratory first-night domain rungs, their
 #       null draws, the early-feature correlations, per-animal values, the secondary display lines and the interactions per SD;
@@ -37,7 +39,7 @@
 # definition constants and composite-rule lines are evaluated in an empty environment (Functions/figure_support_bundle.R).
 #
 # Output (REAL): analysis_ready/canonical/figure_support_bundle/<bundle_id>/ with BUNDLE_REGISTRY.csv beside it;
-#   bundle_id = <FSB_BUNDLE_PREFIX>_<YYYYMMDD>_<commit7> (fsb_v12 = fsb_v11 on outcome version ov6; fsb_v1 to fsb_v11 stay FROZEN and untouched); written once (refused if it, its staging folder, its registry row or its gate
+#   bundle_id = <FSB_BUNDLE_PREFIX>_<YYYYMMDD>_<commit7> (fsb_v13 = fsb_v12 plus E4c / E4d and the D1 Hedges g interval; fsb_v12 = fsb_v11 on outcome version ov6; fsb_v1 to fsb_v12 stay FROZEN and untouched); written once (refused if it, its staging folder, its registry row or its gate
 #   log exists), files 0444; post-write gates before the registry row; complete gate log in logs/ beside the registry.
 # Modes (exactly one argument; with none the runner refuses before reading anything):
 #   --dry-run  writes <dry root>/<YYYYMMDD_HHMMSS>/<bundle_id>/ (status DRY_RUN_NOT_FOR_USE); never writes to S:.
@@ -287,6 +289,10 @@ gate("6-D1", "D1: 504 rows = 3 heatmaps x 3 variants (all_blocks 84, cc1_a1 42, 
      nrow(D1) == 504L && nrow(d1n) == 9L && setequal(d1n$variant, FSB_D1_VARIANTS) && all(d1n$N == FSB_D1_ROWS[d1n$heatmap_id]) &&
        sum(D1$cell_status == "estimated") == 468L && sum(D1$cell_status == "not_shown") == 36L, paste(d1n[, paste(heatmap_id, variant, N)], collapse = "; "))
 gate("6-D1", "D1 display text free of banned wording (window, row label and description, tier)", { fsb_check_display(D1, FSB_D1_DISPLAY_COLS, "D1"); TRUE })
+D1 <- fsb_d1_g_interval(D1); est <- D1$cell_status == "estimated" & is.finite(suppressWarnings(as.numeric(D1$hedges_g)))
+gate("6-D1", "D1 (v13): every estimated cell with a g has a finite interval that contains it; the stored cells unchanged",
+     any(est) && all(is.finite(D1$hedges_g_ci_low[est]) & D1$hedges_g_ci_low[est] <= as.numeric(D1$hedges_g[est]) & as.numeric(D1$hedges_g[est]) <= D1$hedges_g_ci_high[est]),
+     sum(est))
 LABS <- fsb_hmm_state_labels(fread(file.path(S14_DIR, FSB_STAGE14$files[["state_display_labels"]])))
 gate("6-M", "HMM display labels: the 4 states of the 10-minute HMM with unique semantic and display labels", nrow(LABS) == 4L, paste(LABS$DisplayState, collapse = "; "))
 M1 <- fsb_hmm_transition_difference(fread(file.path(S14_DIR, FSB_STAGE14$files[["transition_differences"]])), LABS)

@@ -42,8 +42,8 @@
 # Requires: data.table, digest, tibble (the producer's component table is a tibble::tribble), readxl (v4: the workbook).
 # ================================================================
 
-FSB_SCHEMA_VERSION <- "8"   # v8 adds S1-S6 (the post hoc run 29f: the cage-change series and the home-cage page); v7 adds E5-E8 (the post hoc run 29e: the Stage 09 ladder completed and extended); v6 adds E4 / E4b (the post hoc run 29d: reporting statistics of the Stage 09 associations); v5 adds E3 (the Stage 09 early-window coverage summary)
-FSB_BUNDLE_PREFIX <- "fsb_v12"   # v1 (fsb_v1_20260930_f06552c), v2 (fsb_v2_20260930_a23d699), v3 (fsb_v3_20261007_a2acd57), v4 (fsb_v4_20261012_f4c2ba6), v5 (fsb_v5_20261019_8212df4), v6 (fsb_v6_20261022_26e7f43), v7 (fsb_v7_20261025_daafa7a), v8 (fsb_v8_20261026_f78472f), v9 (fsb_v9_20261029_abb28c6), v10 (fsb_v10_20261030_b74873b) and v11 (fsb_v11_20261102_e9bb0f0), all FROZEN, are never rewritten; v7 = v6 plus E4 / E4b
+FSB_SCHEMA_VERSION <- "9"   # v9 adds E4c / E4d (the post hoc run 29d v1.4: the registered ladder increments and the bin-free agreement) and the Hedges g interval appended to D1; v8 adds S1-S6 (the post hoc run 29f: the cage-change series and the home-cage page); v7 adds E5-E8 (the post hoc run 29e: the Stage 09 ladder completed and extended); v6 adds E4 / E4b (the post hoc run 29d: reporting statistics of the Stage 09 associations); v5 adds E3 (the Stage 09 early-window coverage summary)
+FSB_BUNDLE_PREFIX <- "fsb_v13"   # v1 (fsb_v1_20260930_f06552c), v2 (fsb_v2_20260930_a23d699), v3 (fsb_v3_20261007_a2acd57), v4 (fsb_v4_20261012_f4c2ba6), v5 (fsb_v5_20261019_8212df4), v6 (fsb_v6_20261022_26e7f43), v7 (fsb_v7_20261025_daafa7a), v8 (fsb_v8_20261026_f78472f), v9 (fsb_v9_20261029_abb28c6), v10 (fsb_v10_20261030_b74873b) and v11 (fsb_v11_20261102_e9bb0f0), all FROZEN, are never rewritten; v7 = v6 plus E4 / E4b, v12 (fsb_v12_20261103_4a73168)
 # v5 = v4 on the corrected outcome (config v1.0.2, outcome version ov2); v6 = v5 on outcome version ov3 (config v1.0.3, narrowed organ
 # exclusions); v8 = v7 on outcome version ov4 (config v1.0.4, novel object scored with fixed objects), with the pins of the ov4 runs;
 # v9 = v8 (every pin unchanged) plus E5-E8; v10 = v9 (every pin unchanged) plus S1-S6; v11 = v10 on outcome version ov5 (config
@@ -120,14 +120,16 @@ FSB_POSTHOC29C_TABLES <- c(E2_movement_combz_fit_lines = "tables/fit_lines.csv",
                            E2c_movement_combz_fit_diagnostics = "tables/diagnostics.csv")
 FSB_POSTHOC29C_ROWS <- c(E2_movement_combz_fit_lines = 202L, E2b_movement_combz_fit_coefficients = 4L, E2c_movement_combz_fit_diagnostics = 2L)
 # v7: the post hoc run 29d (Analysis/29d_posthoc_reporting_statistics.R, registry POSTHOC_REPORTING_STATISTICS; v7: v1.0_6c87c58,
-# manifest 26761834...; v8-v10: v1.1_68a2879, manifest 927a5c0b...; v11: v1.2_9b7298b, manifest 721da845...; v12: v1.3), REAL, run once; its run manifest records no fit status (nothing is fitted), so no status count is pinned
-FSB_POSTHOC29D <- list(stage_dir = "29d_posthoc_reporting_statistics", run_name = "v1.3_2a55a3d",
-                       run_commit = "2a55a3d980b543a95bbce46a8b90c23eb4bd5633",
-                       output_manifest_sha256 = "1f02848cbeb734adf1caccfac33c172298b1fb4d72011a12cc83298639de26db", output_manifest_n = 6L,
-                       registry_version = "1.3", registry_sha256 = "a623e6cd8682f301ba728f40625633c5a9719603fdeebce3b233012ed02b4264",
+# manifest 26761834...; v8-v10: v1.1_68a2879, manifest 927a5c0b...; v11: v1.2_9b7298b, manifest 721da845...; v12: v1.3_2a55a3d, manifest
+# 1f02848c...; v13: v1.4, which adds the ladder increments and the bin-free agreement), REAL, run once; its run manifest records no fit status (nothing is fitted), so no status count is pinned
+FSB_POSTHOC29D <- list(stage_dir = "29d_posthoc_reporting_statistics", run_name = "v1.4_ae47cec",
+                       run_commit = "ae47cecf458cc8be3f58ae258eb68de56f1da7bb",
+                       output_manifest_sha256 = "ded628cc38e4f9fccad411da209f852b3291f27e7e94a3978895c3bc35124ad5", output_manifest_n = 8L,
+                       registry_version = "1.4", registry_sha256 = "8b63720bd27864ba5914c1146790ec6d8e4bf2b4aacc62cc4bd42934bf65d040",
                        tier = "POST HOC descriptive reporting")
-FSB_POSTHOC29D_TABLES <- c(E4_stage09_test_statistics = "tables/test_statistics.csv", E4b_spearman_by_sex_ci = "tables/spearman_by_sex_ci.csv")
-FSB_POSTHOC29D_ROWS <- c(E4_stage09_test_statistics = 15L, E4b_spearman_by_sex_ci = 6L)
+FSB_POSTHOC29D_TABLES <- c(E4_stage09_test_statistics = "tables/test_statistics.csv", E4b_spearman_by_sex_ci = "tables/spearman_by_sex_ci.csv",
+                           E4c_ladder_increments = "tables/ladder_increments.csv", E4d_binfree_agreement = "tables/binfree_agreement.csv")
+FSB_POSTHOC29D_ROWS <- c(E4_stage09_test_statistics = 15L, E4b_spearman_by_sex_ci = 6L, E4c_ladder_increments = 3L, E4d_binfree_agreement = 4L)
 # v9: the post hoc run 29e (Analysis/29e_posthoc_prediction_ladder.R, registry POSTHOC_PREDICTION_LADDER; v9 / v10: v1.0_b7e1de8,
 # manifest ab91ba8a...; v11: v1.1_d4498e0, manifest c346a864...; v12: v1.2), REAL, run once
 # (a first attempt at a1f3964 stopped at an input gate before computing or writing); no fit status is recorded, so none is pinned
@@ -234,6 +236,7 @@ FSB_TABLES <- c("F1_con_cage_means", "F1b_con_reference_means", "F2_combz_compon
                 "M3_hmm_dwell_distribution", "M4_hmm_resolution_sensitivity",
                 "E1_movement_combz_spearman_by_sex", "E2_movement_combz_fit_lines", "E2b_movement_combz_fit_coefficients",
                 "E2c_movement_combz_fit_diagnostics", "E3_early_window_coverage", "E4_stage09_test_statistics", "E4b_spearman_by_sex_ci",
+                "E4c_ladder_increments", "E4d_binfree_agreement",
                 names(FSB_POSTHOC29E_TABLES), names(FSB_POSTHOC29F_TABLES), "T1_design_ages", "T1b_design_ages_by_animal")
 FSB_GATE_FILE <- "H3_gate_results.csv"
 FSB_GATE_COLS <- c("stage", "gate", "passed", "hard", "detail")
@@ -257,12 +260,13 @@ FSB_SCIENTIFIC_RECOMPUTATION <- paste(
   "model was fitted there once; nothing is fitted, tested or adjusted in this bundle.",
   "D1 is a verbatim copy of the Stage 14 domain-heatmap source table and M1-M4 are the stored Stage 14 HMM figure tables",
   "of the corrected-outcome run promoted 2026-10-19 (display labels joined, a rank, the Wald interval from the stored estimate and SE, and",
-  "dwell-time counts in fixed bins); no model is fitted, no test run, nothing smoothed and no p or q value produced here.",
+  "dwell-time counts in fixed bins; v13: D1 carries a large-sample interval of each stored Hedges g, appended after its provenance cells);",
+  "no model is fitted, no test run, nothing smoothed and no p or q value produced here.",
   "E1 is a verbatim copy of Stage 09's sex-stratified correlation table (rho, p and BH q computed there); E2 / E2b / E2c are",
   paste0("verbatim copies of the hash-gated post hoc run 29c (registry POSTHOC_MOVEMENT_COMBZ_FIT v", FSB_POSTHOC29C$registry_version, "), whose display line and band"),
   "were fitted there once; E3 is a verbatim copy of Stage 09's early-window coverage summary (slot counts, group-blind);",
-  paste0("E4 / E4b are verbatim copies of the hash-gated post hoc run 29d (registry POSTHOC_REPORTING_STATISTICS v", FSB_POSTHOC29D$registry_version, "), where the t, df"),
-  "and per-sex Spearman intervals were computed once;",
+  paste0("E4-E4d are verbatim copies of the hash-gated post hoc run 29d (registry POSTHOC_REPORTING_STATISTICS v", FSB_POSTHOC29D$registry_version, "), where the t, df,"),
+  "the per-sex Spearman intervals, the ladder increments over mean movement and the bin-free agreement were computed once;",
   paste0("E5-E8 are verbatim copies of the hash-gated post hoc run 29e (registry POSTHOC_PREDICTION_LADDER v", FSB_POSTHOC29E$registry_version, "), where the"),
   "ladder permutations, the exploratory domain rungs, the correlations, the display lines and the interactions per SD were computed once;",
   paste0("S1-S6 are verbatim copies of the hash-gated post hoc run 29f (registry POSTHOC_CAGE_CHANGE_SERIES v", FSB_POSTHOC29F$registry_version, "), where the"),
@@ -276,14 +280,14 @@ FSB_DESCRIPTIVE_COMPUTATIONS <- c(
   "F2 heatmap_order_within_sex: rank of CombZ within Sex (ascending; ties by AnimalNum), a layout key; below_threshold = CombZ < the stored within-sex susceptibility_threshold",
   "gate only (not exported): CombZ recomposed from signed_z by the frozen producer rule (mean of the present components) = the stored CombZ within 1e-12",
   "P1 / P1b / P1c: verbatim text copies of the post hoc run tables estimates.csv / sensitivity_common_cage_variance.csv / diagnostics.csv (every cell as stored); source_run, source_file and source_sha256 appended; nothing computed",
-  "D1: verbatim text copy of the Stage 14 table systems_sis_domain_heatmap_source_data.csv (every cell as stored; Hedges g, post hoc tests and markers computed by Stage 14); source_run, source_file and source_sha256 appended; nothing computed",
+  "D1: verbatim text copy of the Stage 14 table systems_sis_domain_heatmap_source_data.csv (every cell as stored; Hedges g, post hoc tests and markers computed by Stage 14); source_run, source_file and source_sha256 appended; v13 appends after them hedges_g_ci_low / hedges_g_ci_high = hedges_g -/+ 1.96 sqrt((n1 + n2) / (n1 n2) + hedges_g^2 / (2 (n1 + n2))) with n1, n2 = n_comp_animals, n_ref_animals (the large-sample interval of Hedges and Olkin 1985; NA where g is not shown) and the rule",
   "M1: the stored Stage 14 group mean transition probabilities and differences (systems_hmm_transition_probability_differences.csv), state display labels joined by the stored semantic label; colour_limit = max |DeltaProbability| over all rows (the figure's own symmetric limit); gate only: DeltaProbability = comparison mean - reference mean within 1e-12",
   "M2: the stored Stage 14 group mean transition probabilities (systems_hmm_transition_probability_summary.csv) with display labels; rank_within_sex_group = rank by mean_probability (descending, ties in stored row order) within Sex x Group; shown = rank <= 8, the transitions Stage 14 draws",
   "M3: number of animal x cage-change x phase x state records of the stored Stage 08 mean dwell time (hmm_state_dwell_times.csv, 10-minute HMM) per bin of mean_dwell_bins doubling from one HMM bin ([1, 2), [2, 4), ..., [64, 128] bins = 10-20 ... 640-1280 min); fraction = count / records of that Sex x Phase x Group x State; n_animals = distinct animals; counts replace Stage 14's kernel density ridges",
   "M4: the stored Stage 14 HMM-resolution sensitivity rows (systems_sis_hmm_resolution_sensitivity.csv) with wald_ci_low / wald_ci_high = mixed_model_estimate -/+ 1.96 x mixed_model_SE, the interval Stage 14 draws",
   "E1: verbatim text copy of the Stage 09 table primary_movement_entropyacf1_correlations_by_sex.csv (10min; every cell as stored); source_run, source_file and source_sha256 appended; gates only (nothing computed): the Movement_mean rows' n = the pinned ebb A2 animals per sex, and the same Stage 09 run's per-animal input model_ladder_input.csv (pinned by the Stage 29 release) = A2 Movement_mean and observed_CombZ for every animal within 1e-12",
   "E2 / E2b / E2c: verbatim text copies of the post hoc run 29c tables fit_lines.csv / coefficients.csv / diagnostics.csv (every cell as stored); source_run, source_file and source_sha256 appended; nothing computed",
-  "E4 / E4b: verbatim text copies of the post hoc run 29d tables test_statistics.csv / spearman_by_sex_ci.csv (every cell as stored); source_run, source_file and source_sha256 appended; gates only: row counts, registry identity, and the E4b rho and n per sex = the E1 Stage 09 values",
+  "E4-E4d: verbatim text copies of the post hoc run 29d tables test_statistics.csv / spearman_by_sex_ci.csv / ladder_increments.csv / binfree_agreement.csv (every cell as stored); source_run, source_file and source_sha256 appended; gates only: row counts, registry identity, and the E4b rho and n per sex = the E1 Stage 09 values",
   "E3: verbatim text copy of the Stage 09 table early_window_contract_summary.csv (10min; every cell as stored); source_run, source_file and source_sha256 appended; gates only: one row, n_animals = the RFID animals, 72 expected slots per animal",
   "E5-E8: verbatim text copies of the post hoc run 29e tables ladder_registered / ladder_beyond_movement / permutation_draws / feature_correlations / animal_features / secondary_fit_lines / secondary_fit_coefficients / interaction_per_sd (every cell as stored); source_run, source_file and source_sha256 appended; gates only: row counts, E5 LOAO and repeated-CV R2 = the pinned ebb C2 and the behaviour-only P = ebb PR2, E7 Group / CombZ / Movement_mean = ebb A2 per animal, E8 stored P and q = ebb PR3",
   "S1-S6: verbatim text copies of the post hoc run 29f tables association_by_cage_change / association_contrasts / rank_stability / animal_series / group_series / actogram / cage_raster / registered_tests / cohort_table (every cell as stored); source_run, source_file and source_sha256 appended; gates only: row counts, S2 Group / Sex / Batch / CombZ = ebb A4 and CC1 movement = ebb A2 Movement_mean per animal, S5 P values = ebb E_multiplicity, S6 counts = ebb A4",
@@ -631,6 +635,23 @@ fsb_verbatim_gates <- function(bd, verbatim) {
   }))
 }
 
+# ---------------------------------------------------------------- D1 (v13): the Hedges g interval
+#' D1 with hedges_g_ci_low / hedges_g_ci_high appended after its provenance cells: the large-sample interval of Hedges g
+#' (Hedges and Olkin 1985), g -/+ 1.96 sqrt((n1 + n2) / (n1 n2) + g^2 / (2 (n1 + n2))), n1 / n2 = n_comp_animals / n_ref_animals;
+#' NA where the cell has no g. The stored cells are not changed.
+FSB_D1_G_CI_RULE <- "hedges_g -/+ 1.96 sqrt((n1 + n2) / (n1 n2) + hedges_g^2 / (2 (n1 + n2))), n1 = n_comp_animals, n2 = n_ref_animals (large-sample interval, Hedges and Olkin 1985)"
+fsb_d1_g_interval <- function(d1) {
+  x <- data.table::copy(data.table::as.data.table(d1))
+  need <- c("hedges_g", "n_comp_animals", "n_ref_animals")
+  if (length(setdiff(need, names(x)))) stop("D1 lacks column(s): ", paste(setdiff(need, names(x)), collapse = ","), call. = FALSE)
+  g <- suppressWarnings(as.numeric(x$hedges_g)); n1 <- suppressWarnings(as.numeric(x$n_comp_animals)); n2 <- suppressWarnings(as.numeric(x$n_ref_animals))
+  s <- sqrt((n1 + n2) / (n1 * n2) + g^2 / (2 * (n1 + n2)))   # D1 has its own column "se": assign with set(), outside data.table scope
+  data.table::set(x, j = "hedges_g_ci_low", value = g - 1.96 * s)
+  data.table::set(x, j = "hedges_g_ci_high", value = g + 1.96 * s)
+  data.table::set(x, j = "hedges_g_ci_rule", value = ifelse(is.finite(s), FSB_D1_G_CI_RULE, NA_character_))
+  x[]
+}
+
 # ---------------------------------------------------------------- D1 / M1-M4 (v3): the Stage 14 display tables
 #' Gate rows on the Stage 14 inputs: each file's on-disk SHA-256 = the pinned value, and the Stage 14 promotion record
 #' lists the file with that SHA-256 (so the copy is the promoted state). `record` = the record table. Never stops.
@@ -837,7 +858,7 @@ fsb_posthoc29c_gates <- function(P, run_dir, a2, expect = FSB_POSTHOC29C, tol = 
 #' and tier on every row, the per-sex rho and n = E1 (Stage 09's per-sex table), display text free of banned wording. Never stops.
 fsb_posthoc29d_gates <- function(P, run_dir, E1, expect = FSB_POSTHOC29D, tol = FSB_TOL) {
   g <- list(); add <- function(name, passed, detail = "") g[[length(g) + 1L]] <<- s30fb_gate_row("6-E4", name, passed, detail)
-  add("E4 / E4b present with the declared row counts (15, 6)", setequal(names(P), names(FSB_POSTHOC29D_TABLES)) &&
+  add("E4-E4d present with the declared row counts (15, 6, 3, 4)", setequal(names(P), names(FSB_POSTHOC29D_TABLES)) &&
         all(vapply(names(FSB_POSTHOC29D_ROWS), function(k) !is.null(P[[k]]) && nrow(P[[k]]) == FSB_POSTHOC29D_ROWS[[k]], TRUE)),
       paste(vapply(P, nrow, 1L), collapse = ","))
   for (k in names(P)) {
@@ -846,14 +867,14 @@ fsb_posthoc29d_gates <- function(P, run_dir, E1, expect = FSB_POSTHOC29D, tol = 
     add(paste0(k, ": every source cell carried verbatim (text) in source column order"), identical(names(cp), names(src)) && identical(as.list(cp), as.list(src)))
   }
   id <- data.table::rbindlist(lapply(P, function(x) x[, .(registry_sha256, registry_version, tier)]))
-  add("E4 / E4b: registry sha256, version and tier on every row = the frozen registry of run 29d",
+  add("E4-E4d: registry sha256, version and tier on every row = the frozen registry of run 29d",
       nrow(id) > 0L && all(id$registry_sha256 == expect$registry_sha256) && all(id$registry_version == expect$registry_version) && all(id$tier == expect$tier))
   ci <- P$E4b_spearman_by_sex_ci; e1 <- data.table::as.data.table(E1)
   m <- merge(ci[, .(Sex, feature, n4 = as.integer(n), r4 = as.numeric(rho))], e1[, .(Sex, feature, n1 = as.integer(n), r1 = as.numeric(spearman_rho))], by = c("Sex", "feature"))
   add(sprintf("E4b: per-sex rho and n = E1 (Stage 09) for all 6 rows (within %g)", tol), nrow(m) == 6L && all(m$n4 == m$n1) && max(abs(m$r4 - m$r1)) <= tol,
       if (nrow(m)) s30fb_num_chr(max(abs(m$r4 - m$r1))) else "no rows")
-  add("E4 / E4b display text free of banned wording (item, term, interval)", { fsb_check_display(P$E4_stage09_test_statistics, c("item", "term"), "E4")
-    fsb_check_display(ci, "interval", "E4b"); TRUE })
+  add("E4-E4d display text free of banned wording (item, term, interval, label, measure)", { fsb_check_display(P$E4_stage09_test_statistics, c("item", "term"), "E4")
+    fsb_check_display(ci, "interval", "E4b"); fsb_check_display(P$E4c_ladder_increments, "label", "E4c"); fsb_check_display(P$E4d_binfree_agreement, c("label", "measure"), "E4d"); TRUE })
   data.table::rbindlist(g)
 }
 
