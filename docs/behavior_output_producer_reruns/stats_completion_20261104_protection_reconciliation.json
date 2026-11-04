@@ -1,0 +1,21 @@
+{
+  "vpo_run": "vpo_t1_20261104_2238_338ee31",
+  "baseline": "vpo_t1_20261103_1920_bef81ed",
+  "baseline_diff_rows": 175,
+  "failed_paths": 126,
+  "out_of_scope": 0,
+  "by_scope": {
+    "29d registry v1.4 frozen copy (MMMSociability 9a1acac)": 2,
+    "29d run v1.4_ae47cec (MMMSociability ae47cec)": 9,
+    "Exp9_manuscript: ED renumbering labels (870c2c2)": 1,
+    "Exp9_manuscript: ED renumbering labels (870c2c2) and the proteomic import of pRoteomics 1ebc175 (f1ba00e)": 1,
+    "Exp9_manuscript: ctp_v17 import (71a54bf)": 19,
+    "Exp9_manuscript: fsb_v13 import (dc56e8e)": 45,
+    "Exp9_manuscript: promotions of 2026-11-04 (c7fce8d, e57d031; d820339, e91efb6) and the history rewrite of commit references (241d397)": 2,
+    "Exp9_manuscript: s30 candidate receipt on fsb_v13 (5edb67a)": 1,
+    "fsb_v13 bundle (MMMSociability cac8b03)": 44,
+    "fsb_v13 gate log": 1,
+    "fsb_v13 registry row appended": 1
+  },
+  "note": "Every failed baseline_diff path is a change of the stats-completion round of 2026-11-04 (user request: the statistics the manuscript quotes computed in the producing repositories; no registered result changed): 29d v1.4 and fsb_v13 in MMMSociability, and the Exp9_manuscript imports, promotions and records of that day; the raw audit stays FAIL; the next round starts from the closing run."
+}
