@@ -116,7 +116,7 @@ Set-Location $repo; . .\Maintenance\BehaviorArchiveSharedCode.ps1
    ```
 1. Freeze until section F is finished: no pipeline stage, audit, Stage 16,
    SLEAPanalyzer bundle build, or ad hoc R session writes to the RFID tree.
-   Peer Claude and Codex sessions and other machines must be idle; they cannot
+   Other sessions and other machines must be idle; they cannot
    be seen from here.
 2. Process scan. Accept only the VS Code R language and help servers
    (`base::source(base::commandArgs(TRUE))`), idle R terminals with `CpuMs`
