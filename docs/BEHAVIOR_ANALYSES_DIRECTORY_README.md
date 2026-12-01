@@ -54,7 +54,8 @@ historical path of each group, see `../output_index.csv`.
   RFID QC. Its proposed rule is unpromoted and has not changed production QC.
 - `systems_dashboard/5min/`: current Stage 14 dashboard tables, statistical
   tables, authored figures, and interactive assets. Figure indexes and folder
-  guides were regenerated for this semantic copy. First-night results and
+  guides were regenerated for this semantic copy; Stage 14 has since rebuilt it
+  and the first-night folders above (see `../README.md`). First-night results and
   independently produced audit families have separate owners.
 - `rfid_domain_comparison_audit/`: four supporting tables comparing the
   retained five-domain first-night analysis with the local four-domain
@@ -70,6 +71,9 @@ historical path of each group, see `../output_index.csv`.
   diagnostics. These do not change Stage 28 decisions.
 - `rfid_reliability_audit/`: diagnostics separating within-occasion
   consistency from cross-occasion behavioral stability.
+- `cc4_grid_exposure/` (Stage 31) and `posthoc_cohort_followups/` (Stage 33):
+  run-id folders that these stages write directly, not migrated copies; see
+  `../README.md`.
 
 The older five-minute Stage 11–13 branches predate the exact-phase-classifier
 fix. Both retained Stage 15 integration inventories record loading eight tables

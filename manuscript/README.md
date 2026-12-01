@@ -22,7 +22,7 @@ because the frozen configurations cite it; read it with `docs/MANUSCRIPT_ANALYSI
 Under `analysis_ready/canonical/` on the project root:
 
 - `behavior_bundle/ebb_v106_20261103_d4f3b7c/`: the Stage 29 release bundle of outcome version ov6 (writer: Stage 16b).
-  Figure 1, ED5 and ED9 are rendered from it.
+  Figure 1 and Extended Data 4 and 5 are rendered from it (numbering of 2026-11-04).
 - `figure_support_bundle/` (writer: Stage 16c) and `stage30_figure_bundle/` (writer: Stage 30b); current `fsb_v13_20261104_cac8b03` and
   `s30b_v15_20261103_8618eeb`. Since v3 (`docs/FIGURE_SUPPORT_BUNDLE_v3.md`) the figure-support bundle also carries the Stage 14
   domain-heatmap source table and the HMM figure tables, for manuscript candidates.

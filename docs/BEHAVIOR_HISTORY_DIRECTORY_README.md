@@ -18,8 +18,15 @@ the SLEAPanalyzer BORIS metadata script for `03_derived_metrics/`.
 `retired/` holds the outputs of producers retired on 2026-10-05, moved
 unchanged (not copied), each with a manifest and a receipt in
 `../_migration_control/retired_outputs/`. No current code reads them, and the
-repository's path registry refuses any path inside them. The reasons are in the
+MMMSociability repository's path registry refuses any path inside them. The reasons are in the
 repository's `docs/LEGACY_AND_GAMM_RETIREMENT_2026-10-05.md`.
+
+`retired/later_outcome_combz_v1_*` to `v5_*` are different: they hold the
+CombZ tables of the superseded outcome versions ov1 to ov5, archived there
+from `../canonical/later_outcome_combz/` with an `ARCHIVE_RECEIPT.csv` each
+before the next producer run replaced them (2026-10-19 to 2026-11-03). The
+frozen configuration pins each by sha256, and the repository's
+`Analysis/_supporting/freeze_behavior_analysis_config.R` checks them.
 
 Forty-two archived files have full paths of 260 to 270 characters: 27 in
 `06_behavioral_dynamics/` and `12_systems_neuroscience_summary/`, 3 in
@@ -38,6 +45,7 @@ host with long paths enabled.
 | `state_space/{1min,10min}/` | Older behavioral state-space runs, separate from the current five-minute analysis. |
 | `temporal_instability/{1min,5min}/` | Older temporal-instability runs. The five-minute branch is a historical optional Stage 15 input. |
 | `gamm_features/30min/` | Older GAMM trajectory features used as a historical optional Stage 15 input. |
+| `stage09_erroneous_24h_snapshot_20260827/` | A 2026-08-27 Stage 09 output that used the whole 24 h (active and inactive phase) instead of the declared 12 h active window; invalid as primary evidence. Kept with its `SNAPSHOT_MANIFEST.csv` for the repository's `Testing/audits/audit_stage09_stale_artifacts.R`. |
 | `tracking_integrity/10sec/` | The May 2026 Stage 00 tracking-integrity QC snapshot (8 files). The retired Stage 16 package and release builder read two of its tables; their lineage to the current Stage 01 is unverified. |
 | `retired/21_cc1_active_longitudinal_gamm/`, `23_first_inactive_gamm/`, `24_cc1_inactive_longitudinal_gamm/`, `25_repeated_cagechange_inactive_gamm/`, `26_gamm_manuscript_outputs/` | The GAMM Stages 21 and 23-26 (2026-09-22 outputs and older leftovers), formerly under `../pipeline/`. The `audit/gaussian_log1p_invalid/` folders of 23-25 are invalid inference; never quote them. |
 | `retired/27_behavior_main_figure/` | The Stage 27 main-figure and candidate trees, formerly `../pipeline/27_behavior_main_figure/`. |
