@@ -1,0 +1,14 @@
+{
+  "vpo_run": "not run (recorded ahead of the next protection round)",
+  "baseline": "vpo_t1_20261104_2240_557f833",
+  "expected_baseline_diff_paths": 12,
+  "by_scope": {
+    "analysis_ready README reinstalled by Refresh-BehaviorOutputIndex.R (MMMSociability b59202c)": 1,
+    "index notes of rows 01, 16b, 16c, 28, 29d, 29e (Refresh-BehaviorOutputIndex.R, b59202c)": 1,
+    "navigation README copied from docs (b59202c)": 3,
+    "reviewer cell: software-tool name removed (records rule); no other change": 1,
+    "status line: calibration option closed on 2026-10-15": 1,
+    "backup made before the README refresh of 2026-12-01": 5
+  },
+  "note": "README and index-note changes of 2026-12-01 (user request: correct the stale READMEs). No data table, registered result or pinned input changed. The S: copies of the previous files are listed in metadata/cleanup_logs/readme_update_execution_20261201_155135.csv of the experiment folder. The next protection round should start with --first-run or treat these paths as reconciled."
+}

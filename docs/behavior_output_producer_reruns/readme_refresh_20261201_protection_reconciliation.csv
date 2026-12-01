@@ -1,0 +1,13 @@
+unit,path,status,scope
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/README.md,modified,analysis_ready README reinstalled by Refresh-BehaviorOutputIndex.R (MMMSociability b59202c)
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/output_index.csv,modified,"index notes of rows 01, 16b, 16c, 28, 29d, 29e (Refresh-BehaviorOutputIndex.R, b59202c)"
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/foundations/README.md,modified,navigation README copied from docs (b59202c)
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/analyses/README.md,modified,navigation README copied from docs (b59202c)
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/history/README.md,modified,navigation README copied from docs (b59202c)
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/quality_control/raw_acquisition/REVIEW_STATUS.md,modified,reviewer cell: software-tool name removed (records rule); no other change
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RANM/measurement_validation/README.md,modified,status line: calibration option closed on 2026-10-15
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/_migration_control/README_before_readme_refresh_20261201.md,added,backup made before the README refresh of 2026-12-01
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/_migration_control/output_index_before_readme_refresh_20261201.csv,added,backup made before the README refresh of 2026-12-01
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/_migration_control/foundations_README_before_readme_refresh_20261201.md,added,backup made before the README refresh of 2026-12-01
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/_migration_control/analyses_README_before_readme_refresh_20261201.md,added,backup made before the README refresh of 2026-12-01
+live_output,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/_migration_control/history_README_before_readme_refresh_20261201.md,added,backup made before the README refresh of 2026-12-01
